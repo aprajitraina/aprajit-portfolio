@@ -1,123 +1,497 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { Download, GitBranch, Mail, MessageSquare, Terminal, Users } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Mail,
+  MessageCircle,
+  PenLine,
+} from "lucide-react";
+import { useCallback, useState } from "react";
+import { GitHubIcon, LinkedInIcon, PinterestIcon } from "../icons/BrandIcons";
 import { AnchorButton } from "../ui/Button";
-import { SITE } from "../../data/site";
-import { Section } from "../layout/Section";
+import { CONTACT_TRUST_METRICS, SITE } from "../../data/site";
+import { DashboardSection } from "../layout/DashboardSection";
+
+const SUBHEADLINE =
+  "I'm a software developer focused on full stack delivery—ASP.NET Core APIs and services, React front ends, Redis, and MySQL—shipping insurer integrations, policy issuance flows, and production web experiences. If you're hiring for full stack or product-minded engineering roles, let's talk.";
+
+const terminalContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.055, delayChildren: 0.12 },
+  },
+};
+
+const terminalLine = {
+  hidden: { opacity: 0, x: -6 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+function TrustMetric({
+  label,
+  end,
+  suffix,
+  reduced,
+}: {
+  label: string;
+  end: number;
+  suffix: string;
+  reduced: boolean | null;
+}) {
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-5%" }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="glass-metric rounded-xl px-4 py-3 sm:px-5 sm:py-4"
+    >
+      <p className="font-display text-xl font-semibold tabular-nums text-foreground sm:text-2xl">
+        {end}
+        {suffix}
+      </p>
+      <p className="mt-1 text-[11px] font-medium leading-snug text-muted sm:text-xs">{label}</p>
+    </motion.div>
+  );
+}
+
+function AvailabilityBadge({ reduced }: { reduced: boolean | null }) {
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success/[0.08] px-3 py-1.5 font-mono text-[11px] font-medium text-success shadow-[0_0_20px_rgba(34,197,94,0.12)] backdrop-blur-sm sm:text-xs"
+    >
+      <span className="relative flex h-2 w-2 shrink-0">
+        {!reduced && (
+          <motion.span
+            className="absolute inline-flex h-full w-full rounded-full bg-success/50"
+            animate={{ scale: [1, 2.2], opacity: [0.45, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+          />
+        )}
+        <motion.span
+          className="relative block h-2 w-2 rounded-full bg-success shadow-[0_0_10px_rgba(34,197,94,0.7)]"
+          animate={reduced ? undefined : { opacity: [1, 0.75, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          aria-hidden
+        />
+      </span>
+      Open to Opportunities
+    </motion.div>
+  );
+}
+
+function TerminalBlock({ reduced }: { reduced: boolean | null }) {
+  return (
+    <motion.div
+      initial={reduced ? false : "hidden"}
+      whileInView={reduced ? undefined : "visible"}
+      viewport={{ once: true, margin: "-12% 0px" }}
+      variants={reduced ? undefined : terminalContainer}
+      className="relative overflow-hidden rounded-2xl shadow-[var(--shadow-console)] technical-panel"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(14,165,233,0.05),transparent_45%)]" />
+      <div className="relative border-b border-border/80 px-4 py-2.5 sm:px-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">production.profile</p>
+        <p className="mt-0.5 font-mono text-[11px] text-foreground">bash — hiring view</p>
+      </div>
+      <div className="relative space-y-0 p-3 font-mono text-[12px] leading-relaxed sm:p-4 sm:text-[13px]">
+        {reduced ? (
+          <StaticTerminal />
+        ) : (
+          <>
+            <motion.p variants={terminalLine} className="text-primary">
+              <span className="text-success">$</span> whoami
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-foreground">
+              Software Developer
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-foreground">
+              Full stack development · InsurTech
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-foreground">
+              ASP.NET Core · React
+            </motion.p>
+            <motion.div variants={terminalLine} className="h-2.5" />
+            <motion.p variants={terminalLine} className="text-primary">
+              <span className="text-success">$</span> expertise
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              Full stack feature delivery
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              REST APIs & React SPAs
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              Redis · MySQL · System design
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              Insurance & enterprise platforms
+            </motion.p>
+            <motion.div variants={terminalLine} className="h-2.5" />
+            <motion.p variants={terminalLine} className="text-primary">
+              <span className="text-success">$</span> status
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-foreground">
+              Open to:
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              Senior software / .NET roles
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              Full stack engineering
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              Product Companies
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              GCC Opportunities
+            </motion.p>
+            <motion.p variants={terminalLine} className="text-muted">
+              FinTech / InsurTech
+            </motion.p>
+            <motion.p
+              variants={terminalLine}
+              className="mt-2 flex items-center gap-1.5 text-muted"
+              aria-hidden
+            >
+              <motion.span
+                className="inline-block h-3.5 w-1.5 bg-primary"
+                animate={{ opacity: [1, 0.2, 1] }}
+                transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </motion.p>
+          </>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function StaticTerminal() {
+  return (
+    <>
+      <p className="text-primary">
+        <span className="text-success">$</span> whoami
+      </p>
+      <p className="text-foreground">Software Developer</p>
+      <p className="text-foreground">Full stack development · InsurTech</p>
+      <p className="text-foreground">ASP.NET Core · React</p>
+      <div className="h-2.5" />
+      <p className="text-primary">
+        <span className="text-success">$</span> expertise
+      </p>
+      <p className="text-muted">Full stack feature delivery</p>
+      <p className="text-muted">REST APIs & React SPAs</p>
+      <p className="text-muted">Redis · MySQL · System design</p>
+      <p className="text-muted">Insurance & enterprise platforms</p>
+      <div className="h-2.5" />
+      <p className="text-primary">
+        <span className="text-success">$</span> status
+      </p>
+      <p className="text-foreground">Open to:</p>
+      <p className="text-muted">Senior software / .NET roles</p>
+      <p className="text-muted">Full stack engineering</p>
+      <p className="text-muted">Product Companies</p>
+      <p className="text-muted">GCC Opportunities</p>
+      <p className="text-muted">FinTech / InsurTech</p>
+    </>
+  );
+}
+
+function EmailContactRow({
+  email,
+  copied,
+  onCopy,
+}: {
+  email: string;
+  copied: boolean;
+  onCopy: () => void;
+}) {
+  return (
+    <div className="group relative flex items-stretch gap-0 overflow-hidden rounded-xl glass-surface shadow-sm">
+      <a
+        href={`mailto:${email}`}
+        className="flex min-w-0 flex-1 items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+      >
+        <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+          <Mail className="h-5 w-5" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1 text-left">
+          <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Email</span>
+          <span className="relative mt-1 inline-block max-w-full break-all font-mono text-sm text-foreground">
+            {email}
+            <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
+          </span>
+        </span>
+      </a>
+      <div className="flex shrink-0 items-center border-l border-border/60 bg-bg/30 pr-3 pl-2">
+        <button
+          type="button"
+          onClick={() => void onCopy()}
+          className="btn-liquid-secondary flex h-10 w-10 items-center justify-center rounded-lg p-0 text-muted"
+          aria-label={copied ? "Email copied" : "Copy email to clipboard"}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {copied ? (
+              <motion.span
+                key="check"
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <Check className="h-4 w-4 text-success" />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="copy"
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <Copy className="h-4 w-4" />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function ContactSection() {
   const reduced = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+  const email = SITE.social.email;
 
-  const rows = [
-    { k: "EMAIL", v: SITE.social.email, href: `mailto:${SITE.social.email}` },
-    { k: "LINKEDIN", v: SITE.social.linkedin.replace("https://", ""), href: SITE.social.linkedin },
-    { k: "GITHUB", v: SITE.social.github.replace("https://", ""), href: SITE.social.github },
-  ];
+  const copyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  }, [email]);
+
+  const primaryMotion = reduced
+    ? {}
+    : { whileHover: { scale: 1.02, y: -1 }, whileTap: { scale: 0.98 } };
+  const secondaryMotion = reduced ? {} : { whileHover: { scale: 1.01 }, whileTap: { scale: 0.99 } };
 
   return (
-    <Section id="contact" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-secondary">
-              Contact
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Let&apos;s build something great
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              If you are hiring for backend-heavy .NET roles, architecture modernization, or
-              integration-heavy platforms, this is the fastest path to a substantive conversation.
-            </p>
+    <DashboardSection id="contact" className="relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage: "linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
+          backgroundSize: "100% 40px",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[min(520px,58vh)] bg-[radial-gradient(ellipse_72%_52%_at_50%_-8%,rgba(14,165,233,0.14),transparent_58%)]"
+        aria-hidden
+      />
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <AnchorButton href={SITE.calendlyOrDiscussMail} className="gap-2 sm:min-w-[220px]">
-                <MessageSquare className="h-4 w-4" aria-hidden />
-                Schedule technical discussion
-              </AnchorButton>
-              <AnchorButton
-                variant="secondary"
-                href={SITE.social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="gap-2"
-              >
-                <Users className="h-4 w-4" aria-hidden />
-                View LinkedIn
-              </AnchorButton>
-              <AnchorButton variant="secondary" href={SITE.resumePath} download className="gap-2">
-                <Download className="h-4 w-4" aria-hidden />
-                Download resume
-              </AnchorButton>
-              <AnchorButton
-                variant="secondary"
-                href={`mailto:${SITE.social.email}`}
-                className="gap-2"
-              >
-                <Mail className="h-4 w-4" aria-hidden />
-                Email directly
-              </AnchorButton>
-            </div>
-          </div>
+      <div className="relative w-full">
+        <div className="max-w-3xl">
+          <AvailabilityBadge reduced={reduced} />
 
           <motion.div
-            className="lg:col-span-7"
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-8%" }}
+            transition={{ duration: 0.45, delay: 0.04 }}
+            className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+          >
+            {CONTACT_TRUST_METRICS.map((m) => (
+              <TrustMetric
+                key={m.label}
+                label={m.label}
+                end={m.end}
+                suffix={m.suffix}
+                reduced={reduced}
+              />
+            ))}
+          </motion.div>
+
+          <motion.h2
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
+            className="mt-10 font-display text-[1.55rem] font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl sm:leading-tight"
+          >
+            Looking for a Software Developer Who Can Ship Full Stack Production Systems?
+          </motion.h2>
+          <motion.p
             initial={reduced ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="mt-5 text-[15px] leading-relaxed text-muted sm:text-lg sm:leading-relaxed"
           >
-            <div className="overflow-hidden rounded-2xl border border-border bg-console shadow-[var(--shadow-console)]">
-              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-                <Terminal className="h-4 w-4 text-secondary" aria-hidden />
-                <span className="font-mono text-xs text-muted">contact.console — bash</span>
+            {SUBHEADLINE}
+          </motion.p>
+        </div>
+
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+          className="mt-10 flex flex-wrap gap-3"
+        >
+          <motion.a
+            href={SITE.opportunityMail}
+            className="btn-liquid-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            {...primaryMotion}
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
+            Discuss an Opportunity
+          </motion.a>
+          <motion.span className="inline-flex" {...secondaryMotion}>
+            <AnchorButton
+              href={SITE.resumePath}
+              download
+              className="min-h-[48px] justify-center px-6 py-3 font-semibold"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              Download Resume
+            </AnchorButton>
+          </motion.span>
+        </motion.div>
+
+        <div className="mt-12 grid gap-6 xl:grid-cols-2 xl:items-start xl:gap-8">
+          <div className="space-y-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Direct channel</p>
+            <p className="text-xs leading-relaxed text-muted sm:text-sm">
+              Prefer email for opportunities. Social profiles below are the only links on this site for
+              GitHub, Substack, LinkedIn, and Pinterest.
+            </p>
+            <EmailContactRow email={email} copied={copied} onCopy={copyEmail} />
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Profiles</p>
+            <div className="flex flex-col gap-3">
+              <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+                <a
+                  href={SITE.social.github}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+                >
+                  <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                    <GitHubIcon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      GitHub
+                    </span>
+                    <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
+                      Code, experiments, and full stack reference work
+                      <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden />
+                </a>
               </div>
-              <div className="space-y-1 p-4 font-mono text-sm leading-relaxed sm:p-6 sm:text-[13px]">
-                <p className="text-muted">
-                  <span className="text-success">➜</span>{" "}
-                  <span className="text-secondary">~</span> ./open_channels.sh
-                </p>
-                <p className="text-muted">Loading secure endpoints…</p>
-                <p className="text-foreground">channels_ready=true</p>
-                <div className="mt-6 space-y-3 border-t border-border pt-6">
-                  {rows.map((row) => (
-                    <div key={row.k} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                      <span className="text-xs text-secondary">{row.k}</span>
-                      <a
-                        href={row.href}
-                        className="break-all text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
-                        target={row.k !== "EMAIL" ? "_blank" : undefined}
-                        rel={row.k !== "EMAIL" ? "noreferrer" : undefined}
-                      >
-                        {row.v}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
-                  <a
-                    href={SITE.social.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/80 px-3 py-2 text-xs text-foreground transition-colors hover:border-primary/40"
-                  >
-                    <GitBranch className="h-4 w-4" aria-hidden />
-                    GitHub profile
-                  </a>
-                  <a
-                    href={SITE.social.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/80 px-3 py-2 text-xs text-foreground transition-colors hover:border-primary/40"
-                  >
-                    <Users className="h-4 w-4" aria-hidden />
-                    LinkedIn profile
-                  </a>
-                </div>
+              <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+                <a
+                  href={SITE.social.substack}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+                >
+                  <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                    <PenLine className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      Substack
+                    </span>
+                    <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
+                      Long-form notes on shipping and full stack engineering
+                      <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden />
+                </a>
+              </div>
+              <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+                <a
+                  href={SITE.social.linkedin}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+                >
+                  <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                    <LinkedInIcon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      LinkedIn
+                    </span>
+                    <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
+                      Roles, impact, and full stack delivery story
+                      <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden />
+                </a>
+              </div>
+              <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+                <a
+                  href={SITE.social.pinterest}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+                >
+                  <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                    <PinterestIcon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      Pinterest
+                    </span>
+                    <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
+                      Architecture, diagrams, and visual references
+                      <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden />
+                </a>
               </div>
             </div>
-          </motion.div>
+            <AnimatePresence>
+              {copied && (
+                <motion.p
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  className="font-mono text-xs text-success"
+                  role="status"
+                >
+                  Email copied to clipboard.
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div>
+            <TerminalBlock reduced={reduced} />
+          </div>
         </div>
       </div>
-    </Section>
+    </DashboardSection>
   );
 }

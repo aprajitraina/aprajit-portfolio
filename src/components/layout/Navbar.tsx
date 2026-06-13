@@ -1,9 +1,11 @@
-import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { FileDown, Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { BrandMarkNav } from "../brand/BrandMark";
 import { NAV_SECTIONS, SITE } from "../../data/site";
 import type { SectionId } from "../../data/site";
-import { ThemeToggle } from "./ThemeToggle";
+
+const IDLE_MS = 2000;
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -12,70 +14,128 @@ function scrollToId(id: string) {
 
 export function Navbar({ active }: { active: SectionId }) {
   const [open, setOpen] = useState(false);
+  const [idleHidden, setIdleHidden] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const reduced = Boolean(reducedMotion);
+
+  useEffect(() => {
+    if (reduced || open) {
+      setIdleHidden(false);
+      return;
+    }
+
+    let hideTimer: ReturnType<typeof setTimeout>;
+    const bump = () => {
+      setIdleHidden(false);
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => setIdleHidden(true), IDLE_MS);
+    };
+
+    bump();
+    window.addEventListener("mousemove", bump);
+    window.addEventListener("touchstart", bump, { passive: true });
+    window.addEventListener("keydown", bump);
+    window.addEventListener("scroll", bump, { passive: true });
+
+    return () => {
+      window.removeEventListener("mousemove", bump);
+      window.removeEventListener("touchstart", bump);
+      window.removeEventListener("keydown", bump);
+      window.removeEventListener("scroll", bump);
+      window.clearTimeout(hideTimer);
+    };
+  }, [reduced, open]);
+
+  const barHidden = idleHidden && !open && !reduced;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6">
-        <nav
-          className="flex items-center gap-3 rounded-xl border border-border/80 bg-surface/70 px-3 py-2 shadow-[var(--shadow-nav)] backdrop-blur-xl supports-[backdrop-filter]:bg-surface/55"
-          aria-label="Primary"
-        >
-          <button
-            type="button"
-            onClick={() => scrollToId("home")}
-            className="group flex min-w-0 shrink-0 flex-col items-start text-left"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 ${barHidden ? "pointer-events-none" : "pointer-events-auto"}`}
+    >
+      <motion.div
+        className="overflow-hidden"
+        initial={false}
+        animate={{
+          opacity: barHidden ? 0 : 1,
+          y: barHidden ? -12 : 0,
+        }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="mx-auto max-w-[min(100%,1680px)] px-4 pt-3 sm:px-6 lg:px-8">
+          <nav
+            className="glass-nav flex items-center gap-3 rounded-xl px-3 py-2"
+            aria-label="Primary"
           >
-            <span className="font-mono text-[11px] tracking-wide text-muted">
-              {SITE.handle}
-            </span>
-            <span className="truncate font-display text-sm font-semibold text-foreground">
-              {SITE.name}
-            </span>
-          </button>
-
-          <div className="hidden min-w-0 flex-1 justify-center md:flex">
-            <ul className="flex items-center gap-1">
-              {NAV_SECTIONS.map((s) => {
-                const isActive = active === s.id;
-                return (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => scrollToId(s.id)}
-                      className={`relative rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                        isActive ? "text-foreground" : "text-muted hover:text-foreground"
-                      }`}
-                    >
-                      {s.label}
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-pill"
-                          className="absolute inset-0 -z-10 rounded-lg bg-foreground/[0.06] ring-1 ring-foreground/[0.08]"
-                          transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                        />
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <ThemeToggle />
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/80 text-foreground md:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => scrollToId("home")}
+              className="group flex min-w-0 shrink-0 items-center gap-2.5 text-left sm:gap-3"
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="sr-only">Toggle menu</span>
+              <span
+                className="glass-surface flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-white/[0.08] sm:h-10 sm:w-10 sm:rounded-xl"
+                style={{ overflow: "visible" }}
+              >
+                <BrandMarkNav />
+              </span>
+              <span className="flex min-w-0 flex-col items-start gap-0.5">
+                <span className="truncate font-display text-sm font-semibold tracking-tight text-foreground sm:text-[0.95rem]">
+                  {SITE.name}
+                </span>
+                <span className="text-[11px] font-medium leading-none text-muted sm:text-xs">{SITE.brandTagline}</span>
+              </span>
             </button>
-          </div>
-        </nav>
-      </div>
+
+            <div className="hidden min-w-0 flex-1 justify-center md:flex">
+              <ul className="flex items-center gap-0.5">
+                {NAV_SECTIONS.map((s) => {
+                  const isActive = active === s.id;
+                  return (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToId(s.id)}
+                        className={`relative rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                          isActive ? "text-foreground" : "text-muted hover:text-foreground"
+                        }`}
+                      >
+                        {s.label}
+                        {isActive && (
+                          <motion.span
+                            layoutId="nav-pill"
+                            className="absolute inset-0 -z-10 rounded-lg bg-primary/10 ring-1 ring-primary/25"
+                            transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                          />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <a
+                href={SITE.resumePath}
+                download
+                className="hidden h-9 w-9 items-center justify-center rounded-lg border border-border/80 text-muted transition-colors hover:border-primary/35 hover:bg-primary/5 hover:text-foreground sm:inline-flex"
+                aria-label="Download resume PDF"
+              >
+                <FileDown className="h-4 w-4" aria-hidden />
+              </a>
+              <button
+                type="button"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/90 text-foreground transition-colors hover:border-primary/35 hover:bg-primary/5 md:hidden"
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                onClick={() => setOpen((v) => !v)}
+              >
+                {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+                <span className="sr-only">Toggle menu</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </motion.div>
 
       <AnimatePresence>
         {open && (
@@ -85,8 +145,20 @@ export function Navbar({ active }: { active: SectionId }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="border-b border-border bg-surface/95 px-4 py-3 backdrop-blur-xl md:hidden"
+            className="pointer-events-auto border-b border-white/[0.06] bg-[rgba(8,12,22,0.88)] px-4 py-3 backdrop-blur-2xl supports-[backdrop-filter]:bg-[rgba(8,12,22,0.75)] md:hidden"
           >
+            <div className="mb-3 flex items-center gap-3 border-b border-white/[0.06] pb-3">
+              <span
+                className="glass-surface flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-white/[0.08]"
+                style={{ overflow: "visible" }}
+              >
+                <BrandMarkNav />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-semibold text-foreground">{SITE.name}</p>
+                <p className="text-xs text-muted">{SITE.brandTagline}</p>
+              </div>
+            </div>
             <ul className="flex flex-col gap-1">
               {NAV_SECTIONS.map((s) => (
                 <li key={s.id}>
@@ -94,8 +166,8 @@ export function Navbar({ active }: { active: SectionId }) {
                     type="button"
                     className={`flex w-full rounded-lg px-3 py-2 text-left text-sm ${
                       active === s.id
-                        ? "bg-foreground/[0.06] text-foreground"
-                        : "text-muted hover:bg-foreground/[0.04] hover:text-foreground"
+                        ? "bg-primary/10 text-foreground"
+                        : "text-muted hover:bg-white/[0.04] hover:text-foreground"
                     }`}
                     onClick={() => {
                       setOpen(false);

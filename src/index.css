@@ -1,57 +1,550 @@
 @import "tailwindcss";
 
+/* Dark-only — engineering OS: ~70% Linear/Vercel/Stripe, ~30% liquid glass */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Hero / marketing lockups — recruiter-facing headline stack */
+  --font-hero-display: "Inter", "Satoshi", "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-bg: #09090b;
-  --color-surface: #111113;
-  --color-border: #27272a;
-  --color-primary: #0078d4;
-  --color-secondary: #38bdf8;
-  --color-foreground: #fafafa;
-  --color-muted: #a1a1aa;
-  --color-success: #10b981;
-  --color-raised: #151518;
-  --color-console: #0c0c0f;
-  --shadow-nav: 0 8px 30px rgba(0, 0, 0, 0.35);
-  --shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.35);
-  --shadow-console: 0 24px 80px rgba(0, 0, 0, 0.45);
-  --grid-line: rgba(255, 255, 255, 0.03);
-  --glow-primary-opacity: 0.14;
+  --color-bg: #050810;
+  --color-surface: #0c1220;
+  --color-elevated: #141c2e;
+  --color-border: #334155;
+  --color-primary: #00c8ff;
+  --color-secondary: #3b82f6;
+  --color-foreground: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-success: #22c55e;
+  --color-raised: #1a2438;
+  --color-console: #0b1020;
+  --shadow-nav: 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --shadow-console: 0 24px 80px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 80px rgba(0, 200, 255, 0.12);
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --glow-primary-opacity: 0.16;
   --glow-secondary-opacity: 0.1;
+  --glass-blur: 18px;
+  --glass-blur-hover: 26px;
+  --spot-x: 50%;
+  --spot-y: 18%;
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-  --color-bg: #fafafa;
-  --color-surface: #ffffff;
-  --color-border: #e4e4e7;
-  --color-primary: #0078d4;
-  --color-secondary: #0284c7;
-  --color-foreground: #18181b;
-  --color-muted: #52525b;
-  --color-success: #059669;
-  --color-raised: #ececf0;
-  --color-console: #f1f5f9;
-  --shadow-nav: 0 8px 30px rgba(15, 23, 42, 0.06);
-  --shadow-panel: 0 20px 50px rgba(15, 23, 42, 0.06);
-  --shadow-console: 0 16px 48px rgba(15, 23, 42, 0.08);
-  --grid-line: rgba(0, 0, 0, 0.06);
-  --glow-primary-opacity: 0.09;
-  --glow-secondary-opacity: 0.07;
+@layer base {
+  :root {
+    --brand-cyan: #00c8ff;
+    --brand-blue: #3b82f6;
+    --brand-glow-soft: 0 0 20px rgba(0, 200, 255, 0.25);
+    --brand-glow-hover: 0 0 28px rgba(0, 200, 255, 0.38);
+  }
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
+@layer components {
+  .glass-surface {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, white 9%, transparent) 0%,
+      color-mix(in oklab, white 4%, transparent) 50%
+    );
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    border: 1px solid color-mix(in oklab, white 11%, transparent);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 color-mix(in oklab, white 8%, transparent);
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      backdrop-filter 0.35s ease;
+  }
+
+  .glass-surface:hover {
+    backdrop-filter: blur(var(--glass-blur-hover)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-hover)) saturate(165%);
+    border-color: color-mix(in oklab, var(--color-primary) 28%, transparent);
+    box-shadow:
+      0 6px 32px rgba(0, 0, 0, 0.42),
+      0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 10%, transparent);
+  }
+
+  .glass-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, white 10%, transparent) 0%,
+      color-mix(in oklab, white 4%, transparent) 42%,
+      color-mix(in oklab, var(--color-primary) 7%, transparent) 100%
+    );
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    border: 1px solid color-mix(in oklab, white 11%, transparent);
+    box-shadow:
+      0 4px 28px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 color-mix(in oklab, white 9%, transparent);
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease,
+      border-color 0.35s ease,
+      backdrop-filter 0.4s ease,
+      background 0.4s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px);
+    backdrop-filter: blur(var(--glass-blur-hover)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-hover)) saturate(165%);
+    border-color: color-mix(in oklab, var(--color-primary) 38%, transparent);
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.48),
+      0 0 0 1px color-mix(in oklab, var(--color-primary) 22%, transparent),
+      0 0 40px color-mix(in oklab, var(--color-primary) 12%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 12%, transparent);
+  }
+
+  .glass-nav {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, white 8%, transparent) 0%,
+      color-mix(in oklab, white 3%, transparent) 100%
+    );
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+    box-shadow:
+      var(--shadow-nav),
+      inset 0 1px 0 color-mix(in oklab, white 8%, transparent);
+    transition:
+      backdrop-filter 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .glass-nav:hover {
+    backdrop-filter: blur(28px) saturate(175%);
+    -webkit-backdrop-filter: blur(28px) saturate(175%);
+    border-color: color-mix(in oklab, var(--color-primary) 28%, transparent);
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.45),
+      0 0 0 1px color-mix(in oklab, var(--color-primary) 15%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 10%, transparent);
+  }
+
+  .glass-metric {
+    border-radius: 0.875rem;
+    background: linear-gradient(
+      145deg,
+      color-mix(in oklab, white 8%, transparent),
+      color-mix(in oklab, white 3%, transparent)
+    );
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 color-mix(in oklab, white 8%, transparent);
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      backdrop-filter 0.35s ease;
+  }
+
+  .glass-metric:hover {
+    transform: translateY(-3px);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-color: color-mix(in oklab, var(--color-primary) 32%, transparent);
+    box-shadow:
+      0 8px 36px rgba(0, 0, 0, 0.4),
+      0 0 0 1px color-mix(in oklab, var(--color-primary) 14%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 10%, transparent);
+  }
+
+  .glass-badge {
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, white 6%, transparent);
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 6%, transparent);
+    transition:
+      border-color 0.25s ease,
+      background 0.25s ease,
+      backdrop-filter 0.25s ease;
+  }
+
+  .glass-badge:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  /* Sharp, readable — diagrams, flows, terminal, code-like UI */
+  .technical-panel {
+    background: rgba(11, 16, 32, 0.94);
+    border: 1px solid rgba(51, 65, 85, 0.85);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .technical-node {
+    background: rgba(20, 28, 46, 0.95);
+    border: 1px solid rgba(51, 65, 85, 0.75);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  }
+
+  /* Primary CTA — liquid glass + sheen */
+  .btn-liquid-primary {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.625rem;
+    border: 1px solid color-mix(in oklab, var(--color-primary) 45%, transparent);
+    background: linear-gradient(
+      145deg,
+      color-mix(in oklab, var(--color-primary) 55%, #0369a1) 0%,
+      color-mix(in oklab, var(--color-primary) 75%, #0c4a6e) 100%
+    );
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    color: #fff;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, white 12%, transparent) inset,
+      0 8px 28px color-mix(in oklab, var(--color-primary) 25%, transparent);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.3s ease,
+      filter 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .btn-liquid-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      color-mix(in oklab, white 22%, transparent) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+  }
+
+  .btn-liquid-primary:hover {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, white 18%, transparent) inset,
+      0 12px 40px color-mix(in oklab, var(--color-primary) 32%, transparent);
+    filter: brightness(1.05);
+  }
+
+  .btn-liquid-primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-liquid-secondary {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.625rem;
+    border: 1px solid color-mix(in oklab, white 12%, transparent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, white 8%, transparent),
+      color-mix(in oklab, white 4%, transparent)
+    );
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    color: var(--color-foreground);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 8%, transparent),
+      0 4px 20px rgba(0, 0, 0, 0.3);
+    transition:
+      transform 0.25s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+
+  .btn-liquid-secondary:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 10%, transparent),
+      0 8px 28px rgba(0, 0, 0, 0.35),
+      0 0 0 1px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  }
+
+  .btn-liquid-ghost {
+    border-radius: 0.625rem;
+    background: transparent;
+    color: var(--color-muted);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-liquid-ghost:hover {
+    background: color-mix(in oklab, white 6%, transparent);
+    color: var(--color-foreground);
+  }
+
+  /* Carrier adapter — liquid glass logo rail (inside technical diagram) */
+  .carrier-logo-capsule {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.35s ease,
+      background 0.3s ease;
+  }
+
+  .carrier-logo-capsule:hover,
+  .carrier-logo-capsule[data-active="true"] {
+    transform: translateY(-2px) scale(1.05);
+    border-color: color-mix(in oklab, var(--color-primary) 45%, rgba(255, 255, 255, 0.12));
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      0 0 28px color-mix(in oklab, var(--color-primary) 22%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .carrier-marquee-rail {
+    position: relative;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  }
+
+  .carrier-marquee-rail::before,
+  .carrier-marquee-rail::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2.5rem;
+    z-index: 2;
+  }
+
+  .carrier-marquee-rail::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(11, 16, 32, 0.95), transparent);
+  }
+
+  .carrier-marquee-rail::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(11, 16, 32, 0.95), transparent);
+  }
+
+  .carrier-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: carrier-marquee-scroll 58s linear infinite;
+    will-change: transform;
+  }
+
+  .carrier-marquee-rail:hover .carrier-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes carrier-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .carrier-marquee-static {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  /* SaaS dashboard shell — rail · main · intelligence */
+  .dashboard-grid,
+  .dashboard-grid-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dashboard-intel {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    .dashboard-grid,
+    .dashboard-grid-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 280px);
+    }
+
+    .dashboard-rail {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .dashboard-grid,
+    .dashboard-grid-hero {
+      grid-template-columns: 196px minmax(0, 1fr) minmax(260px, 300px);
+    }
+
+    .dashboard-rail {
+      display: block;
+    }
+  }
+
+  /* Two-column layout when intelligence column is hidden (rail + main only) */
+  @media (min-width: 1024px) {
+    .dashboard-grid--no-intel,
+    .dashboard-grid-hero--no-intel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .dashboard-grid--no-intel,
+    .dashboard-grid-hero--no-intel {
+      grid-template-columns: 196px minmax(0, 1fr);
+    }
+  }
+
+  .intelligence-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Premium custom cursor — desktop only (class toggled via JS) */
+  .premium-cursor-ring {
+    border: 1px solid color-mix(in oklab, var(--color-primary) 55%, transparent);
+    background: transparent;
+    box-shadow:
+      0 0 12px color-mix(in oklab, var(--color-primary) 18%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, white 6%, transparent);
+    will-change: transform, width, height;
+  }
+
+  .premium-cursor-ring--button {
+    border-color: color-mix(in oklab, var(--color-primary) 70%, transparent);
+    box-shadow:
+      0 0 20px color-mix(in oklab, var(--color-primary) 28%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, white 10%, transparent);
+  }
+
+  .premium-cursor-ring--glow {
+    box-shadow:
+      0 0 18px color-mix(in oklab, var(--color-primary) 22%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, white 8%, transparent);
+  }
+
+  .premium-cursor-ring--text {
+    background: color-mix(in oklab, var(--color-primary) 35%, transparent);
+    border-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
+    box-shadow: 0 0 10px color-mix(in oklab, var(--color-primary) 15%, transparent);
+  }
+
+  .premium-cursor-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    box-shadow: 0 0 8px color-mix(in oklab, var(--color-primary) 45%, transparent);
+    will-change: transform;
+  }
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
+/* Cursor-driven glass shine & hover affordances */
+html.custom-cursor-enabled .glass-card,
+html.custom-cursor-enabled .glass-surface,
+html.custom-cursor-enabled .glass-metric,
+html.custom-cursor-enabled .glass-nav,
+html.custom-cursor-enabled .intelligence-panel {
+  --cursor-shine-x: 50%;
+  --cursor-shine-y: 50%;
+  --cursor-shine-opacity: 0;
+}
+
+html.custom-cursor-enabled .glass-card::after,
+html.custom-cursor-enabled .glass-metric::after,
+html.custom-cursor-enabled .intelligence-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    140px circle at var(--cursor-shine-x) var(--cursor-shine-y),
+    rgba(255, 255, 255, 0.1),
+    transparent 58%
+  );
+  opacity: var(--cursor-shine-opacity);
+  transition: opacity 0.22s ease;
+}
+
+html.custom-cursor-enabled .technical-node.cursor-node-glow {
+  border-color: color-mix(in oklab, var(--color-primary) 42%, transparent) !important;
+  box-shadow:
+    0 0 22px rgba(14, 165, 233, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+html.custom-cursor-enabled .carrier-logo-capsule.cursor-logo-spotlight {
+  background-image: radial-gradient(
+    80px circle at var(--logo-spot-x) var(--logo-spot-y),
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.05) 45%,
+    transparent 70%
+  );
+}
+
+html.custom-cursor-enabled,
+html.custom-cursor-enabled * {
+  cursor: none !important;
+}
+
+html.custom-cursor-enabled input,
+html.custom-cursor-enabled textarea,
+html.custom-cursor-enabled select,
+html.custom-cursor-enabled [contenteditable="true"] {
+  cursor: text !important;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -59,12 +552,38 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  .glass-card:hover,
+  .glass-metric:hover {
+    transform: none;
+  }
+
+  .btn-liquid-primary::after {
+    display: none;
+  }
+
+  .carrier-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .carrier-logo-capsule:hover,
+  .carrier-logo-capsule[data-active="true"] {
+    transform: none;
+  }
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 120% 80% at var(--spot-x) var(--spot-y), rgba(14, 165, 233, 0.09), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 80% 100%, rgba(30, 58, 138, 0.35), transparent 50%),
+    linear-gradient(168deg, #02040a 0%, #050a14 28%, #080f1f 55%, #03060f 100%);
+  background-attachment: fixed;
   color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -72,11 +591,11 @@ body {
 }
 
 ::selection {
-  background-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  background-color: color-mix(in oklab, var(--color-primary) 38%, transparent);
   color: var(--color-foreground);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }

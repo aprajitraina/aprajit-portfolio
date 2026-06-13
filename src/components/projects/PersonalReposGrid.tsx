@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { AlertCircle, GitBranch, GitFork, Star } from "lucide-react";
 import { useState } from "react";
-import { SITE } from "../../data/site";
 import { GITHUB_USERNAME, usePersonalRepos } from "../../hooks/usePersonalRepos";
 import type { GitHubRepoSummary } from "../../types/githubRepo";
 import { RepoBriefModal } from "./RepoBriefModal";
@@ -127,12 +126,12 @@ export function PersonalReposGrid() {
             Add repos in{" "}
             <code className="rounded bg-raised px-1.5 py-0.5 font-mono text-xs text-foreground">
               src/data/personalRepos.manual.ts
-            </code>{" "}
-            or view your profile on{" "}
-            <a className="text-primary underline-offset-2 hover:underline" href={SITE.social.github}>
-              GitHub
-            </a>
-            .
+            </code>
+            . Your GitHub profile is linked once in the{" "}
+            <a className="text-primary underline-offset-2 hover:underline" href="#contact">
+              Contact
+            </a>{" "}
+            section.
           </p>
         </div>
       )}
@@ -156,14 +155,9 @@ export function PersonalReposGrid() {
           <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <p className="font-mono text-xs text-muted">
               Source:{" "}
-              <a
-                href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-secondary hover:underline"
-              >
+              <span className="font-mono text-foreground">
                 github.com/{GITHUB_USERNAME}
-              </a>
+              </span>
               {state.result.status === "manual-only" && (
                 <span className="ml-2 rounded border border-border px-2 py-0.5 text-[10px] uppercase tracking-wide">
                   Manual list

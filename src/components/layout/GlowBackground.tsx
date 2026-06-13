@@ -1,7 +1,32 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 export function GlowBackground() {
   const reduce = useReducedMotion();
+  const rafRef = useRef<number | null>(null);
+  const pendingRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (reduce) return;
+    const root = document.documentElement;
+
+    const onMove = (e: MouseEvent) => {
+      pendingRef.current = { x: e.clientX, y: e.clientY };
+      if (rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        const { x, y } = pendingRef.current;
+        root.style.setProperty("--spot-x", `${(x / window.innerWidth) * 100}%`);
+        root.style.setProperty("--spot-y", `${(y / window.innerHeight) * 100}%`);
+      });
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, [reduce]);
 
   return (
     <div
@@ -11,28 +36,28 @@ export function GlowBackground() {
       <div className="absolute inset-0 bg-bg" />
       {!reduce && (
         <motion.div
-          className="absolute -left-[20%] top-[-25%] h-[55vh] w-[55vh] rounded-full"
+          className="absolute -left-[18%] top-[-20%] h-[58vh] w-[58vh] rounded-full"
           style={{
             background:
-              "radial-gradient(closest-side, #0078d4 0%, rgba(0,120,212,0.15) 45%, transparent 70%)",
-            filter: "blur(2px)",
+              "radial-gradient(closest-side, rgba(14,165,233,0.2) 0%, rgba(14,165,233,0.07) 45%, transparent 70%)",
+            filter: "blur(1px)",
             opacity: "var(--glow-primary-opacity)",
           }}
-          animate={{ x: [0, 24, 0], y: [0, 18, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ x: [0, 20, 0], y: [0, 14, 0] }}
+          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
       {!reduce && (
         <motion.div
-          className="absolute -right-[15%] bottom-[-20%] h-[50vh] w-[50vh] rounded-full"
+          className="absolute -right-[12%] bottom-[-18%] h-[52vh] w-[52vh] rounded-full"
           style={{
             background:
-              "radial-gradient(closest-side, #38bdf8 0%, rgba(56,189,248,0.12) 50%, transparent 72%)",
-            filter: "blur(2px)",
+              "radial-gradient(closest-side, rgba(56,189,248,0.14) 0%, rgba(56,189,248,0.05) 50%, transparent 72%)",
+            filter: "blur(1px)",
             opacity: "var(--glow-secondary-opacity)",
           }}
-          animate={{ x: [0, -20, 0], y: [0, -14, 0] }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ x: [0, -18, 0], y: [0, -12, 0] }}
+          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
       <div
@@ -40,7 +65,7 @@ export function GlowBackground() {
         style={{
           backgroundImage:
             "linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
-          backgroundSize: "100% 48px",
+          backgroundSize: "100% 44px",
         }}
       />
     </div>

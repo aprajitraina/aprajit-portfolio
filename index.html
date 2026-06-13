@@ -2,47 +2,41 @@
 <html lang="en">
   <head>
     <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("portfolio-theme");
-          document.documentElement.setAttribute(
-            "data-theme",
-            t === "light" || t === "dark" ? t : "dark",
-          );
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
+      document.documentElement.setAttribute("data-theme", "dark");
     </script>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Aprajit Shandilya — Software Engineer and .NET Full Stack Developer building scalable ASP.NET Core APIs, clean architectures, and enterprise systems with C#, MySQL, Redis, and React."
+      content="Aprajit Shandilya — Software engineer building insurer integrations, policy issuance systems, and distributed ASP.NET Core platforms at enterprise scale."
     />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#050810" />
     <meta name="author" content="Aprajit Shandilya" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aprajit Shandilya | .NET Full Stack Engineer" />
+    <meta property="og:title" content="Aprajit Shandilya | InsurTech & Distributed Systems" />
     <meta
       property="og:description"
-      content="Backend-focused engineer delivering insurer integrations, CRM platforms, and high-throughput APIs with Clean Architecture and SOLID principles."
+      content="Insurance platforms, carrier integrations, high-throughput APIs — ASP.NET Core, React, Redis, MySQL, REST, Docker, Azure."
     />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="/brand/mark-512.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aprajit Shandilya | .NET Full Stack Engineer" />
+    <meta name="twitter:title" content="Aprajit Shandilya | InsurTech & Distributed Systems" />
     <meta
       name="twitter:description"
-      content="Enterprise .NET, ASP.NET Core, React, MySQL, Redis — architecture-first portfolio."
+      content="Engineering insurance platforms and distributed software systems."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>Aprajit Shandilya | .NET Full Stack Engineer</title>
+    <title>Aprajit Shandilya | InsurTech & Distributed Systems</title>
   </head>
   <body>
     <div id="root"></div>
