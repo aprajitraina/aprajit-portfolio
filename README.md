@@ -6,7 +6,7 @@ Production-ready Vite + React + TypeScript portfolio with Tailwind CSS v4, Frame
 
 Place your PDF at:
 
-`public/Aprajit_Shandilya_Resume_Dotnet.pdf`
+`public/Aprajit_Shandilya_Software_Engineer_Resume.pdf`
 
 so the **Download Resume** actions resolve correctly (or update `resumePath` in `src/data/site.ts`).
 

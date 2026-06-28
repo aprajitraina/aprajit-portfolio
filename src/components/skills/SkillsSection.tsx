@@ -14,8 +14,8 @@ export function SkillsSection() {
             Skills
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Six groups — server-side, frontend, data, delivery, architecture, and domain — so hiring teams can
-            scan depth without noise.
+            Seven groups — languages, backend, frontend, architecture, data, cloud, and tools — aligned with my
+            resume for quick recruiter scanning.
           </p>
         </div>
 

@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Download, Layers, LineChart } from "lucide-react";
+import { Layers, LineChart } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AnchorButton, Button } from "../ui/Button";
+import { Button } from "../ui/Button";
+import { ResumeActions } from "../resume/ResumeActions";
 import { DashboardSection } from "../layout/DashboardSection";
 import { SITE } from "../../data/site";
 import { InsurTechOrchestration } from "./InsurTechOrchestration";
@@ -191,10 +192,7 @@ export function HeroSection() {
             <LineChart className="h-4 w-4" aria-hidden />
             Explore Projects
           </Button>
-          <AnchorButton variant="secondary" href={SITE.resumePath} download>
-            <Download className="h-4 w-4" aria-hidden />
-            Download Resume
-          </AnchorButton>
+          <ResumeActions />
         </motion.div>
       </div>
     </DashboardSection>

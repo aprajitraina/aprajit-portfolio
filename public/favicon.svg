@@ -1,17 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#050810" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Aprajit Shandilya">
   <defs>
-    <linearGradient id="a" x1="16" y1="4" x2="16" y2="28" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00C8FF" />
-      <stop offset="1" stop-color="#3B82F6" />
+    <linearGradient id="brand" x1="256" y1="72" x2="256" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D4FF" />
+      <stop offset="0.35" stop-color="#00C8FF" />
+      <stop offset="1" stop-color="#2563EB" />
     </linearGradient>
   </defs>
-  <g stroke="url(#a)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.15">
-    <path d="M16 4.2 7.2 27.8M16 4.2 24.8 27.8M10.2 18.6H21.8" />
-  </g>
-  <g fill="url(#a)">
-    <circle cx="16" cy="4.2" r="1.05" />
-    <circle cx="7.2" cy="27.8" r="0.9" />
-    <circle cx="24.8" cy="27.8" r="0.9" />
-  </g>
+  <rect width="512" height="512" rx="112" fill="#050816" />
+  <path
+    fill="url(#brand)"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M256 68
+       C244 68 104 384 96 408
+       c-8 18 6 34 24 34
+       h46
+       c11 0 20-6 25-17
+       l38-92
+       h102
+       l38 92
+       c5 11 14 17 25 17
+       h46
+       c18 0 32-16 24-34
+       C408 384 268 68 256 68
+       Z
+       M256 176
+       l-56 136
+       h112
+       Z"
+  />
 </svg>

@@ -77,7 +77,7 @@ const portfolioBrief: RepoBrief = {
     { layer: "Scripts", tech: "npm run dev | build | preview (see README)" },
   ],
   working:
-    "Clone the repo, npm install, npm run dev. Edit src/data/site.ts for profile copy and links; extend src/data/repoBriefs.ts for repo modal text; add public/Aprajit_Shandilya_Resume_Dotnet.pdf or change resumePath. Production: tsc && vite build outputs static files to dist/.",
+    "Clone the repo, npm install, npm run dev. Edit src/data/site.ts for profile copy and links; extend src/data/repoBriefs.ts for repo modal text; add public/Aprajit_Shandilya_Software_Engineer_Resume.pdf or change resumePath. Production: tsc && vite build outputs static files to dist/.",
 };
 
 export const REPO_BRIEFS: Record<string, RepoBrief> = {

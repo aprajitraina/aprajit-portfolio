@@ -3,18 +3,19 @@ export const SITE = {
   /** Monospace handle — optional; not used in primary nav brand lockup */
   handle: "APRAJIT_SHANDILYA",
   /** Navbar + hero — primary professional label */
-  brandTagline: "Software Engineer",
-  role: "InsurTech platforms, carrier integrations & distributed ASP.NET Core systems",
+  brandTagline: "Software Engineer | .NET Full Stack Developer",
+  role: "Full-stack InsurTech · 25+ carrier integrations · ASP.NET Core & React.js",
   location: "Noida, India",
+  phone: "+91-9596622745",
   experienceYears: "3+",
-  headline: "Engineering Insurance Platforms That Power Enterprise Scale",
+  headline: "Building Scalable Full-Stack Applications for Enterprise Insurance Platforms",
   summary:
-    "Software Engineer with 3+ years building insurer integrations, policy issuance systems, and distributed software services using ASP.NET Core, React, Redis, MySQL, Docker, and Azure DevOps.",
+    "Software Engineer with 3+ years of experience building scalable full-stack applications using C#, ASP.NET Core, React.js, MySQL, and Redis. Skilled in designing high-performance APIs, building modern React.js front ends, integrating 25+ insurance providers, and applying Clean Architecture and SOLID principles. Experienced in modernizing legacy applications, optimizing backend performance, and translating business requirements into scalable technical solutions.",
   stats: [
     { label: "Years experience", value: "3+" },
-    { label: "Insurance carriers", value: "10+" },
-    { label: "Production enhancements", value: "350+" },
+    { label: "Insurance providers", value: "25+" },
     { label: "API latency reduction", value: "30%" },
+    { label: "Faster partner onboarding", value: "~25%" },
   ],
   social: {
     email: "aprajitraina@gmail.com",
@@ -23,25 +24,26 @@ export const SITE = {
     pinterest: "https://in.pinterest.com/aprajitr/tech/",
     substack: "https://substack.com/@aprajitraina",
   },
-  resumePath: "/Aprajit_Shandilya_Resume_Dotnet.pdf",
+  portfolioUrl: "https://aprajit-portfolio.vercel.app",
+  resumePath: "/Aprajit_Shandilya_Software_Engineer_Resume.pdf",
   /** Primary hiring CTA — recruiter-focused subject line */
   opportunityMail:
-    "mailto:aprajitraina@gmail.com?subject=Opportunity%20%E2%80%94%20Software%20Developer%20%2F%20Full%20Stack%20%28Aprajit%20Shandilya%29",
+    "mailto:aprajitraina@gmail.com?subject=Opportunity%20%E2%80%94%20Software%20Engineer%20%2F%20.NET%20Full%20Stack%20%28Aprajit%20Shandilya%29",
   /** Hero column — professional headshot (replaces logo + tagline lockup) */
   heroPortraitSrc: "/profile/aprajit.png",
 } as const;
 
 /** Full-fidelity raster for OG / sharing only — UI uses inline SVG (`BrandMark*`) */
-export const BRAND_IDENTITY_PNG = "/brand/identity.png" as const;
+export const BRAND_IDENTITY_PNG = "/brand/mark-512.png" as const;
 /** Legacy path — kept if external links reference it */
 export const BRAND_LOGO = BRAND_IDENTITY_PNG;
 
 /** Contact section — trust row (numeric portion animates on scroll) */
 export const CONTACT_TRUST_METRICS = [
   { label: "Years Experience", end: 3, suffix: "+" },
-  { label: "Insurance Integrations", end: 10, suffix: "+" },
-  { label: "Production Enhancements", end: 350, suffix: "+" },
-  { label: "API Latency Improvement", end: 30, suffix: "%" },
+  { label: "Insurance Providers", end: 25, suffix: "+" },
+  { label: "API Latency Reduction", end: 30, suffix: "%" },
+  { label: "Faster Partner Onboarding", end: 25, suffix: "%" },
 ] as const;
 
 export const NAV_SECTIONS = [
@@ -51,16 +53,18 @@ export const NAV_SECTIONS = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
+  { id: "education", label: "Education" },
   { id: "now", label: "Now" },
   { id: "contact", label: "Contact" },
 ] as const;
 
 export type SectionId = (typeof NAV_SECTIONS)[number]["id"];
 
-/** Production work at Ebix / professional capacity — compact cards + modal detail */
+/** Production work at Ebix — compact cards + modal detail */
 export type ProfessionalProject = {
   readonly id: string;
   readonly name: string;
+  readonly duration?: string;
   readonly description: string;
   readonly techStack: readonly string[];
   /** Short label for badge (e.g. "Layered APIs") */
@@ -68,87 +72,138 @@ export type ProfessionalProject = {
   readonly detail: {
     readonly overview: string;
     readonly architecture: string;
+    readonly contributions: readonly string[];
     readonly impact: readonly string[];
   };
 };
 
 export const PROFESSIONAL_PROJECTS: readonly ProfessionalProject[] = [
   {
-    id: "insurance-integrations",
-    name: "Insurance Platform Integrations",
+    id: "insurance-api-integration",
+    name: "Insurance API Integration Platform",
+    duration: "Dec 2024 – Present",
     description:
-      "Integrated multiple insurance carriers and built quote, proposal, and policy issuance workflows.",
-    techStack: ["ASP.NET Core", "MySQL", "Redis", "REST APIs"],
-    architectureBadge: "Adapter layer · REST",
+      "Centralized ASP.NET Core integration platform standardizing connectivity across insurance partners with reusable frameworks and shared API components.",
+    techStack: ["ASP.NET Core", "C#", "MySQL", "Redis", "REST APIs", "Azure DevOps", "Docker"],
+    architectureBadge: "Integration platform · CI/CD",
     detail: {
       overview:
-        "Owned insurer-facing integration paths across motor, health, travel, and related lines—normalizing outbound calls, validation, and error handling so product teams could ship new carriers without reinventing the wheel each time.",
+        "Designed and developed a centralized API integration platform in ASP.NET Core and C# to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
       architecture:
-        "ASP.NET Core services behind a stable internal façade: adapter modules per carrier, shared validation and logging pipelines, Redis-backed hot paths, and MySQL as the system of record for quotes and bind-ready payloads.",
+        "Reusable insurer integration frameworks and shared API components with SOLID principles, Dependency Injection, and modular architecture. Redis caching and tuned MySQL queries on high-throughput REST endpoints. CI/CD via Azure DevOps and Docker.",
+      contributions: [
+        "Built reusable insurer integration frameworks and shared API components.",
+        "Collaborated with insurer partners and internal stakeholders on API contracts and data validation.",
+        "Set up CI/CD pipelines using Azure DevOps and Docker for reliable releases.",
+      ],
       impact: [
-        "Faster carrier onboarding through reusable integration building blocks.",
-        "Clearer operational signals when outbound calls fail or degrade.",
-        "Less bespoke glue code per insurer—more consistent engineering velocity.",
+        "Cut onboarding time for new insurance partners by approximately 25%.",
+        "Reduced API latency by 30% through caching, query tuning, and endpoint optimization.",
+        "Improved maintainability with modular, extensible backend services.",
       ],
     },
   },
   {
-    id: "policy-issuance",
-    name: "Policy Issuance System",
-    description: "Automated proposal generation and policy issuance across multiple insurance products.",
-    techStack: ["ASP.NET Core", "MySQL", "Redis", "REST APIs"],
-    architectureBadge: "Workflow engine · OLTP",
+    id: "crm-modernization",
+    name: "CRM Modernization Platform",
+    duration: "Sep 2023 – Nov 2024",
+    description:
+      "Migration of legacy PHP-based CRM to .NET 8 and React.js with Clean Architecture and modular, testable services.",
+    techStack: ["ASP.NET Core", ".NET 8", "React.js", "MySQL", "REST APIs"],
+    architectureBadge: "Clean Architecture · Strangler",
     detail: {
       overview:
-        "Built and extended issuance pipelines that turn approved proposals into production policies—coordinating numbering, documents, payments context, and persistence with the rest of the policy admin stack.",
+        "Contributed to migrating a legacy PHP-based CRM to .NET 8 and React.js, analyzing existing business logic and re-implementing it using modern, maintainable design patterns.",
       architecture:
-        "Transactional services in ASP.NET Core orchestrating issuance steps, Redis for short-lived session and cache acceleration, and MySQL for durable policy and proposal records with clear audit boundaries.",
+        "Monolithic business modules refactored into modular, independently testable services with clear separation of concerns. ASP.NET Core REST APIs connect the React.js front end to backend services during the migration.",
+      contributions: [
+        "Refactored monolithic modules into modular services following Clean Architecture.",
+        "Developed reusable React.js components, operational dashboards, and workflow modules.",
+        "Designed and exposed REST APIs in ASP.NET Core for front-end integration.",
+      ],
       impact: [
-        "More reliable issuance with fewer manual interventions on high-volume products.",
-        "Tighter coupling between proposal state and policy records for downstream servicing.",
-        "Performance headroom through caching and disciplined query paths.",
+        "Improved user productivity through modern CRM dashboards and workflows.",
+        "Reduced migration risk with clearer service boundaries and testable modules.",
+        "Smoother data flow between React.js UI and .NET backend during cutover.",
       ],
     },
   },
   {
-    id: "crm-platform",
-    name: "CRM Platform",
-    description: "Agent management, lead tracking, and operational workflows.",
-    techStack: ["ASP.NET Core", "React", "MySQL", "REST APIs"],
-    architectureBadge: "Modular services",
+    id: "pos-crm-operations",
+    name: "POS CRM and Insurance Operations Platform",
+    duration: "Mar 2023 – Aug 2023",
+    description:
+      "Backend modules for POS CRM and Operations CRM supporting insurance sales workflows, plus OCR-based document processing.",
+    techStack: ["ASP.NET Core", "MySQL", "REST APIs"],
+    architectureBadge: "CRM · OCR pipelines",
     detail: {
       overview:
-        "Contributed to CRM capabilities used by agents and operations—lead lifecycle, follow-ups, and workflow hooks that sit next to core insurance transactions.",
+        "Developed and enhanced backend modules for POS CRM and Operations CRM using ASP.NET Core and MySQL, supporting day-to-day insurance sales and operations workflows.",
       architecture:
-        "API-first .NET services with a React surface for operational users; shared auth and domain contracts with adjacent insurance systems to avoid duplicate sources of truth.",
+        "ASP.NET Core services with MySQL persistence, OCR-based document processing for policy and customer data extraction, and optimized queries and stored procedures for reporting and transactional consistency.",
+      contributions: [
+        "Built and maintained OCR-based document processing modules.",
+        "Enhanced POS CRM and Operations CRM backend capabilities.",
+        "Optimized MySQL queries and stored procedures for reporting and validation.",
+      ],
       impact: [
-        "Smoother agent workflows with less context switching between tools.",
-        "Incremental features shipped with clearer service boundaries.",
-        "Better alignment between UI state and server-side business rules.",
+        "Automated extraction of policy and customer data from documents.",
+        "Supported reliable day-to-day insurance sales and operations workflows.",
+        "Improved reporting and transactional consistency on operational data paths.",
       ],
     },
   },
   {
-    id: "legacy-modernization",
-    name: "Legacy Modernization",
-    description: "Migrated PHP applications to ASP.NET Core with improved maintainability and performance.",
-    techStack: ["ASP.NET Core", "MySQL", "REST APIs", "React"],
-    architectureBadge: "Strangler migration",
+    id: "insurer-integration-modules",
+    name: "Backend API Development and Insurer Integration Modules",
+    duration: "Sep 2022 – Feb 2023",
+    description:
+      "REST APIs for HDFC, Bajaj, and Tata AIG motor insurance quote and proposal workflows with MySQL persistence.",
+    techStack: ["ASP.NET Core", "C#", "MySQL", "REST APIs", "SQL"],
+    architectureBadge: "Motor integrations · OLTP",
     detail: {
       overview:
-        "Participated in moving legacy PHP modules into .NET—reducing risk by strangler-style cutovers and tightening layering so new business rules did not leak across the stack.",
+        "Developed and integrated REST APIs for HDFC, Bajaj, and Tata AIG motor insurance quote and proposal workflows, implementing core logic for premium calculation, policy validation, and proposal generation.",
       architecture:
-        "ASP.NET Core APIs replacing PHP endpoints over time, relational data migrated or synchronized incrementally, and a modern React shell where the UX needed to scale beyond server-rendered pages.",
+        "ASP.NET Core REST APIs with MySQL for data persistence, retrieval, and reporting via optimized SQL queries and stored procedures for insurer integration modules.",
+      contributions: [
+        "Implemented premium calculation, policy validation, and proposal generation logic.",
+        "Integrated motor insurance quote and proposal workflows for three major carriers.",
+        "Wrote and optimized SQL queries and stored procedures in MySQL.",
+      ],
       impact: [
-        "Lower change risk through parallel-running paths during migration.",
-        "Improved maintainability with DI, typed APIs, and testable services.",
-        "Better performance characteristics on hot read/write paths.",
+        "Enabled production motor quote and proposal flows for HDFC, Bajaj, and Tata AIG.",
+        "Established foundational integration patterns reused across later carrier work.",
+        "Reliable data persistence and retrieval for insurer-facing modules.",
+      ],
+    },
+  },
+  {
+    id: "qa-automation-platform",
+    name: "Internal QA Automation Platform",
+    description:
+      "Independently designed QA automation platform using Python, FastAPI, Selenium, and Pytest for test execution and reporting.",
+    techStack: ["Python", "FastAPI", "Selenium", "Pytest"],
+    architectureBadge: "Test automation · Internal tool",
+    detail: {
+      overview:
+        "Independently designed and developed a QA automation platform using Python, FastAPI, Selenium, and Pytest to automate test execution, reporting, and notifications.",
+      architecture:
+        "FastAPI backend orchestrating Selenium-based test runs with Pytest, automated reporting, screenshot capture, and notification workflows to reduce manual testing effort.",
+      contributions: [
+        "Designed and built the platform end-to-end as an independent initiative.",
+        "Automated test execution, reporting, screenshot capture, and notifications.",
+      ],
+      impact: [
+        "Reduced manual testing effort across QA workflows.",
+        "Improved visibility into test results through automated reporting.",
+        "Accelerated feedback loops for production-bound releases.",
       ],
     },
   },
 ];
 
-/** Side projects — compact cards with GitHub + optional live demo; flagship opens in-app modal */
+/** Side projects — not on resume; shown under “Other Projects” */
 export type PersonalProject = {
   readonly id: string;
   readonly name: string;
@@ -163,7 +218,7 @@ export type PersonalProject = {
   readonly cardMetrics?: readonly string[];
 };
 
-export const PERSONAL_PROJECTS: readonly PersonalProject[] = [
+export const OTHER_PROJECTS: readonly PersonalProject[] = [
   {
     id: "lifeos",
     name: "LifeOS",
@@ -181,7 +236,7 @@ export const PERSONAL_PROJECTS: readonly PersonalProject[] = [
     ],
     githubUrl: "https://github.com/aprajitraina",
     flagship: true,
-    flagshipTag: "Flagship Project",
+    flagshipTag: "Side project",
     cardMetrics: ["10+ Planned modules", "AI Powered", "Full stack", "Platform architecture"],
   },
   {
@@ -206,54 +261,146 @@ export const PERSONAL_PROJECTS: readonly PersonalProject[] = [
     description: "Interactive engineering portfolio.",
     techStack: ["React", "TypeScript", "Tailwind", "Vite"],
     githubUrl: "https://github.com/aprajitraina/aprajit-portfolio",
-    liveDemoUrl: undefined,
+    liveDemoUrl: SITE.portfolioUrl,
   },
 ];
 
+/** @deprecated Use OTHER_PROJECTS — kept for imports during transition */
+export const PERSONAL_PROJECTS = OTHER_PROJECTS;
+
+export type ExperienceEngagement = {
+  readonly title: string;
+  readonly duration: string;
+  readonly technologies: readonly string[];
+  readonly bullets: readonly string[];
+};
+
 export const EXPERIENCE = {
   company: "Ebix Technologies Ltd.",
-  role: "Program Analyst – Software Engineer",
+  role: "Program Analyst",
   duration: "Sep 2022 – Present",
   location: "Noida, India",
-  achievements: [
-    "Delivered and maintained 29+ insurance products",
-    "Built high-throughput ASP.NET Core APIs",
-    "Reduced API latency by 30%",
-    "Developed reusable React components",
-    "Enhanced POS CRM systems",
-    "Improved OCR workflows",
-    "Implemented workflow automation",
-    "Delivered 350+ production enhancements",
-    "Worked on insurer integrations",
-    "Applied SOLID principles and Clean Architecture",
-  ],
+  engagements: [
+    {
+      title: "Insurance API Integration Platform",
+      duration: "Dec 2024 – Present",
+      technologies: ["ASP.NET Core", "C#", "MySQL", "Redis", "Azure DevOps", "Docker"],
+      bullets: [
+        "Designed and developed a centralized API integration platform in ASP.NET Core and C# to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
+        "Built reusable insurer integration frameworks and shared API components, cutting onboarding time for new insurance partners by approximately 25%.",
+        "Reduced API latency by 30% by optimizing high-throughput REST endpoints, introducing Redis caching, and tuning MySQL queries for faster response times under load.",
+        "Designed reusable backend services applying SOLID principles, Dependency Injection, and modular architecture patterns to keep the codebase maintainable and extensible.",
+        "Collaborated with insurer partners and internal stakeholders to gather integration requirements, define API contracts, and validate quote and proposal data accuracy.",
+        "Set up CI/CD pipelines using Azure DevOps and Docker to streamline deployment, reduce manual release effort, and improve delivery reliability.",
+      ],
+    },
+    {
+      title: "CRM Modernization Platform",
+      duration: "Sep 2023 – Nov 2024",
+      technologies: ["ASP.NET Core", ".NET 8", "React.js", "MySQL", "REST APIs"],
+      bullets: [
+        "Contributed to migrating a legacy PHP-based CRM to .NET 8 and React.js, analyzing existing business logic and re-implementing it using modern, maintainable design patterns.",
+        "Refactored monolithic business modules into modular, independently testable services with clear separation of concerns, following Clean Architecture principles.",
+        "Developed reusable React.js components, operational dashboards, and workflow modules to support day-to-day CRM operations and improve user productivity.",
+        "Designed and exposed REST APIs in ASP.NET Core to connect the new React.js front end with backend services, ensuring smooth data flow during the migration.",
+      ],
+    },
+    {
+      title: "POS CRM and Insurance Operations Platform",
+      duration: "Mar 2023 – Aug 2023",
+      technologies: ["ASP.NET Core", "MySQL", "REST APIs"],
+      bullets: [
+        "Developed and enhanced backend modules for POS CRM and Operations CRM using ASP.NET Core and MySQL, supporting day-to-day insurance sales and operations workflows.",
+        "Built and maintained OCR-based document processing modules to automate extraction of policy and customer data; optimized MySQL queries and stored procedures for reporting, validation, and transactional consistency.",
+      ],
+    },
+    {
+      title: "Backend API Development and Insurer Integration Modules",
+      duration: "Sep 2022 – Feb 2023",
+      technologies: ["ASP.NET Core", "C#", "MySQL", "REST APIs", "SQL"],
+      bullets: [
+        "Developed and integrated REST APIs for HDFC, Bajaj, and Tata AIG motor insurance quote and proposal workflows, implementing core logic for premium calculation, policy validation, and proposal generation.",
+        "Wrote and optimized SQL queries and stored procedures in MySQL to handle data persistence, retrieval, and reporting for insurer integration modules.",
+      ],
+    },
+  ] as const satisfies readonly ExperienceEngagement[],
 } as const;
 
-/** Capability dashboard — six groups for scanning */
+export type EducationEntry = {
+  readonly qualification: string;
+  readonly institution: string;
+  readonly location: string;
+  readonly duration: string;
+  readonly stream?: string;
+};
+
+export const EDUCATION: readonly EducationEntry[] = [
+  {
+    qualification: "Bachelor of Technology (B.Tech) in Computer Science & Engineering",
+    institution: "ITS Engineering College",
+    location: "Greater Noida, Uttar Pradesh",
+    duration: "2019 – 2023",
+  },
+  {
+    qualification: "Class XII",
+    institution: "Kendriya Vidyalaya No. 1, Akhnoor",
+    location: "Jammu",
+    duration: "2019",
+    stream: "Non-Medical · PCM (Physics, Chemistry, Mathematics)",
+  },
+  {
+    qualification: "Class X",
+    institution: "Kendriya Vidyalaya No. 1, Akhnoor",
+    location: "Jammu",
+    duration: "2017",
+  },
+];
+
+/** Capability dashboard — aligned with resume skill categories */
 export const SKILL_GROUPS = [
   {
-    title: "Server-side",
-    items: ["C#", "ASP.NET Core", ".NET 6", ".NET 8", "Entity Framework Core", "REST APIs"],
+    title: "Languages",
+    items: ["C#", "SQL"],
+  },
+  {
+    title: "Backend",
+    items: [
+      "ASP.NET Core",
+      ".NET 6/8",
+      "Web API",
+      "REST APIs",
+      "Entity Framework Core",
+      "LINQ",
+      "ADO.NET",
+      "Async/Await",
+    ],
   },
   {
     title: "Frontend",
-    items: ["React.js", "TypeScript", "JavaScript", "HTML", "CSS"],
-  },
-  {
-    title: "Database",
-    items: ["MySQL", "Redis"],
-  },
-  {
-    title: "DevOps",
-    items: ["Microsoft Azure", "Docker", "Azure DevOps", "Git"],
+    items: ["React.js", "JavaScript", "HTML", "CSS", "Angular (working knowledge)"],
   },
   {
     title: "Architecture",
-    items: ["OOP", "SOLID", "Clean Architecture", "Dependency Injection", "Design Patterns"],
+    items: [
+      "OOP",
+      "SOLID Principles",
+      "Clean Architecture",
+      "Dependency Injection",
+      "Design Patterns",
+      "Microservices",
+    ],
   },
   {
-    title: "Domain knowledge",
-    items: ["InsurTech", "Carrier integrations", "Quote & policy lifecycle", "Enterprise APIs"],
+    title: "Database & Caching",
+    items: ["MySQL", "Redis"],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: ["Microsoft Azure", "Azure DevOps (CI/CD)", "Docker", "Kafka"],
+  },
+  {
+    title: "Tools",
+    items: ["Git", "Postman", "SoapUI", "Swagger/OpenAPI", "Cursor AI", "GitHub Copilot"],
   },
 ] as const;
 
@@ -283,6 +430,12 @@ export const CERTIFICATIONS: readonly Certification[] = [
     certificateUrl: "https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd0997960936",
   },
   {
+    title: "Generative AI",
+    subtitle: "Foundations",
+    meta: "upGrad × Microsoft",
+    certificateImage: "/certificates/generative-ai-foundations.png",
+  },
+  {
     title: "AWS Academy",
     subtitle: "Cloud Foundations",
     meta: "Graduate",
@@ -291,25 +444,25 @@ export const CERTIFICATIONS: readonly Certification[] = [
     certificateImage: "/certificates/aws-academy-cloud-foundations.png",
   },
   {
-    title: "Generative AI",
-    subtitle: "Foundations",
-    meta: "upGrad · Microsoft",
-    certificateImage: "/certificates/generative-ai-foundations.png",
-  },
-  {
-    title: "Anthropic",
+    title: "Anthropic Academy",
     subtitle: "Claude 101",
     meta: "Anthropic Academy · Skilljar",
     certificateUrl: "https://www.anthropic.com/learn",
     certificateImage: "/certificates/claude-101-anthropic.png",
   },
+  {
+    title: "IIT Kanpur",
+    subtitle: "Ethical Hacking Workshop",
+    meta: "Workshop completion",
+    certificateImage: "/certificates/ethical-hacking-workshop.png",
+  },
 ];
 
-/** “Now” — concise professional snapshot */
+/** “Now” — aligned with current resume focus (not a resume section) */
 export const NOW_ITEMS = [
-  { label: "Building", value: "BuildSaathi", hint: "Contractor SaaS" },
-  { label: "Learning", value: "Azure", hint: "Cloud & platform patterns" },
-  { label: "Studying", value: "Distributed systems", hint: "Scale & reliability" },
-  { label: "Preparing for", value: "Senior software roles", hint: "InsurTech · product" },
-  { label: "Exploring", value: "AI-assisted development", hint: "Shipping faster safely" },
+  { label: "Current work", value: "Insurance API Integration Platform", hint: "Ebix · Dec 2024 – Present" },
+  { label: "Stack", value: "ASP.NET Core · React.js · Redis", hint: "Full stack delivery" },
+  { label: "Focus", value: "Legacy modernization", hint: "CRM · PHP → .NET 8" },
+  { label: "Open to", value: ".NET full stack roles", hint: "InsurTech · product orgs" },
+  { label: "Exploring", value: "AI-assisted development", hint: "Cursor AI · GitHub Copilot" },
 ] as const;

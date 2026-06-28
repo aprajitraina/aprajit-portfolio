@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, GitBranch, Sparkles } from "lucide-react";
 import { useState } from "react";
 import {
-  PERSONAL_PROJECTS,
+  OTHER_PROJECTS,
   PROFESSIONAL_PROJECTS,
   type PersonalProject,
   type ProfessionalProject,
@@ -40,6 +40,9 @@ function ProfessionalCard({
             {project.name}
           </h3>
         </div>
+        {project.duration ? (
+          <p className="relative mt-1 font-mono text-[10px] text-muted">{project.duration}</p>
+        ) : null}
         <p className="relative mt-2 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
         <div className="relative mt-3 flex flex-wrap gap-1.5">
           {project.techStack.map((t) => (
@@ -248,22 +251,22 @@ export function ProjectsSection() {
               transition={{ duration: 0.45 }}
               className="max-w-2xl"
             >
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary">Side projects</p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary">Beyond resume</p>
               <h2
                 id="personal-projects-heading"
                 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
               >
-                Personal Projects
+                Other Projects
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Product-style builds and experiments — <span className="text-foreground/90">LifeOS</span> is the
-                flagship vision for a unified life operating system; other repos ship as focused tools.
+                Side builds and experiments not listed on my resume — included here to show product thinking and
+                full stack exploration beyond professional work.
               </p>
             </motion.div>
 
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5">
-              {PERSONAL_PROJECTS.map((p, i) => {
-                const personalIndex = PERSONAL_PROJECTS.slice(0, i).filter((x) => !x.flagship).length;
+              {OTHER_PROJECTS.map((p, i) => {
+                const personalIndex = OTHER_PROJECTS.slice(0, i).filter((x) => !x.flagship).length;
                 return (
                   <div
                     key={p.id}

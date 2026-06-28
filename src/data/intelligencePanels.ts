@@ -28,15 +28,15 @@ export type IntelligencePanelMeta = {
 export const HOME_OPS_CONTEXT_BLOCKS: readonly RailBlock[] = [
   {
     title: "Open to opportunities",
-    items: ["Senior .NET · InsurTech · APIs & services", "Product orgs · GCC · FinTech"],
+    items: [".NET full stack · InsurTech · APIs", "Product orgs · GCC · FinTech"],
   },
   {
     title: "Carrier integrations",
-    items: ["25+ insurer logos in production flows", "Quote → proposal → policy"],
+    items: ["25+ insurance providers integrated", "Quote → proposal workflows"],
   },
   {
     title: "Current focus",
-    items: ["BuildSaathi", "Azure", "System design"],
+    items: ["Insurance API Integration Platform", "Azure DevOps · Docker", "Legacy CRM modernization"],
   },
 ] as const;
 
@@ -60,7 +60,7 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
       },
       {
         title: "Technologies",
-        items: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis"],
+        items: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "Azure DevOps"],
       },
     ],
   },
@@ -68,19 +68,19 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     id: "projects",
     eyebrow: "Product lens",
     title: "Featured project",
-    subtitle: "LifeOS — personal operating system.",
+    subtitle: "Insurance API Integration Platform.",
     blocks: [
       {
         title: "Technology breakdown",
-        items: ["ASP.NET Core", "React", "MySQL", "Redis", "Azure", "OpenAI"],
+        items: ["ASP.NET Core", "C#", "MySQL", "Redis", "Azure DevOps", "Docker"],
       },
       {
-        title: "Product shape",
-        items: ["10+ planned hubs", "AI orchestration", "Unified dashboard"],
+        title: "Scope",
+        items: ["Centralized insurer connectivity", "Reusable integration frameworks", "CI/CD pipelines"],
       },
       {
-        title: "Architecture snapshot",
-        items: ["Multi-service domains", "Clean architecture", "Cloud-native path"],
+        title: "Impact",
+        items: ["~25% faster partner onboarding", "30% API latency reduction", "Modular Clean Architecture"],
       },
     ],
   },
@@ -92,11 +92,11 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Impact",
-        items: ["3+ years", "350+ enhancements", "10+ integrations"],
+        items: ["3+ years", "25+ insurance providers", "30% latency reduction"],
       },
       {
         title: "Domain expertise",
-        items: ["InsurTech", "Server-side systems", "Integration-heavy systems"],
+        items: ["InsurTech", "Full stack .NET", "Integration-heavy systems"],
       },
     ],
   },
@@ -108,11 +108,11 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Core",
-        items: ["ASP.NET Core", "REST APIs", "Redis", "MySQL", "Insurance domain"],
+        items: ["ASP.NET Core", "React.js", "REST APIs", "Redis", "MySQL"],
       },
       {
-        title: "Learning roadmap",
-        items: ["Azure", "System design", "AI engineering"],
+        title: "Architecture",
+        items: ["Clean Architecture", "SOLID", "Microservices", "Design Patterns"],
       },
     ],
   },
@@ -123,16 +123,32 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     subtitle: "Structured progression.",
     blocks: [
       {
+        title: "Credentials",
+        items: ["JPMC Forage", "CertX AI Tools"],
+      },
+      {
         title: "Completed",
-        items: ["AWS Academy", "JPMC Forage", "AI Tools Workshop"],
+        items: ["Generative AI · upGrad × Microsoft", "AWS Academy", "Anthropic Claude 101", "IIT Kanpur Ethical Hacking"],
+      },
+    ],
+  },
+  education: {
+    id: "education",
+    eyebrow: "Foundation",
+    title: "Education",
+    subtitle: "Computer science fundamentals.",
+    blocks: [
+      {
+        title: "Degree",
+        items: ["B.Tech · Computer Science & Engineering"],
       },
       {
-        title: "Current learning",
-        items: ["Anthropic", "Generative AI"],
+        title: "Institution",
+        items: ["ITS Engineering College", "Greater Noida · 2019 – 2023"],
       },
       {
-        title: "Future targets",
-        items: ["Azure AZ-900", "Azure Developer", "System design"],
+        title: "Schooling",
+        items: ["KV No. 1, Akhnoor · Class XII · Non-Medical (PCM) · 2019", "KV No. 1, Akhnoor · Class X · 2017"],
       },
     ],
   },
@@ -143,12 +159,12 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     subtitle: "What I am actively doing.",
     blocks: [
       {
-        title: "Priorities",
-        items: ["BuildSaathi", "Azure depth", "Distributed systems reading"],
+        title: "Current work",
+        items: ["Insurance API Integration Platform", "ASP.NET Core · Redis · CI/CD"],
       },
       {
         title: "Career motion",
-        items: ["Senior software positioning", "AI-assisted shipping"],
+        items: [".NET full stack roles", "AI-assisted development"],
       },
     ],
   },
@@ -161,7 +177,7 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
       ...HOME_OPS_CONTEXT_BLOCKS,
       {
         title: "Availability status",
-        items: ["Open to senior software / .NET roles", "Remote-friendly (IST)"],
+        items: ["Open to .NET full stack roles", "Remote-friendly (IST)"],
       },
       {
         title: "Response time",
@@ -169,7 +185,7 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
       },
       {
         title: "Preferred roles",
-        items: ["Software engineer", "Integration engineer", "Platform / APIs"],
+        items: ["Software engineer", "Full stack .NET", "Integration engineer"],
       },
     ],
   },
@@ -186,6 +202,7 @@ export const SECTION_RAILS: Record<
   experience: { index: "04", kicker: "Timeline", label: "Experience" },
   skills: { index: "05", kicker: "Stack", label: "Skills" },
   certifications: { index: "06", kicker: "Growth", label: "Certifications" },
-  now: { index: "07", kicker: "Motion", label: "Now" },
-  contact: { index: "08", kicker: "Hiring", label: "Contact" },
+  education: { index: "07", kicker: "Foundation", label: "Education" },
+  now: { index: "08", kicker: "Motion", label: "Now" },
+  contact: { index: "09", kicker: "Hiring", label: "Contact" },
 };

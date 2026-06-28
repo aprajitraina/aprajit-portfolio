@@ -65,6 +65,9 @@ export function ProfessionalProjectModal({ project, onClose }: Props) {
                 <h2 id={titleId} className="mt-1 font-display text-lg font-semibold leading-snug text-foreground">
                   {project.name}
                 </h2>
+                {project.duration ? (
+                  <p className="mt-1 font-mono text-[10px] text-muted">{project.duration}</p>
+                ) : null}
                 <p className="mt-2 inline-flex items-center gap-1.5 glass-badge px-2 py-1 font-mono text-[10px] text-muted">
                   <Layers className="h-3 w-3 text-primary" aria-hidden />
                   {project.architectureBadge}
@@ -88,7 +91,18 @@ export function ProfessionalProjectModal({ project, onClose }: Props) {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{project.detail.architecture}</p>
               <h3 className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
-                Impact
+                My contributions
+              </h3>
+              <ul className="mt-2 space-y-2 text-sm text-muted">
+                {project.detail.contributions.map((line) => (
+                  <li key={line} className="flex gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                Business impact
               </h3>
               <ul className="mt-2 space-y-2 text-sm text-muted">
                 {project.detail.impact.map((line) => (

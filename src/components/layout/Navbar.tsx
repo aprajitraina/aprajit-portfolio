@@ -1,10 +1,10 @@
-import { FileDown, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { BrandMarkNav } from "../brand/BrandMark";
+import { ResumeActions } from "../resume/ResumeActions";
 import { NAV_SECTIONS, SITE } from "../../data/site";
 import type { SectionId } from "../../data/site";
-
 const IDLE_MS = 2000;
 
 function scrollToId(id: string) {
@@ -114,14 +114,7 @@ export function Navbar({ active }: { active: SectionId }) {
             </div>
 
             <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <a
-                href={SITE.resumePath}
-                download
-                className="hidden h-9 w-9 items-center justify-center rounded-lg border border-border/80 text-muted transition-colors hover:border-primary/35 hover:bg-primary/5 hover:text-foreground sm:inline-flex"
-                aria-label="Download resume PDF"
-              >
-                <FileDown className="h-4 w-4" aria-hidden />
-              </a>
+              <ResumeActions variant="compact" className="hidden sm:inline-flex" />
               <button
                 type="button"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/90 text-foreground transition-colors hover:border-primary/35 hover:bg-primary/5 md:hidden"
@@ -179,6 +172,9 @@ export function Navbar({ active }: { active: SectionId }) {
                 </li>
               ))}
             </ul>
+            <div className="mt-3 border-t border-white/[0.06] pt-3 sm:hidden">
+              <ResumeActions className="w-full [&>button]:h-10 [&>button]:w-full" />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

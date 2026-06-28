@@ -8,6 +8,7 @@ const SECTION_IDS: SectionId[] = [
   "experience",
   "skills",
   "certifications",
+  "education",
   "now",
   "contact",
 ];

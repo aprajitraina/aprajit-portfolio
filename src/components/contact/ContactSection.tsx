@@ -3,19 +3,20 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Download,
+  Globe,
   Mail,
   MessageCircle,
   PenLine,
+  Phone,
 } from "lucide-react";
 import { useCallback, useState } from "react";
 import { GitHubIcon, LinkedInIcon, PinterestIcon } from "../icons/BrandIcons";
-import { AnchorButton } from "../ui/Button";
+import { ResumeActions } from "../resume/ResumeActions";
 import { CONTACT_TRUST_METRICS, SITE } from "../../data/site";
 import { DashboardSection } from "../layout/DashboardSection";
 
 const SUBHEADLINE =
-  "I'm a software developer focused on full stack delivery—ASP.NET Core APIs and services, React front ends, Redis, and MySQL—shipping insurer integrations, policy issuance flows, and production web experiences. If you're hiring for full stack or product-minded engineering roles, let's talk.";
+  "Software Engineer with 3+ years building full-stack InsurTech systems — ASP.NET Core APIs, React.js front ends, Redis, and MySQL — including 25+ insurance provider integrations and legacy CRM modernization. Open to .NET full stack and integration-focused roles.";
 
 const terminalContainer = {
   hidden: {},
@@ -112,23 +113,23 @@ function TerminalBlock({ reduced }: { reduced: boolean | null }) {
               <span className="text-success">$</span> whoami
             </motion.p>
             <motion.p variants={terminalLine} className="text-foreground">
-              Software Developer
+              Software Engineer
             </motion.p>
             <motion.p variants={terminalLine} className="text-foreground">
-              Full stack development · InsurTech
+              .NET Full Stack · InsurTech
             </motion.p>
             <motion.p variants={terminalLine} className="text-foreground">
-              ASP.NET Core · React
+              ASP.NET Core · React.js · Redis
             </motion.p>
             <motion.div variants={terminalLine} className="h-2.5" />
             <motion.p variants={terminalLine} className="text-primary">
               <span className="text-success">$</span> expertise
             </motion.p>
             <motion.p variants={terminalLine} className="text-muted">
-              Full stack feature delivery
+              25+ insurance provider integrations
             </motion.p>
             <motion.p variants={terminalLine} className="text-muted">
-              REST APIs & React SPAs
+              Legacy modernization · CRM
             </motion.p>
             <motion.p variants={terminalLine} className="text-muted">
               Redis · MySQL · System design
@@ -182,15 +183,15 @@ function StaticTerminal() {
       <p className="text-primary">
         <span className="text-success">$</span> whoami
       </p>
-      <p className="text-foreground">Software Developer</p>
-      <p className="text-foreground">Full stack development · InsurTech</p>
-      <p className="text-foreground">ASP.NET Core · React</p>
+      <p className="text-foreground">Software Engineer</p>
+      <p className="text-foreground">.NET Full Stack · InsurTech</p>
+      <p className="text-foreground">ASP.NET Core · React.js · Redis</p>
       <div className="h-2.5" />
       <p className="text-primary">
         <span className="text-success">$</span> expertise
       </p>
-      <p className="text-muted">Full stack feature delivery</p>
-      <p className="text-muted">REST APIs & React SPAs</p>
+      <p className="text-muted">25+ insurance provider integrations</p>
+      <p className="text-muted">Legacy modernization · CRM</p>
       <p className="text-muted">Redis · MySQL · System design</p>
       <p className="text-muted">Insurance & enterprise platforms</p>
       <div className="h-2.5" />
@@ -333,7 +334,7 @@ export function ContactSection() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
             className="mt-10 font-display text-[1.55rem] font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl sm:leading-tight"
           >
-            Looking for a Software Developer Who Can Ship Full Stack Production Systems?
+            Looking for a .NET Full Stack Engineer for InsurTech & Enterprise Integrations?
           </motion.h2>
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -361,16 +362,9 @@ export function ContactSection() {
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
             Discuss an Opportunity
           </motion.a>
-          <motion.span className="inline-flex" {...secondaryMotion}>
-            <AnchorButton
-              href={SITE.resumePath}
-              download
-              className="min-h-[48px] justify-center px-6 py-3 font-semibold"
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              Download Resume
-            </AnchorButton>
-          </motion.span>
+          <motion.div className="inline-flex" {...secondaryMotion}>
+            <ResumeActions />
+          </motion.div>
         </motion.div>
 
         <div className="mt-12 grid gap-6 xl:grid-cols-2 xl:items-start xl:gap-8">
@@ -381,6 +375,43 @@ export function ContactSection() {
               GitHub, Substack, LinkedIn, and Pinterest.
             </p>
             <EmailContactRow email={email} copied={copied} onCopy={copyEmail} />
+            <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+              <a
+                href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+              >
+                <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                  <Phone className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Phone</span>
+                  <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
+                    {SITE.phone}
+                  </span>
+                </span>
+              </a>
+            </div>
+            <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+              <a
+                href={SITE.portfolioUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+              >
+                <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                  <Globe className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                    Portfolio
+                  </span>
+                  <span className="relative mt-1 block break-all text-sm font-medium text-foreground sm:text-[15px]">
+                    {SITE.portfolioUrl.replace(/^https:\/\//, "")}
+                  </span>
+                </span>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden />
+              </a>
+            </div>
             <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Profiles</p>
             <div className="flex flex-col gap-3">
               <div className="overflow-hidden rounded-xl glass-surface shadow-sm">

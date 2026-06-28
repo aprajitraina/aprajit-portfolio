@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { PlatformArchitectureSection } from "./components/architecture/PlatformArchitectureSection";
 import { CertificationsSection } from "./components/certifications/CertificationsSection";
+import { EducationSection } from "./components/education/EducationSection";
 import { ContactSection } from "./components/contact/ContactSection";
 import { NowSection } from "./components/now/NowSection";
 import { ExperienceSection } from "./components/experience/ExperienceSection";
@@ -18,30 +19,38 @@ const jsonLdBase = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE.name,
-  jobTitle: "Software Engineer — InsurTech & distributed systems",
+  jobTitle: "Software Engineer | .NET Full Stack Developer",
   email: SITE.social.email,
+  telephone: SITE.phone,
+  url: SITE.portfolioUrl,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Noida",
     addressCountry: "IN",
   },
-  sameAs: [SITE.social.linkedin, SITE.social.github, SITE.social.pinterest, SITE.social.substack],
+  sameAs: [SITE.social.linkedin, SITE.social.github, SITE.portfolioUrl, SITE.social.pinterest, SITE.social.substack],
   knowsAbout: [
     "ASP.NET Core",
     "C#",
-    "React",
+    "React.js",
     "MySQL",
     "Redis",
     "Docker",
     "Microsoft Azure",
     "Azure DevOps",
     "Clean Architecture",
+    "SOLID principles",
     "REST APIs",
-    "Insurance technology",
+    "InsurTech",
+    "Insurance integrations",
   ],
   worksFor: {
     "@type": "Organization",
     name: "Ebix Technologies Ltd.",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "ITS Engineering College",
   },
 } as const;
 
@@ -57,7 +66,7 @@ export default function App() {
   const jsonLd = { ...jsonLdBase, ...(siteUrl ? { url: siteUrl } : {}) };
 
   useEffect(() => {
-    document.title = `${SITE.name} | InsurTech & Distributed Systems`;
+    document.title = `${SITE.name} | Software Engineer · .NET Full Stack`;
   }, []);
 
   useEffect(() => {
@@ -96,6 +105,7 @@ export default function App() {
         <ExperienceSection />
         <SkillsSection />
         <CertificationsSection />
+        <EducationSection />
         <NowSection />
         <ContactSection />
       </main>
