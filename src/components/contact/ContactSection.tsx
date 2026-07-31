@@ -16,7 +16,7 @@ import { CONTACT_TRUST_METRICS, SITE } from "../../data/site";
 import { DashboardSection } from "../layout/DashboardSection";
 
 const SUBHEADLINE =
-  "Software Engineer with 3+ years building full-stack InsurTech systems — ASP.NET Core APIs, React.js front ends, Redis, and MySQL — including 25+ insurance provider integrations and legacy CRM modernization. Open to .NET full stack and integration-focused roles.";
+  "Software Engineer with 4 years building full-stack InsurTech systems — ASP.NET Core APIs, React.js front ends, Redis, and MySQL — including 25+ insurance provider integrations and legacy CRM modernization. Open to .NET full stack and integration-focused roles.";
 
 const terminalContainer = {
   hidden: {},

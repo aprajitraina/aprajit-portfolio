@@ -7,12 +7,12 @@ export const SITE = {
   role: "Full-stack InsurTech · 25+ carrier integrations · ASP.NET Core & React.js",
   location: "Noida, India",
   phone: "+91-9596622745",
-  experienceYears: "3+",
+  experienceYears: "4",
   headline: "Building Scalable Full-Stack Applications for Enterprise Insurance Platforms",
   summary:
-    "Software Engineer with 3+ years of experience building scalable full-stack applications using C#, ASP.NET Core, React.js, MySQL, and Redis. Skilled in designing high-performance APIs, building modern React.js front ends, integrating 25+ insurance providers, and applying Clean Architecture and SOLID principles. Experienced in modernizing legacy applications, optimizing backend performance, and translating business requirements into scalable technical solutions.",
+    "Software Engineer with 4 years of experience building scalable full-stack applications using C#, ASP.NET Core, React.js, MySQL, and Redis. Skilled in designing high-performance APIs, building modern React.js front ends, integrating 25+ insurance providers, and applying Clean Architecture and SOLID principles. Experienced in modernizing legacy applications, optimizing backend performance, and translating business requirements into scalable technical solutions.",
   stats: [
-    { label: "Years experience", value: "3+" },
+    { label: "Years experience", value: "4" },
     { label: "Insurance providers", value: "25+" },
     { label: "API latency reduction", value: "30%" },
     { label: "Faster partner onboarding", value: "~25%" },
@@ -40,7 +40,7 @@ export const BRAND_LOGO = BRAND_IDENTITY_PNG;
 
 /** Contact section — trust row (numeric portion animates on scroll) */
 export const CONTACT_TRUST_METRICS = [
-  { label: "Years Experience", end: 3, suffix: "+" },
+  { label: "Years Experience", end: 4, suffix: "+" },
   { label: "Insurance Providers", end: 25, suffix: "+" },
   { label: "API Latency Reduction", end: 30, suffix: "%" },
   { label: "Faster Partner Onboarding", end: 25, suffix: "%" },
@@ -80,21 +80,24 @@ export type ProfessionalProject = {
 export const PROFESSIONAL_PROJECTS: readonly ProfessionalProject[] = [
   {
     id: "insurance-api-integration",
-    name: "Insurance API Integration Platform",
+    name: "Ebix Insurance Portal",
     duration: "Dec 2024 – Present",
     description:
-      "Centralized ASP.NET Core integration platform standardizing connectivity across insurance partners with reusable frameworks and shared API components.",
-    techStack: ["ASP.NET Core", "C#", "MySQL", "Redis", "REST APIs", "Azure DevOps", "Docker"],
-    architectureBadge: "Integration platform · CI/CD",
+      "Centralized ASP.NET Core and React full-stack portal standardizing connectivity across insurance partners with reusable frameworks and shared API components.",
+    techStack: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "REST APIs", "Azure DevOps", "Docker"],
+    architectureBadge: "Insurance Portal · Full-stack",
     detail: {
       overview:
-        "Designed and developed a centralized API integration platform in ASP.NET Core and C# to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
+        "Designed and developed scalable full-stack solutions using ASP.NET Core, C# and React to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
       architecture:
         "Reusable insurer integration frameworks and shared API components with SOLID principles, Dependency Injection, and modular architecture. Redis caching and tuned MySQL queries on high-throughput REST endpoints. CI/CD via Azure DevOps and Docker.",
       contributions: [
-        "Built reusable insurer integration frameworks and shared API components.",
-        "Collaborated with insurer partners and internal stakeholders on API contracts and data validation.",
-        "Set up CI/CD pipelines using Azure DevOps and Docker for reliable releases.",
+        "Designed and developed scalable full-stack solutions using ASP.NET Core, C# and React to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
+        "Built reusable insurer integration frameworks and shared API components, cutting onboarding time for new insurance partners by approximately 25%.",
+        "Reduced API latency by 30% by optimizing high-throughput REST endpoints, introducing Redis caching, and tuning MySQL queries for faster response times under load.",
+        "Designed reusable backend services applying SOLID principles, Dependency Injection, and modular architecture patterns to keep the codebase maintainable and extensible.",
+        "Collaborated with insurer partners and internal stakeholders to gather integration requirements, define API contracts, and validate quote and proposal data accuracy.",
+        "Set up CI/CD pipelines using Azure DevOps and Docker to streamline deployment, reduce manual release effort, and improve delivery reliability.",
       ],
       impact: [
         "Cut onboarding time for new insurance partners by approximately 25%.",
@@ -115,11 +118,12 @@ export const PROFESSIONAL_PROJECTS: readonly ProfessionalProject[] = [
       overview:
         "Contributed to migrating a legacy PHP-based CRM to .NET 8 and React.js, analyzing existing business logic and re-implementing it using modern, maintainable design patterns.",
       architecture:
-        "Monolithic business modules refactored into modular, independently testable services with clear separation of concerns. ASP.NET Core REST APIs connect the React.js front end to backend services during the migration.",
+        "Monolithic business modules refactored into service-oriented, independently deployable modules with clear separation of concerns. ASP.NET Core REST APIs connect the React.js front end to backend services during the migration.",
       contributions: [
-        "Refactored monolithic modules into modular services following Clean Architecture.",
-        "Developed reusable React.js components, operational dashboards, and workflow modules.",
-        "Designed and exposed REST APIs in ASP.NET Core for front-end integration.",
+        "Contributed to migrating a legacy PHP-based CRM to .NET 8 and React.js, analyzing existing business logic and re-implementing it using modern, maintainable design patterns.",
+        "Refactored monolithic business modules into service-oriented, independently deployable modules with clear separation of concerns, following Clean Architecture principles.",
+        "Developed reusable React.js components, operational dashboards, and workflow modules to support day-to-day CRM operations and improve user productivity.",
+        "Designed and exposed REST APIs in ASP.NET Core to connect the new React.js front end with backend services, ensuring smooth data flow during the migration.",
       ],
       impact: [
         "Improved user productivity through modern CRM dashboards and workflows.",
@@ -282,11 +286,11 @@ export const EXPERIENCE = {
   location: "Noida, India",
   engagements: [
     {
-      title: "Insurance API Integration Platform",
+      title: "Ebix Insurance Portal",
       duration: "Dec 2024 – Present",
-      technologies: ["ASP.NET Core", "C#", "MySQL", "Redis", "Azure DevOps", "Docker"],
+      technologies: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "Azure DevOps", "Docker"],
       bullets: [
-        "Designed and developed a centralized API integration platform in ASP.NET Core and C# to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
+        "Designed and developed scalable full-stack solutions using ASP.NET Core, C# and React to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
         "Built reusable insurer integration frameworks and shared API components, cutting onboarding time for new insurance partners by approximately 25%.",
         "Reduced API latency by 30% by optimizing high-throughput REST endpoints, introducing Redis caching, and tuning MySQL queries for faster response times under load.",
         "Designed reusable backend services applying SOLID principles, Dependency Injection, and modular architecture patterns to keep the codebase maintainable and extensible.",
@@ -300,7 +304,7 @@ export const EXPERIENCE = {
       technologies: ["ASP.NET Core", ".NET 8", "React.js", "MySQL", "REST APIs"],
       bullets: [
         "Contributed to migrating a legacy PHP-based CRM to .NET 8 and React.js, analyzing existing business logic and re-implementing it using modern, maintainable design patterns.",
-        "Refactored monolithic business modules into modular, independently testable services with clear separation of concerns, following Clean Architecture principles.",
+        "Refactored monolithic business modules into service-oriented, independently deployable modules with clear separation of concerns, following Clean Architecture principles.",
         "Developed reusable React.js components, operational dashboards, and workflow modules to support day-to-day CRM operations and improve user productivity.",
         "Designed and exposed REST APIs in ASP.NET Core to connect the new React.js front end with backend services, ensuring smooth data flow during the migration.",
       ],
@@ -340,19 +344,6 @@ export const EDUCATION: readonly EducationEntry[] = [
     institution: "ITS Engineering College",
     location: "Greater Noida, Uttar Pradesh",
     duration: "2019 – 2023",
-  },
-  {
-    qualification: "Class XII",
-    institution: "Kendriya Vidyalaya No. 1, Akhnoor",
-    location: "Jammu",
-    duration: "2019",
-    stream: "Non-Medical · PCM (Physics, Chemistry, Mathematics)",
-  },
-  {
-    qualification: "Class X",
-    institution: "Kendriya Vidyalaya No. 1, Akhnoor",
-    location: "Jammu",
-    duration: "2017",
   },
 ];
 
@@ -396,11 +387,11 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Cloud & DevOps",
-    items: ["Microsoft Azure", "Azure DevOps (CI/CD)", "Docker", "Kafka"],
+    items: ["Microsoft Azure", "CI/CD", "Docker"],
   },
   {
     title: "Tools",
-    items: ["Git", "Postman", "SoapUI", "Swagger/OpenAPI", "Cursor AI", "GitHub Copilot"],
+    items: ["Git", "Postman", "SoapUI", "Swagger/OpenAPI", "Cursor AI"],
   },
 ] as const;
 
@@ -460,9 +451,9 @@ export const CERTIFICATIONS: readonly Certification[] = [
 
 /** “Now” — aligned with current resume focus (not a resume section) */
 export const NOW_ITEMS = [
-  { label: "Current work", value: "Insurance API Integration Platform", hint: "Ebix · Dec 2024 – Present" },
+  { label: "Current work", value: "Ebix Insurance Portal", hint: "Ebix · Dec 2024 – Present" },
   { label: "Stack", value: "ASP.NET Core · React.js · Redis", hint: "Full stack delivery" },
   { label: "Focus", value: "Legacy modernization", hint: "CRM · PHP → .NET 8" },
   { label: "Open to", value: ".NET full stack roles", hint: "InsurTech · product orgs" },
-  { label: "Exploring", value: "AI-assisted development", hint: "Cursor AI · GitHub Copilot" },
+  { label: "Exploring", value: "AI-assisted development", hint: "Cursor AI" },
 ] as const;

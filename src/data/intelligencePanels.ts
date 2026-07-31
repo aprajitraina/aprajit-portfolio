@@ -36,7 +36,7 @@ export const HOME_OPS_CONTEXT_BLOCKS: readonly RailBlock[] = [
   },
   {
     title: "Current focus",
-    items: ["Insurance API Integration Platform", "Azure DevOps · Docker", "Legacy CRM modernization"],
+    items: ["Ebix Insurance Portal", "Azure DevOps · Docker", "Legacy CRM modernization"],
   },
 ] as const;
 
@@ -68,11 +68,11 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     id: "projects",
     eyebrow: "Product lens",
     title: "Featured project",
-    subtitle: "Insurance API Integration Platform.",
+    subtitle: "Ebix Insurance Portal.",
     blocks: [
       {
         title: "Technology breakdown",
-        items: ["ASP.NET Core", "C#", "MySQL", "Redis", "Azure DevOps", "Docker"],
+        items: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "Azure DevOps", "Docker"],
       },
       {
         title: "Scope",
@@ -92,7 +92,7 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Impact",
-        items: ["3+ years", "25+ insurance providers", "30% latency reduction"],
+        items: ["4 years", "25+ insurance providers", "30% latency reduction"],
       },
       {
         title: "Domain expertise",
@@ -146,10 +146,6 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
         title: "Institution",
         items: ["ITS Engineering College", "Greater Noida · 2019 – 2023"],
       },
-      {
-        title: "Schooling",
-        items: ["KV No. 1, Akhnoor · Class XII · Non-Medical (PCM) · 2019", "KV No. 1, Akhnoor · Class X · 2017"],
-      },
     ],
   },
   now: {
@@ -160,7 +156,7 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Current work",
-        items: ["Insurance API Integration Platform", "ASP.NET Core · Redis · CI/CD"],
+        items: ["Ebix Insurance Portal", "ASP.NET Core · React.js · Redis · CI/CD"],
       },
       {
         title: "Career motion",
