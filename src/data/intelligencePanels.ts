@@ -27,8 +27,8 @@ export type IntelligencePanelMeta = {
 /** Former home “Ops context” rail — merged into Contact for a cleaner hero */
 export const HOME_OPS_CONTEXT_BLOCKS: readonly RailBlock[] = [
   {
-    title: "Open to opportunities",
-    items: [".NET full stack · InsurTech · APIs", "Product orgs · GCC · FinTech"],
+    title: "Current Role",
+    items: ["Software Engineer at Aon", "Enterprise Systems · C# / .NET / Azure"],
   },
   {
     title: "Carrier integrations",
@@ -36,7 +36,7 @@ export const HOME_OPS_CONTEXT_BLOCKS: readonly RailBlock[] = [
   },
   {
     title: "Current focus",
-    items: ["Ebix Insurance Portal", "Azure DevOps · Docker", "Legacy CRM modernization"],
+    items: ["Aon Enterprise Applications", "Azure DevOps · ServiceNow", "Distributed Microservices"],
   },
 ] as const;
 
@@ -68,19 +68,19 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     id: "projects",
     eyebrow: "Product lens",
     title: "Featured project",
-    subtitle: "Ebix Insurance Portal.",
+    subtitle: "Aon Enterprise Software Platform.",
     blocks: [
       {
         title: "Technology breakdown",
-        items: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "Azure DevOps", "Docker"],
+        items: ["C#", ".NET", "ASP.NET Core", "SQL Server", "Microsoft Azure", "Azure DevOps"],
       },
       {
         title: "Scope",
-        items: ["Centralized insurer connectivity", "Reusable integration frameworks", "CI/CD pipelines"],
+        items: ["Enterprise financial software", "RESTful microservices", "Azure DevOps CI/CD"],
       },
       {
         title: "Impact",
-        items: ["~25% faster partner onboarding", "30% API latency reduction", "Modular Clean Architecture"],
+        items: ["99.9%+ operational SLA reliability", "ServiceNow release automation", "High availability"],
       },
     ],
   },
@@ -92,11 +92,11 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Impact",
-        items: ["4 years", "25+ insurance providers", "30% latency reduction"],
+        items: ["Software Engineer at Aon", "4 years experience", "25+ enterprise integrations"],
       },
       {
         title: "Domain expertise",
-        items: ["InsurTech", "Full stack .NET", "Integration-heavy systems"],
+        items: ["Enterprise Software", "Distributed Systems", "Full stack .NET"],
       },
     ],
   },
@@ -108,7 +108,7 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Core",
-        items: ["ASP.NET Core", "React.js", "REST APIs", "Redis", "MySQL"],
+        items: ["C#", ".NET 8", "ASP.NET Core", "SQL Server", "Microsoft Azure"],
       },
       {
         title: "Architecture",
@@ -156,11 +156,11 @@ export const INTELLIGENCE_PANELS: Record<SectionId, IntelligencePanelMeta> = {
     blocks: [
       {
         title: "Current work",
-        items: ["Ebix Insurance Portal", "ASP.NET Core · React.js · Redis · CI/CD"],
+        items: ["Software Engineer at Aon", "C# · .NET · Azure · Microservices"],
       },
       {
         title: "Career motion",
-        items: [".NET full stack roles", "AI-assisted development"],
+        items: ["Product engineering roles", "FAANG Senior SDE preparation"],
       },
     ],
   },

@@ -10,13 +10,13 @@ import {
   Phone,
 } from "lucide-react";
 import { useCallback, useState } from "react";
-import { GitHubIcon, LinkedInIcon, PinterestIcon } from "../icons/BrandIcons";
+import { GitHubIcon, LinkedInIcon, LinktreeIcon, PinterestIcon } from "../icons/BrandIcons";
 import { ResumeActions } from "../resume/ResumeActions";
 import { CONTACT_TRUST_METRICS, SITE } from "../../data/site";
 import { DashboardSection } from "../layout/DashboardSection";
 
 const SUBHEADLINE =
-  "Software Engineer with 4 years building full-stack InsurTech systems — ASP.NET Core APIs, React.js front ends, Redis, and MySQL — including 25+ insurance provider integrations and legacy CRM modernization. Open to .NET full stack and integration-focused roles.";
+  "Software Engineer at Aon with 4 years of experience architecting enterprise applications, distributed backend microservices, high-throughput REST APIs, and cloud solutions using C#, .NET 8 / ASP.NET Core, SQL Server, and Microsoft Azure.";
 
 const terminalContainer = {
   hidden: {},
@@ -474,6 +474,28 @@ export function ContactSection() {
                     </span>
                     <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
                       Roles, impact, and full stack delivery story
+                      <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden />
+                </a>
+              </div>
+              <div className="overflow-hidden rounded-xl glass-surface shadow-sm">
+                <a
+                  href={SITE.social.linktree}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center gap-4 px-4 py-4 transition-colors sm:px-5"
+                >
+                  <span className="glass-surface flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-primary transition-colors duration-300 group-hover:text-sky-300">
+                    <LinktreeIcon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      Linktree
+                    </span>
+                    <span className="relative mt-1 block text-sm font-medium text-foreground sm:text-[15px]">
+                      One place for all my professional profiles, social platforms, and important links
                       <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out group-hover:w-full" />
                     </span>
                   </span>

@@ -3,19 +3,19 @@ export const SITE = {
   /** Monospace handle — optional; not used in primary nav brand lockup */
   handle: "APRAJIT_SHANDILYA",
   /** Navbar + hero — primary professional label */
-  brandTagline: "Software Engineer | .NET Full Stack Developer",
-  role: "Full-stack InsurTech · 25+ carrier integrations · ASP.NET Core & React.js",
-  location: "Noida, India",
+  brandTagline: "Software Engineer | .NET & Full-Stack Enterprise Applications",
+  role: "Software Engineer at Aon · Enterprise Systems · C# / .NET / Azure",
+  location: "Noida / Gurugram, India",
   phone: "+91-9596622745",
   experienceYears: "4",
-  headline: "Building Scalable Full-Stack Applications for Enterprise Insurance Platforms",
+  headline: "Building Scalable Enterprise Software & Distributed Backend Systems",
   summary:
-    "Software Engineer with 4 years of experience building scalable full-stack applications using C#, ASP.NET Core, React.js, MySQL, and Redis. Skilled in designing high-performance APIs, building modern React.js front ends, integrating 25+ insurance providers, and applying Clean Architecture and SOLID principles. Experienced in modernizing legacy applications, optimizing backend performance, and translating business requirements into scalable technical solutions.",
+    "Enterprise Software Engineer at Aon with 4 years of experience architecting and shipping scalable backend microservices, distributed systems, high-concurrency RESTful APIs, and cloud solutions using C#, .NET 8 / ASP.NET Core, SQL Server, MySQL, Redis, and Microsoft Azure. Proven track record of standardizing enterprise connectivity across 25+ insurance partners, modernizing monolithic architectures using Clean Architecture and SOLID principles, and automating CI/CD pipelines in Agile/Scrum environments.",
   stats: [
-    { label: "Years experience", value: "4" },
-    { label: "Insurance providers", value: "25+" },
-    { label: "API latency reduction", value: "30%" },
-    { label: "Faster partner onboarding", value: "~25%" },
+    { label: "Current Role", value: "Aon" },
+    { label: "Years Experience", value: "4" },
+    { label: "Insurance Providers", value: "25+" },
+    { label: "API Latency Reduction", value: "30%" },
   ],
   social: {
     email: "aprajitraina@gmail.com",
@@ -23,6 +23,8 @@ export const SITE = {
     github: "https://github.com/aprajitraina",
     pinterest: "https://in.pinterest.com/aprajitr/tech/",
     substack: "https://substack.com/@aprajitraina",
+    linktree:
+      "https://linktr.ee/aprajitraina?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZnRzaATZxOlwZG9mAmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp8tAxwOm6GVzl16MdeVaHGpMUZMC8JeBXLDc4ISTIaVJNfBaavj1cVJB0SbJ_aem_a-cVzghirPjTSbbKm7KjLg",
   },
   portfolioUrl: "https://aprajit-portfolio.vercel.app",
   resumePath: "/Aprajit_Shandilya_Software_Engineer_Resume.pdf",
@@ -79,9 +81,34 @@ export type ProfessionalProject = {
 
 export const PROFESSIONAL_PROJECTS: readonly ProfessionalProject[] = [
   {
+    id: "aon-enterprise-platform",
+    name: "Aon Enterprise Software Platform",
+    duration: "Present",
+    description:
+      "Engineering scalable backend microservices, RESTful APIs, and enterprise financial/risk applications using ASP.NET Core, C#, SQL Server, and Microsoft Azure.",
+    techStack: ["C#", ".NET", "ASP.NET Core", "SQL Server", "Microsoft Azure", "Azure DevOps", "REST APIs", "ServiceNow"],
+    architectureBadge: "Enterprise Systems · Azure",
+    detail: {
+      overview:
+        "Engineer scalable enterprise backend microservices and RESTful APIs utilizing C#, ASP.NET Core, and SQL Server to power mission-critical financial and risk management software at Aon.",
+      architecture:
+        "Distributed enterprise architecture, Azure DevOps CI/CD automation, secure coding practices (OWASP compliance), and ServiceNow ITSM integration for operational release management.",
+      contributions: [
+        "Engineer scalable backend microservices and RESTful APIs utilizing C#, ASP.NET Core, and SQL Server to support mission-critical enterprise financial and risk management applications.",
+        "Drive production incident resolution, root-cause bug fixing, and continuous performance optimization across core enterprise application workflows, maintaining high availability.",
+        "Partner with cross-functional engineering teams in bi-weekly Agile/Scrum sprints; participate in technical code reviews, design docs, and secure coding practices.",
+        "Manage build and release pipelines using Azure DevOps and collaborate within ServiceNow ITSM workflows to track change management and deployment velocity.",
+      ],
+      impact: [
+        "High availability and production SLA reliability across enterprise financial applications.",
+        "Automated release tracking and streamlined Azure DevOps CI/CD delivery.",
+      ],
+    },
+  },
+  {
     id: "insurance-api-integration",
     name: "Ebix Insurance Portal",
-    duration: "Dec 2024 – Present",
+    duration: "Dec 2024 – 2025",
     description:
       "Centralized ASP.NET Core and React full-stack portal standardizing connectivity across insurance partners with reusable frameworks and shared API components.",
     techStack: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "REST APIs", "Azure DevOps", "Docker"],
@@ -280,51 +307,61 @@ export type ExperienceEngagement = {
 };
 
 export const EXPERIENCE = {
-  company: "Ebix Technologies Ltd.",
-  role: "Program Analyst",
-  duration: "Sep 2022 – Present",
-  location: "Noida, India",
+  company: "Aon",
+  role: "Software Engineer",
+  duration: "Present",
+  location: "Noida / Gurugram, India",
   engagements: [
     {
-      title: "Ebix Insurance Portal",
-      duration: "Dec 2024 – Present",
-      technologies: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "Azure DevOps", "Docker"],
+      title: "Enterprise Application Development & Engineering",
+      duration: "Present",
+      technologies: ["C#", ".NET", "ASP.NET Core", "SQL Server", "Microsoft Azure", "Azure DevOps", "REST APIs", "ServiceNow"],
       bullets: [
-        "Designed and developed scalable full-stack solutions using ASP.NET Core, C# and React to standardize connectivity across multiple insurance partners, eliminating redundant point-to-point integrations.",
-        "Built reusable insurer integration frameworks and shared API components, cutting onboarding time for new insurance partners by approximately 25%.",
-        "Reduced API latency by 30% by optimizing high-throughput REST endpoints, introducing Redis caching, and tuning MySQL queries for faster response times under load.",
-        "Designed reusable backend services applying SOLID principles, Dependency Injection, and modular architecture patterns to keep the codebase maintainable and extensible.",
-        "Collaborated with insurer partners and internal stakeholders to gather integration requirements, define API contracts, and validate quote and proposal data accuracy.",
-        "Set up CI/CD pipelines using Azure DevOps and Docker to streamline deployment, reduce manual release effort, and improve delivery reliability.",
+        "Engineer scalable enterprise backend microservices and RESTful APIs utilizing C#, ASP.NET Core, and SQL Server to power mission-critical financial and risk management software.",
+        "Drive production incident resolution, root-cause bug fixing, and continuous performance optimization across enterprise application workflows, maintaining 99.9%+ operational SLA reliability.",
+        "Partner with cross-functional engineering teams in bi-weekly Agile/Scrum sprints; participate in technical code reviews, design documentation, and secure coding practices (OWASP compliance).",
+        "Manage build and release pipelines using Azure DevOps and collaborate within ServiceNow ITSM workflows to track change management, deployment velocity, and production incidents.",
       ],
     },
     {
-      title: "CRM Modernization Platform",
+      title: "Ebix Insurance Portal & Integration Platform (Ebix)",
+      duration: "Dec 2024 – 2025",
+      technologies: ["ASP.NET Core", "C#", "React.js", "MySQL", "Redis", "Azure DevOps", "Docker"],
+      bullets: [
+        "Engineered a centralized multi-tenant API integration platform using ASP.NET Core, C#, and React.js, standardizing connectivity across 25+ enterprise insurance carriers and eliminating point-to-point technical debt.",
+        "Architected reusable insurer integration SDKs and shared middleware components, cutting onboarding cycle time for new insurance partners by approximately 25%.",
+        "Optimized high-throughput REST API endpoints by implementing Redis distributed caching and tuning MySQL indexing, cutting sub-second API latency by 30% under peak concurrent load.",
+        "Designed reusable backend microservices applying Clean Architecture, Dependency Injection, and SOLID principles to keep the codebase maintainable and extensible.",
+        "Set up CI/CD pipelines using Azure DevOps and Docker to streamline containerized deployment, reduce manual release effort, and improve delivery reliability.",
+      ],
+    },
+    {
+      title: "CRM Modernization Platform (Ebix)",
       duration: "Sep 2023 – Nov 2024",
       technologies: ["ASP.NET Core", ".NET 8", "React.js", "MySQL", "REST APIs"],
       bullets: [
-        "Contributed to migrating a legacy PHP-based CRM to .NET 8 and React.js, analyzing existing business logic and re-implementing it using modern, maintainable design patterns.",
-        "Refactored monolithic business modules into service-oriented, independently deployable modules with clear separation of concerns, following Clean Architecture principles.",
+        "Refactored a legacy PHP monolithic CRM into a modern service-oriented architecture powered by .NET 8, ASP.NET Core Web APIs, and React.js using the Strangler Fig migration pattern.",
+        "Decoupled monolithic business modules into service-oriented, independently deployable modules with clear separation of concerns under Clean Architecture principles.",
         "Developed reusable React.js components, operational dashboards, and workflow modules to support day-to-day CRM operations and improve user productivity.",
-        "Designed and exposed REST APIs in ASP.NET Core to connect the new React.js front end with backend services, ensuring smooth data flow during the migration.",
+        "Designed and exposed secure REST APIs in ASP.NET Core connecting modern React.js interfaces with transactional backend services, ensuring smooth data flow.",
       ],
     },
     {
-      title: "POS CRM and Insurance Operations Platform",
+      title: "POS CRM and Insurance Operations Platform (Ebix)",
       duration: "Mar 2023 – Aug 2023",
       technologies: ["ASP.NET Core", "MySQL", "REST APIs"],
       bullets: [
-        "Developed and enhanced backend modules for POS CRM and Operations CRM using ASP.NET Core and MySQL, supporting day-to-day insurance sales and operations workflows.",
-        "Built and maintained OCR-based document processing modules to automate extraction of policy and customer data; optimized MySQL queries and stored procedures for reporting, validation, and transactional consistency.",
+        "Developed transactional backend modules for POS CRM and Operations CRM using ASP.NET Core and MySQL, executing query optimizations for reporting, validation, and transactional consistency.",
+        "Built and maintained OCR-based document processing pipelines to automate extraction of policy and customer data.",
       ],
     },
     {
-      title: "Backend API Development and Insurer Integration Modules",
+      title: "Backend API Development and Insurer Integration Modules (Ebix)",
       duration: "Sep 2022 – Feb 2023",
       technologies: ["ASP.NET Core", "C#", "MySQL", "REST APIs", "SQL"],
       bullets: [
-        "Developed and integrated REST APIs for HDFC, Bajaj, and Tata AIG motor insurance quote and proposal workflows, implementing core logic for premium calculation, policy validation, and proposal generation.",
-        "Wrote and optimized SQL queries and stored procedures in MySQL to handle data persistence, retrieval, and reporting for insurer integration modules.",
+        "Engineered high-concurrency RESTful APIs for motor insurance quote, proposal, and policy issuance workflows across major insurance carriers (HDFC, Bajaj, Tata AIG).",
+        "Wrote and optimized SQL queries, views, and stored procedures in MySQL to handle data persistence, retrieval, and reporting.",
       ],
     },
   ] as const satisfies readonly ExperienceEngagement[],
@@ -347,51 +384,128 @@ export const EDUCATION: readonly EducationEntry[] = [
   },
 ];
 
+export type CampusActivity = {
+  readonly id: string;
+  readonly category: string;
+  readonly title: string;
+  readonly role?: string;
+  readonly iconType: "robotics" | "sports" | "digital" | "learning";
+  readonly description: string;
+};
+
+export const CAMPUS_ACTIVITIES: readonly CampusActivity[] = [
+  {
+    id: "robotics",
+    category: "Robotics Club",
+    title: "Techtrix 2019 Robo War Winner",
+    iconType: "robotics",
+    description:
+      "Collaborated with a multidisciplinary team to design, build, and test a competitive robot for the Techtrix 2019 Robo War competition. Operated the robot during the event, where our team secured first place against teams from multiple colleges, demonstrating practical engineering, teamwork, and quick decision-making under pressure.",
+  },
+  {
+    id: "sports",
+    category: "Sports Leadership",
+    title: "Inter-College Kho-Kho Player & Team Coach",
+    iconType: "sports",
+    description:
+      "Represented the college in inter-college Kho-Kho tournaments while also serving as the team coach. Mentored junior players, planned game strategies, coordinated practice sessions, and contributed to building a disciplined and competitive team environment.",
+  },
+  {
+    id: "digital-media",
+    category: "Digital Media & Web Team",
+    title: "College Social Media & Website Management Team",
+    iconType: "digital",
+    description:
+      "Worked with the college's digital media team to create engaging content, manage social media platforms, and assist with website updates, improving the institution's online visibility and digital engagement.",
+  },
+  {
+    id: "continuous-learning",
+    category: "Continuous Learning",
+    title: "NPTEL Learner",
+    iconType: "learning",
+    description:
+      "Successfully completed NPTEL certification programs to strengthen technical knowledge, expand engineering fundamentals, and maintain a habit of continuous learning beyond the academic curriculum.",
+  },
+];
+
+export const CAMPUS_KEY_SKILLS = [
+  "Teamwork",
+  "Leadership",
+  "Problem Solving",
+  "Communication",
+  "Strategic Thinking",
+  "Collaboration",
+  "Robotics",
+  "Competitive Programming Mindset",
+  "Sportsmanship",
+  "Time Management",
+  "Content Management",
+  "Digital Communication",
+  "Organization",
+  "Continuous Learning",
+] as const;
+
+export const CAMPUS_HIGHLIGHTED_QUOTE =
+  "Engineering is built not only through classrooms, but also through teamwork, competition, leadership, and continuous learning.";
+
 /** Capability dashboard — aligned with resume skill categories */
 export const SKILL_GROUPS = [
   {
-    title: "Languages",
-    items: ["C#", "SQL"],
+    title: "Programming Languages",
+    items: ["C#", "SQL", "JavaScript", "TypeScript", "Python"],
   },
   {
-    title: "Backend",
+    title: "Frameworks & Web",
+    items: [".NET 6/8", "ASP.NET Core", "ASP.NET MVC", "Entity Framework Core", "React.js", "Web API"],
+  },
+  {
+    title: "Backend & Middleware",
     items: [
-      "ASP.NET Core",
-      ".NET 6/8",
-      "Web API",
-      "REST APIs",
-      "Entity Framework Core",
+      "RESTful APIs",
+      "Authentication & Authorization (JWT)",
+      "Dependency Injection",
+      "Middleware Pipelines",
       "LINQ",
-      "ADO.NET",
       "Async/Await",
     ],
   },
   {
-    title: "Frontend",
-    items: ["React.js", "JavaScript", "HTML", "CSS", "Angular (working knowledge)"],
-  },
-  {
-    title: "Architecture",
+    title: "Architecture & Design",
     items: [
-      "OOP",
-      "SOLID Principles",
       "Clean Architecture",
-      "Dependency Injection",
-      "Design Patterns",
+      "SOLID Principles",
       "Microservices",
+      "Service-Oriented Architecture (SOA)",
+      "Design Patterns (Repository, Factory)",
     ],
   },
   {
-    title: "Database & Caching",
-    items: ["MySQL", "Redis"],
+    title: "Databases & Storage",
+    items: ["SQL Server", "MySQL", "Redis Caching"],
   },
   {
     title: "Cloud & DevOps",
-    items: ["Microsoft Azure", "CI/CD", "Docker"],
+    items: ["Microsoft Azure", "Azure DevOps (CI/CD)", "Docker", "Git", "GitHub"],
   },
   {
-    title: "Tools",
-    items: ["Git", "Postman", "SoapUI", "Swagger/OpenAPI", "Cursor AI"],
+    title: "Enterprise Tools",
+    items: ["ServiceNow", "Visual Studio", "VS Code", "SSMS", "Postman", "Swagger/OpenAPI", "Cursor AI"],
+  },
+  {
+    title: "Testing & Quality",
+    items: ["xUnit", "NUnit", "Pytest", "Selenium", "Code Reviews"],
+  },
+  {
+    title: "Core Concepts",
+    items: [
+      "OOP",
+      "Asynchronous Programming",
+      "Multithreading",
+      "Caching Strategies",
+      "API Integration",
+      "Secure Coding (OWASP)",
+      "Agile / Scrum",
+    ],
   },
 ] as const;
 
@@ -451,9 +565,9 @@ export const CERTIFICATIONS: readonly Certification[] = [
 
 /** “Now” — aligned with current resume focus (not a resume section) */
 export const NOW_ITEMS = [
-  { label: "Current work", value: "Ebix Insurance Portal", hint: "Ebix · Dec 2024 – Present" },
-  { label: "Stack", value: "ASP.NET Core · React.js · Redis", hint: "Full stack delivery" },
-  { label: "Focus", value: "Legacy modernization", hint: "CRM · PHP → .NET 8" },
-  { label: "Open to", value: ".NET full stack roles", hint: "InsurTech · product orgs" },
-  { label: "Exploring", value: "AI-assisted development", hint: "Cursor AI" },
+  { label: "Current Role", value: "Software Engineer", hint: "Aon · Present" },
+  { label: "Stack", value: "C# · .NET · Azure · SQL Server", hint: "Enterprise delivery" },
+  { label: "Focus", value: "Distributed systems & Microservices", hint: "High-scale backend" },
+  { label: "Open to", value: "Product engineering roles", hint: "Enterprise & Big Tech target" },
+  { label: "Exploring", value: "FAANG System Design & Algos", hint: "Senior SDE preparation" },
 ] as const;

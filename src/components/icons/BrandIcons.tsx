@@ -32,3 +32,11 @@ export function PinterestIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+export function LinktreeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M13.511 5.854l3.124-3.124 1.768 1.768-3.124 3.124 4.544 4.544-1.768 1.768-2.544-2.544v5.61h-3v-5.61l-2.544 2.544-1.768-1.768 4.544-4.544-3.124-3.124 1.768-1.768 3.124 3.124V0h3v5.854zm-4.511 15.146h6v3h-6v-3z" />
+    </svg>
+  );
+}

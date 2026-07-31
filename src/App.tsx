@@ -28,7 +28,14 @@ const jsonLdBase = {
     addressLocality: "Noida",
     addressCountry: "IN",
   },
-  sameAs: [SITE.social.linkedin, SITE.social.github, SITE.portfolioUrl, SITE.social.pinterest, SITE.social.substack],
+  sameAs: [
+    SITE.social.linkedin,
+    SITE.social.github,
+    SITE.portfolioUrl,
+    SITE.social.pinterest,
+    SITE.social.substack,
+    SITE.social.linktree,
+  ],
   knowsAbout: [
     "ASP.NET Core",
     "C#",
