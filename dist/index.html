@@ -8,7 +8,7 @@
   <title>Aprajit Shandilya — Through Time</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="intro-light">
   <div class="ambient-grain" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
@@ -18,8 +18,9 @@
       <span class="brand-name">APRAJIT<br><small>SHANDILYA</small></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#timeline" class="nav-active">Timeline</a>
-      <a href="#work">Selected work</a>
+      <a href="#home" class="nav-active">Home</a>
+      <a href="#work">The doors</a>
+      <a href="#timeline">Timeline</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -27,10 +28,45 @@
     <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
   </header>
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="#timeline">Timeline</a><a href="#work">Selected work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#work">The doors</a><a href="#timeline">Timeline</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 
   <main id="top">
+    <section class="intro-section section" id="home" aria-labelledby="intro-title">
+      <div class="intro-backdrop" aria-hidden="true"><span class="intro-plus plus-a">+</span><span class="intro-plus plus-b">+</span><span class="intro-coordinates">ENGINEERING / ART / INTERACTION</span></div>
+      <div class="intro-content">
+        <div class="intro-left">
+          <p class="intro-eyebrow"><span class="intro-pulse"></span> APRAJIT SHANDILYA · AN INTERACTIVE PORTFOLIO</p>
+          <h1 id="intro-title">Hi, I'm <span>Aprajit.</span><br><em>I am a</em></h1>
+          <div class="role-notebook" aria-live="polite" aria-atomic="true"><div class="notebook-binding" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><strong id="rotating-role">Full Stack Engineer</strong><span class="notebook-doodle" aria-hidden="true">✳</span></div>
+          <p class="intro-description">I turn complex systems into smooth, reliable experiences. Building across .NET, React, enterprise integrations, and AI-powered workflows.</p>
+          <div class="intro-actions"><a class="intro-main-action" href="#work">EXPLORE MY WORK <span class="round-symbol">✳</span></a><a class="intro-text-action" href="#about">A LITTLE ABOUT ME <span>↗</span></a></div>
+          <p class="intro-footnote">CURRENTLY BUILDING AT AON <span>↗</span> · NOIDA, INDIA</p>
+        </div>
+        <div class="intro-right">
+          <div class="portrait-caption"><span>NOT JUST ANOTHER<br>HELLO WORLD.</span><span>001 / 005</span></div>
+          <div class="portrait-halo" aria-hidden="true"></div>
+          <div class="portrait-figure" aria-label="Stylized portrait illustration, not an actual photograph">
+            <svg viewBox="0 0 400 530" role="img" aria-label="Illustrative figure of an engineer in a dark jacket" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#444d49"/><stop offset=".6" stop-color="#151d1a"/><stop offset="1" stop-color="#080d0c"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c1a38a"/><stop offset="1" stop-color="#8d6b58"/></linearGradient></defs>
+              <path d="M57 523 Q65 366 128 341 L165 326 L235 325 L280 347 Q352 369 365 523Z" fill="url(#jacket)"/>
+              <path d="M155 334 L200 392 L245 334 L224 321 L178 321Z" fill="#f0eee4"/>
+              <path d="M187 374 L201 384 L215 374 L212 397 L224 497 L196 529 L178 498 L192 396Z" fill="#475e4c"/>
+              <path d="M161 326 L201 386 L169 435 L136 346Z" fill="#2d3933"/><path d="M239 326 L201 386 L235 435 L272 348Z" fill="#26312d"/>
+              <rect x="180" y="271" width="43" height="78" rx="20" fill="url(#skin)"/>
+              <ellipse cx="201" cy="224" rx="73" ry="94" fill="url(#skin)"/>
+              <path d="M126 221 Q105 134 153 114 Q198 80 246 116 Q291 128 278 213 L260 175 L234 158 Q197 183 154 167Z" fill="#171b19"/>
+              <path d="M135 149 Q107 149 129 113 Q149 85 168 107 Q174 72 199 87 Q215 74 229 98 Q266 75 278 118 Q308 130 280 165 Q263 174 251 154 Q227 177 203 157 Q174 182 153 165Z" fill="#111615"/>
+              <path d="M160 221 Q177 217 187 220 M213 220 Q225 216 241 220" stroke="#2b2e29" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M193 236 Q198 257 191 262" stroke="#75564b" stroke-width="3" fill="none"/><path d="M181 284 Q201 292 222 282" stroke="#674a42" stroke-width="3" fill="none"/>
+              <path d="M67 515 Q73 391 133 354 L167 438 L140 526 M338 518 Q331 392 270 352 L237 438 L255 526" fill="#19231e" stroke="#39463d" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="portrait-stamp" aria-hidden="true"><span>ENGINEER<br>AT HEART</span><strong>✳</strong></div>
+        </div>
+      </div>
+      <div class="intro-bottom"><span>AVAILABLE FOR MEANINGFUL WORK</span><span>SCROLL TO EXPLORE ↓</span><button type="button" id="intro-theme-toggle" aria-label="Switch intro color theme">SWITCH THE MOOD <span>◐</span></button></div>
+    </section>
+
     <section class="hero section" id="timeline" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-light" aria-hidden="true"></div>
@@ -73,7 +109,7 @@
     <section class="transition-strip" aria-label="Introduction to selected work"><span>THE NEXT CHAPTER</span><div class="strip-line"></div><span>ENTER MY WORK</span><span class="strip-asterisk">✳</span></section>
 
     <section id="work" class="work-section section" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow green"><span class="tiny-cross">✳</span> BEHIND EVERY DOOR, A STORY</p><h2 id="work-title">Which door will<br><em>you open?</em></h2></div><div class="section-heading-right"><span>SELECTED PROJECTS / 2023—2026</span><p>Step inside the challenges, decisions, and engineering behind the products I've helped build.</p></div></div>
+      <div class="section-heading"><div><p class="eyebrow green"><span class="tiny-cross">✳</span> A LITTLE MAGIC IN THE MAKING</p><h2 id="work-title">Magic happens<br><em>behind the doors.</em></h2></div><div class="section-heading-right"><span>SELECTED PROJECTS / 2023—2026</span><p>Three doors. Three worlds of engineering. Choose one and discover what I've built.</p></div></div>
       <div class="door-stage" id="door-stage">
         <button class="door-card door-card-one" data-project="aon" type="button" aria-label="Open Aon ATS Integration project">
           <span class="door-card-top"><span>01 / PLATFORM ENGINEERING</span><span>2026</span></span>
@@ -92,6 +128,16 @@
         </button>
       </div>
       <p class="door-instruction"><span class="blink-dot"></span> INTERACTIVE ARCHIVE · SELECT A DOOR TO EXPLORE</p>
+    </section>
+
+    <section id="showcase" class="showcase-section section" aria-labelledby="showcase-title">
+      <div class="showcase-intro"><p class="eyebrow green"><span class="tiny-cross">✳</span> ENGINEERED, NOT JUST DESIGNED</p><div><h2 id="showcase-title">Selected <em>work.</em></h2><p>A closer look at some of the systems I helped ship.</p></div></div>
+      <article class="showcase-project showcase-primary">
+        <div class="showcase-copy"><span class="showcase-label">FEATURED · ENTERPRISE INTEGRATIONS</span><h3>Aon Integration<br>Platform</h3><p>Routing millions of requests between enterprise clients and ATS platforms—reliably, observably, and at scale.</p><div class="showcase-metrics"><span>2M+ <small>MONTHLY REQUESTS</small></span><span>99.9% <small>UPTIME</small></span></div><button type="button" class="showcase-button" data-project="aon">VIEW CASE STUDY <span>✳</span></button></div>
+        <div class="showcase-art" aria-label="Illustrative interface for an enterprise integration platform"><div class="mini-window"><div class="mini-top"><span class="mini-mark">M<span>✳</span></span><span>INTEGRATION OVERVIEW</span><span class="mini-dots">● ● ●</span></div><div class="mini-body"><div class="mini-side"><span class="mini-side-selected">OVERVIEW</span><span>PROXY ROUTES</span><span>AUTH MAPPING</span><span>LOG TRACING</span></div><div class="mini-dashboard"><div class="mini-kicker">SYSTEM HEALTH / LIVE STATUS</div><h4>Everything in sync<span>.</span></h4><div class="mini-stats"><div><small>MONTHLY EVENTS</small><strong>2.04M</strong></div><div><small>UPTIME</small><strong>99.9%</strong></div></div><div class="mini-chart"><span style="height:37%"></span><span style="height:58%"></span><span style="height:48%"></span><span style="height:74%"></span><span style="height:61%"></span><span style="height:88%"></span><span style="height:69%"></span><span style="height:100%"></span><span style="height:84%"></span><span style="height:96%"></span></div><div class="mini-status"><span>● ALL SYSTEMS OPERATIONAL</span><span>PROXY / AUTH / LOGGER</span></div></div></div></div><span class="mockup-note">ILLUSTRATIVE SYSTEM VIEW · NOT A PRODUCT SCREENSHOT</span></div>
+      </article>
+      <article class="showcase-project showcase-secondary"><div class="showcase-copy"><span class="showcase-label">SYSTEM ARCHITECTURE · REUSABLE INTEGRATIONS</span><h3>One platform.<br>25+ partners.</h3><p>A unified insurance integration layer that replaced fragmented connections with reusable frameworks and shared APIs.</p><button type="button" class="showcase-button" data-project="ebix">VIEW CASE STUDY <span>✳</span></button></div><div class="showcase-art connection-art" aria-label="Illustrative system architecture"><span class="connection-center">CORE<br>API</span><span class="connection-point p1">INSURER A</span><span class="connection-point p2">INSURER B</span><span class="connection-point p3">INSURER C</span><span class="connection-point p4">PARTNER N</span><span class="connection-caption">REUSABLE API INTEGRATION LAYER</span></div></article>
+      <p class="showcase-end"><a href="#work">BACK TO THE DOORS ↑</a><span>AN ENGINEER'S ARCHIVE · APRAJIT SHANDILYA</span></p>
     </section>
 
     <section id="about" class="about-section section" aria-labelledby="about-title">

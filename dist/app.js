@@ -13,6 +13,27 @@ const projects = {
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+// Follow the reference's narrative: personal hello → interactive doors → time travel → work.
+const page = $('main');
+page.insertBefore($('.transition-strip'), $('#timeline'));
+page.insertBefore($('#work'), $('#timeline'));
+const roleTitles = ['Full Stack Engineer', 'Integration Engineer', 'AI-Focused Developer'];
+let roleIndex = 0;
+const roleLabel = $('#rotating-role');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.setInterval(() => {
+    roleIndex = (roleIndex + 1) % roleTitles.length;
+    roleLabel.classList.remove('swap');
+    void roleLabel.offsetWidth;
+    roleLabel.textContent = roleTitles[roleIndex];
+    roleLabel.classList.add('swap');
+  }, 3200);
+}
+$('#intro-theme-toggle').addEventListener('click', () => {
+  const dark = document.body.classList.toggle('intro-dark');
+  $('#intro-theme-toggle').setAttribute('aria-label', dark ? 'Switch intro to light theme' : 'Switch intro to dark theme');
+});
 let currentMilestone = 0;
 function setMilestone(index) {
   currentMilestone = Math.max(0, Math.min(milestones.length - 1, index));
@@ -62,6 +83,7 @@ function closeProject() {
   if (returnFocus?.focus) returnFocus.focus();
 }
 cardButtons.forEach((button) => button.addEventListener('click', () => openProject(button.dataset.project)));
+$$('.showcase-button').forEach((button) => button.addEventListener('click', () => openProject(button.dataset.project)));
 $('#dialog-close').addEventListener('click', closeProject);
 dialog.querySelector('[data-close]').addEventListener('click', closeProject);
 $('#dialog-next').addEventListener('click', () => { const keys = Object.keys(projects); openProject(keys[(keys.indexOf(activeProject) + 1) % keys.length]); });
