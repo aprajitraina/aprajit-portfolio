@@ -42,12 +42,13 @@
     <a class="skip" href="#home">Skip to content</a>
     <header>
       <a class="brand" href="#top"
-        ><svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path
-            d="M6 30 19 6h5L12 30zm12 0 8-15 7 15h-6l-2-5-3 5z"
-            fill="currentColor"
-          /></svg
-        ><span>Aprajit Shandilya</span></a
+        ><img
+          class="avatar"
+          src="./assets/avatar.webp"
+          alt=""
+          width="40"
+          height="40"
+        /><span>Aprajit Shandilya</span></a
       >
       <nav id="main-nav" aria-label="Main">
         <a href="#work">The doors</a><a href="#timeline">Journey</a
@@ -109,45 +110,109 @@
             >
           </div>
         </div>
-        <figure class="plate">
-          <div class="plate-top">
-            <span>Mechanical archive</span><span>EXPLODED VIEW</span>
+        <section class="router" aria-labelledby="router-title">
+          <div class="router-head">
+            <small>Integration sandbox</small>
+            <h2 id="router-title">Route a <em>request.</em></h2>
           </div>
-          <div class="axis"></div>
-          <div class="cross tl">+</div>
-          <div class="cross tr">+</div>
-          <div class="cross bl">+</div>
-          <div class="cross br">+</div>
-          <img
-            class="movement"
-            sizes="(max-width:760px) 82vw, 40vw"
-            srcset="
-              ./assets/movement-small.webp  620w,
-              ./assets/movement.webp       1040w
-            "
-            src="./assets/movement.webp"
-            width="1040"
-            height="1120"
-            fetchpriority="high"
-            alt="Exploded chronometer with suspended steel rings and brass gear trains"
-          />
-          <div class="callouts" hidden>
-            <span>Bezel</span><span>Gear train</span><span>Main plate</span>
-          </div>
-          <figcaption>
-            <div>
-              <small>OBJECT STUDY</small><strong>The chronometer</strong>
-            </div>
-            <button
-              id="inspect"
-              aria-pressed="false"
-              aria-label="Show part labels"
-              title="Show part labels"
-            >
-              +
+          <svg class="circuit" viewBox="0 0 510 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="metal" x2=".8" y2="1">
+                <stop stop-color="#bcc2b0" />
+                <stop offset=".42" stop-color="#959d8e" />
+                <stop offset="1" stop-color="#6e776a" />
+              </linearGradient>
+              <pattern
+                id="mesh"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(-26)"
+              >
+                <path d="M0 0v6" stroke="#626b5e" stroke-width="1.4" />
+              </pattern>
+            </defs>
+            <g fill="none" stroke="#6a7165" stroke-width="2">
+              <path id="incoming" d="M38 125h51l37 25h53" />
+              <path class="trace active" d="M320 141h22l51-55h60" />
+              <path class="trace" d="M320 141h133" />
+              <path class="trace" d="M320 141h22l51 47h60" />
+            </g>
+            <g transform="translate(0 45)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="#a5a99a"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="#454a41" stroke="#777e71" />
+              <path d="M252 137v11l82-42V96Z" fill="#333a32" stroke="#747f6e" />
+              <path d="m274 130 19-10" stroke="#d99b6c" stroke-width="2" />
+            </g>
+            <g transform="translate(0 30)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="#a5a99a"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="#454a41" stroke="#777e71" />
+              <path d="M252 137v11l82-42V96Z" fill="#333a32" stroke="#747f6e" />
+              <path d="m274 130 19-10" stroke="#d99b6c" stroke-width="2" />
+            </g>
+            <g transform="translate(0 15)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="#a5a99a"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="#454a41" stroke="#777e71" />
+              <path d="M252 137v11l82-42V96Z" fill="#333a32" stroke="#747f6e" />
+              <path d="m274 130 19-10" stroke="#d99b6c" stroke-width="2" />
+            </g>
+            <g transform="translate(0 0)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="#a5a99a"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="#454a41" stroke="#777e71" />
+              <path d="M252 137v11l82-42V96Z" fill="#333a32" stroke="#747f6e" />
+              <path d="m274 130 19-10" stroke="#d99b6c" stroke-width="2" />
+            </g>
+            <path d="M192 96 251 66 311 96 252 126Z" fill="url(#mesh)" />
+            <path
+              d="m228 96 23-12 24 12-23 12z"
+              fill="#343b31"
+              stroke="#c8ccb9"
+            />
+            <path d="m242 96 9-5 10 5-9 5z" fill="#ffbc82" />
+            <g fill="#292f28" stroke="#989f90">
+              <rect x="18" y="113" width="26" height="24" rx="4" />
+              <path d="m25 120 5 5-5 5m7 0h6" fill="none" />
+            </g>
+            <g fill="#bfc5b5" font-family="monospace" font-size="13">
+              <text x="16" y="158">API</text>
+            </g>
+            <g class="endpoints" font-family="monospace" font-size="13">
+              <text x="457" y="90">ATS</text>
+              <text x="457" y="145">QUOTE</text>
+              <text x="457" y="192">CRM</text>
+            </g>
+            <circle id="packet" r="4" opacity="0" fill="#ffd094" />
+          </svg>
+          <div class="router-controls">
+            <label for="route">Destination</label
+            ><select id="route">
+              <option>ATS platform</option>
+              <option>Insurance partner</option>
+              <option>CRM service</option></select
+            ><button id="send" type="button">
+              Send request <span aria-hidden="true">↗</span>
             </button>
-          </figcaption>
-        </figure>
+          </div>
+          <p id="receipt" role="status">
+            Choose a destination to trace a sample request.
+          </p>
+        </section>
       </section>
       <div class="statusbar">
         <span><b class="dot"></b> Engineering at Aon</span

@@ -27,35 +27,6 @@ setInterval(() => {
   );
 }, 5500);
 
-const plate = select(".plate");
-plate.addEventListener("pointermove", (event) => {
-  if (reduced.matches || !fine.matches) return;
-  const rect = plate.getBoundingClientRect();
-  plate.style.setProperty(
-    "--px",
-    ((event.clientX - rect.left) / rect.width - 0.5) * 9 + "px",
-  );
-  plate.style.setProperty(
-    "--py",
-    ((event.clientY - rect.top) / rect.height - 0.5) * 7 + "px",
-  );
-});
-plate.addEventListener("pointerleave", () => {
-  plate.style.removeProperty("--px");
-  plate.style.removeProperty("--py");
-});
-select("#inspect").addEventListener("click", (event) => {
-  const labels = select(".callouts");
-  labels.hidden = !labels.hidden;
-  const button = event.currentTarget;
-  button.textContent = labels.hidden ? "+" : "−";
-  button.setAttribute("aria-pressed", String(!labels.hidden));
-  button.setAttribute(
-    "aria-label",
-    labels.hidden ? "Show part labels" : "Hide part labels",
-  );
-  button.title = button.getAttribute("aria-label");
-});
 const menu = select(".menu");
 const nav = select("header nav");
 function toggleMenu(open) {
@@ -103,7 +74,7 @@ function updateChapter() {
     chapters
       .filter(
         (item) =>
-          item.getBoundingClientRect().top <= Math.max(36, innerHeight * 0.08),
+          item.getBoundingClientRect().top <= Math.max(110, innerHeight * 0.08),
       )
       .at(-1) || chapters[0];
   yearLinks.forEach((link) => {
@@ -177,3 +148,86 @@ if (!reduced.matches && "IntersectionObserver" in window) {
     .querySelectorAll(".flow")
     .forEach((figure) => observer.observe(figure));
 }
+
+const destination = select("#route");
+const traces = [...document.querySelectorAll(".trace")];
+const endpoints = [...document.querySelectorAll(".endpoints text")];
+const packet = select("#packet");
+const receipt = select("#receipt");
+const messages = [
+  "Candidate record mapped and delivered to ATS.",
+  "Quote payload mapped and delivered to the insurer.",
+  "Contact update mapped and delivered to CRM.",
+];
+let traceFrame = 0;
+function resetTrace() {
+  cancelAnimationFrame(traceFrame);
+  packet.setAttribute("opacity", "0");
+  traces.forEach((line, index) => {
+    line.classList.toggle("active", index === destination.selectedIndex);
+    endpoints[index].classList.toggle(
+      "active",
+      index === destination.selectedIndex,
+    );
+  });
+  receipt.textContent = "Choose a destination to trace a sample request.";
+}
+destination.addEventListener("change", resetTrace);
+resetTrace();
+select("#send").addEventListener("click", () => {
+  resetTrace();
+  const index = destination.selectedIndex;
+  const paths = [select("#incoming"), traces[index]];
+  const lengths = paths.map((path) => path.getTotalLength());
+  const start = performance.now();
+  function draw(now) {
+    const phase = (now - start) / 580;
+    if (phase >= 2 || reduced.matches) {
+      packet.setAttribute("opacity", "0");
+      receipt.textContent = "200 OK · " + messages[index];
+      return;
+    }
+    const step = Math.floor(Math.max(0, phase));
+    const point = paths[step].getPointAtLength((phase - step) * lengths[step]);
+    packet.setAttribute("cx", point.x);
+    packet.setAttribute("cy", point.y);
+    packet.setAttribute("opacity", "1");
+    traceFrame = requestAnimationFrame(draw);
+  }
+  receipt.textContent = "Mapping and routing sample payload…";
+  draw(start);
+});
+const shade = document.createElement("span");
+shade.className = "pointer-shade";
+shade.setAttribute("aria-hidden", "true");
+let shadeHost;
+function clearShade() {
+  shade.remove();
+  shadeHost = null;
+}
+document.addEventListener(
+  "pointermove",
+  (event) => {
+    if (event.pointerType !== "mouse" || reduced.matches || !fine.matches)
+      return clearShade();
+    const host = event.target.closest(
+      ".router, header, #home, .statusbar, .gallery, .journey, .cases, .about, footer",
+    );
+    if (!host) return clearShade();
+    if (host !== shadeHost) {
+      shadeHost = host;
+      host.classList.add("shade-host");
+      host.append(shade);
+    }
+    const bounds = host.getBoundingClientRect();
+    shade.style.transform =
+      "translate(" +
+      (event.clientX - bounds.left) +
+      "px," +
+      (event.clientY - bounds.top) +
+      "px)";
+  },
+  { passive: true },
+);
+document.documentElement.addEventListener("pointerleave", clearShade);
+window.addEventListener("blur", clearShade);
