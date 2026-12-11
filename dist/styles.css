@@ -920,3 +920,53 @@ header.shade-host {
 header .pointer-shade {
   clip-path: inset(-22px -66px);
 }
+.credentials {
+  margin: 0 var(--gutter);
+  padding: clamp(36px, 5vw, 76px) 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+}
+.credentials h2 {
+  font-size: clamp(2.85rem, 5vw, 5.2rem);
+  margin: 0;
+}
+.credentials ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.credentials li + li {
+  border-top: 1px solid var(--line);
+}
+.credentials li a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 12px;
+  padding: 14px 2px;
+}
+.credentials li a span {
+  font-weight: 600;
+}
+.credentials li a small {
+  grid-column: 1;
+  color: var(--muted);
+}
+.credentials li a::after {
+  content: "↗";
+  grid-column: 2;
+  grid-row: 1/3;
+  color: var(--accent);
+}
+.credentials li a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .credentials {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
