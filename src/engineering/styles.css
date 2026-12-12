@@ -1000,3 +1000,157 @@ header nav .mobile-contact{display:none}
  .journey-title nav{grid-column:1/-1;margin:5px 0 0}.chapter{scroll-margin-top:122px}
 }
 @media(prefers-reduced-motion:reduce){.digit-reel,#theme:before{transition:none}}
+
+/* Light mode uses pale surfaces and warm metal accents throughout. */
+:root:not(.night) {
+  --paper: #f8f6f1;
+  --ink: #29241f;
+  --muted: #5b544c;
+  --line: #dcd6cc;
+  --accent: #923c23;
+  --light-panel: #fffdfa;
+  --light-shadow: inset 0 1px 0 #fff, 0 16px 42px -24px #78655053;
+  --panel-radius: clamp(20px, 2.5vw, 38px);
+  --diagram-text: var(--ink);
+  --diagram-node: #fffaf2;
+  --diagram-line: #827568;
+  --diagram-signal: var(--accent);
+}
+
+:root:not(.night) :is(.intro, .gallery, .cases, footer) {
+  background-image: radial-gradient(ellipse at 12% 0%, #fffdfad9, transparent 75%);
+}
+
+:root:not(.night) .dark {
+  background-color: #f0ece4;
+  color: var(--ink);
+  --accent: #923c23;
+  --line: #dcd6cc;
+}
+
+:root:not(.night) :is(.section-head > p, .subtitle, .case-body > p, .case details p) {
+  color: var(--muted);
+}
+
+:root:not(.night) :is(.case .stack, .flow svg) {
+  color: var(--accent);
+}
+
+:root:not(.night) :is(.router, .flow) {
+  background-color: #efe9df;
+  background-image:
+    radial-gradient(circle, #897b6b38 0.8px, transparent 1px),
+    linear-gradient(145deg, var(--light-panel), transparent 78%);
+  background-size: 14px 14px, 100% 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--light-shadow);
+  color: var(--ink);
+}
+
+:root:not(.night) .router {
+  --signal: var(--accent);
+  --router-metal-top: #fffdf9;
+  --router-metal-middle: #e6ddcf;
+  --router-metal-bottom: #c6b6a4;
+  --router-edge: #afa091;
+  --router-side-left: #d9cdbe;
+  --router-side-right: #bfb09f;
+}
+
+:root:not(.night) .trace.active {
+  stroke: var(--signal);
+}
+
+:root:not(.night) .endpoints {
+  fill: var(--muted);
+}
+
+:root:not(.night) :is(.router-head small, .router-controls label, #receipt) {
+  color: var(--muted);
+}
+
+:root:not(.night) .router-controls {
+  border-color: var(--line);
+}
+
+:root:not(.night) :is(.router-controls select, .router-controls button, .btn, .resume, .menu) {
+  border-radius: 999px;
+}
+
+:root:not(.night) :is(.router-controls select, .resume, .menu) {
+  color: var(--ink);
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+:root:not(.night) .resume {
+  padding: 0 16px;
+}
+
+:root:not(.night) .menu {
+  padding: 8px 12px;
+}
+
+:root:not(.night) :is(.router-controls button, .btn, .journey-title nav a[aria-current]) {
+  background: linear-gradient(165deg, #ad5135, #8d3a23);
+  color: #fff;
+  box-shadow: inset 0 1px 0 #ffffff4d, 0 4px 12px #7d342220;
+}
+
+:root:not(.night) :is(.router-controls button, .btn):hover {
+  background: #80331f;
+}
+
+:root:not(.night) .room {
+  --wall: #e1cdb7;
+  border-radius: var(--panel-radius);
+  border: 1px solid #55403220;
+  background: radial-gradient(ellipse at 24% 0%, var(--light-panel), var(--wall) 76%);
+  box-shadow: var(--light-shadow);
+}
+
+:root:not(.night) .room.alloy { --wall: #d2d7d6; }
+:root:not(.night) .room.oxidized { --wall: #ccd5c9; }
+:root:not(.night) .room.bronze { --wall: #e8d4bc; }
+
+:root:not(.night) .room::before {
+  background: linear-gradient(160deg, var(--wall), #f8f0e5);
+  box-shadow: 0 -1px 0 #473a231f;
+}
+
+:root:not(.night) .doorframe {
+  background: linear-gradient(135deg, #fffdf8, #d0b299);
+  outline-color: #65584b;
+  box-shadow: 0 0 0 7px #fff8, 9px 8px 18px #382c2b40;
+}
+
+:root:not(.night) .flow rect {
+  rx: 8px;
+}
+
+:root:not(.night) .pointer-shade::before {
+  background: radial-gradient(circle, #58453822, transparent 70%);
+}
+
+@media (min-width: 761px) {
+  :root:not(.night) header nav {
+    gap: clamp(2px, 1.3vw, 24px);
+    padding: 2px 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff7a;
+    box-shadow: inset 0 1px 0 #fff;
+  }
+
+  :root:not(.night) header nav a {
+    padding-inline: clamp(6px, 0.8vw, 12px);
+    border-radius: 999px;
+  }
+
+  :root:not(.night) header nav a:hover {
+    background: #eae2d6;
+    text-decoration: none;
+  }
+}

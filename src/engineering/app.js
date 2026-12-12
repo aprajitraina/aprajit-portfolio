@@ -140,7 +140,7 @@ function applyTheme(dark) {
   document.documentElement.classList.toggle("night", dark);
   themeButton.setAttribute("aria-pressed", String(dark));
   themeButton.title = dark ? "Switch to light mode" : "Switch to dark mode";
-  select('meta[name="theme-color"]').content = dark ? "#282c27" : "#f5f3ed";
+  select('meta[name="theme-color"]').content = dark ? "#282c27" : "#f8f6f1";
 }
 applyTheme(document.documentElement.classList.contains("night"));
 themeButton.addEventListener("click", () => {
