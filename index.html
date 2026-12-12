@@ -1,52 +1,856 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script>
-      document.documentElement.setAttribute("data-theme", "dark");
+      (() => {
+        let mode;
+        try { mode = localStorage.getItem("engineering-theme"); } catch {}
+        const dark = mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("night", dark);
+      })();
     </script>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ec" />
+    <title>Aprajit Shandilya — Engineering Through Time</title>
     <meta
       name="description"
-      content="Aprajit Shandilya — Software Engineer and .NET Full Stack Developer with 3+ years building InsurTech platforms, 25+ insurance integrations, and high-performance ASP.NET Core APIs with React.js, MySQL, and Redis."
+      content="Explore Aprajit Shandilya’s engineering portfolio across enterprise integration, full stack systems and intelligent automation."
     />
     <meta
-      name="keywords"
-      content="Aprajit Shandilya, Software Engineer, .NET Full Stack Developer, ASP.NET Core, React.js, InsurTech, insurance integrations, C#, MySQL, Redis, Azure DevOps, Noida"
+      property="og:title"
+      content="Aprajit Shandilya — Engineering Through Time"
     />
-    <meta name="theme-color" content="#050816" />
-    <meta name="author" content="Aprajit Shandilya" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aprajit-portfolio.vercel.app/" />
-    <meta property="og:title" content="Aprajit Shandilya | Software Engineer · .NET Full Stack" />
     <meta
       property="og:description"
-      content="Full-stack InsurTech engineer — 25+ insurance provider integrations, 30% API latency reduction, ASP.NET Core, React.js, MySQL, Redis, Azure DevOps."
+      content="A working archive of systems, integrations and engineering decisions, from 2019 to the present."
     />
-    <meta property="og:image" content="https://aprajit-portfolio.vercel.app/brand/mark-512.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aprajit Shandilya | Software Engineer · .NET Full Stack" />
-    <meta
-      name="twitter:description"
-      content="Building scalable full-stack insurance platforms with ASP.NET Core, React.js, and enterprise integrations."
-    />
-    <meta name="twitter:image" content="https://aprajit-portfolio.vercel.app/brand/mark-512.png" />
-    <link rel="canonical" href="https://aprajit-portfolio.vercel.app/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://aprajit-engineering.vercel.app/engineering/movement.webp" />
+    <link rel="icon" href="/engineering/mark.svg" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/engineering/instrument-serif-normal-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <title>Aprajit Shandilya | Software Engineer · .NET Full Stack</title>
+    <link
+      rel="preload"
+      href="/engineering/instrument-serif-italic-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/engineering/fonts.css" />
+    <link rel="stylesheet" href="/src/engineering/styles.css" />
+    <script type="module" src="/src/engineering/app.js" defer></script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body id="top">
+    <a class="skip" href="#home">Skip to content</a>
+    <header>
+      <a class="brand" href="#top"
+        ><img
+          class="avatar"
+          src="/engineering/avatar.webp"
+          alt=""
+          width="40"
+          height="40"
+        /><span>Aprajit Shandilya</span></a
+      >
+      <nav id="main-nav" aria-label="Main">
+        <a href="#work">The doors</a><a href="#timeline">Journey</a
+        ><a href="#showcase">Case studies</a><a href="#about">About</a><a class="mobile-contact" href="#contact">Get in touch</a>
+      </nav>
+      <div class="header-actions">
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+      </button>
+      <a class="contact-link" href="#contact"
+        >Get in touch <span aria-hidden="true">↗</span></a
+      ><button
+        class="menu"
+        aria-expanded="false"
+        aria-label="Open menu"
+        aria-controls="main-nav"
+      >
+        Menu
+      </button>
+    </div></header>
+    <main>
+      <section id="home" class="intro">
+        <div class="hero-copy">
+          <p class="kicker"><i></i> Engineering through time</p>
+          <h1>Hi, I’m<br /><em>Aprajit.</em></h1>
+          <div class="role">
+            <span aria-hidden="true"></span
+            ><span id="role">Senior Software Engineer</span>
+          </div>
+          <p class="lead">
+            I build the systems behind the scenes. Enterprise integrations, full
+            stack applications, and intelligent automation.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#showcase"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
+              View work</a
+            ><a
+              class="resume"
+              href="/Aprajit_Shandilya_Software_Engineer_Resume.pdf"
+              download="Aprajit-Shandilya-Resume.pdf"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              Download Resume</a
+            >
+          </div>
+        </div>
+        <section class="router" aria-labelledby="router-title">
+          <div class="router-head">
+            <small>Integration sandbox</small>
+            <h2 id="router-title">Route a <em>request.</em></h2>
+          </div>
+          <svg class="circuit" viewBox="0 0 510 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="metal" x2=".8" y2="1">
+                <stop stop-color="var(--router-metal-top, #bcc2b0)" />
+                <stop offset=".42" stop-color="var(--router-metal-middle, #959d8e)" />
+                <stop offset="1" stop-color="var(--router-metal-bottom, #6e776a)" />
+              </linearGradient>
+              <pattern
+                id="mesh"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(-26)"
+              >
+                <path d="M0 0v6" stroke="var(--router-edge, #626b5e)" stroke-width="1.4" />
+              </pattern>
+            </defs>
+            <g fill="none" stroke="var(--diagram-line, #6a7165)" stroke-width="2">
+              <path id="incoming" d="M38 125h51l37 25h53" />
+              <path class="trace active" d="M320 141h22l51-55h60" />
+              <path class="trace" d="M320 141h133" />
+              <path class="trace" d="M320 141h22l51 47h60" />
+            </g>
+            <g transform="translate(0 45)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="var(--router-edge, #a5a99a)"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="var(--router-side-left, #454a41)" stroke="var(--router-edge, #777e71)" />
+              <path d="M252 137v11l82-42V96Z" fill="var(--router-side-right, #333a32)" stroke="var(--router-edge, #747f6e)" />
+              <path d="m274 130 19-10" stroke="var(--diagram-signal, #d99b6c)" stroke-width="2" />
+            </g>
+            <g transform="translate(0 30)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="var(--router-edge, #a5a99a)"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="var(--router-side-left, #454a41)" stroke="var(--router-edge, #777e71)" />
+              <path d="M252 137v11l82-42V96Z" fill="var(--router-side-right, #333a32)" stroke="var(--router-edge, #747f6e)" />
+              <path d="m274 130 19-10" stroke="var(--diagram-signal, #d99b6c)" stroke-width="2" />
+            </g>
+            <g transform="translate(0 15)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="var(--router-edge, #a5a99a)"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="var(--router-side-left, #454a41)" stroke="var(--router-edge, #777e71)" />
+              <path d="M252 137v11l82-42V96Z" fill="var(--router-side-right, #333a32)" stroke="var(--router-edge, #747f6e)" />
+              <path d="m274 130 19-10" stroke="var(--diagram-signal, #d99b6c)" stroke-width="2" />
+            </g>
+            <g transform="translate(0 0)">
+              <path
+                d="M170 96 251 56 334 96 252 137Z"
+                fill="url(#metal)"
+                stroke="var(--router-edge, #a5a99a)"
+              />
+              <path d="M170 96v10l82 42v-11Z" fill="var(--router-side-left, #454a41)" stroke="var(--router-edge, #777e71)" />
+              <path d="M252 137v11l82-42V96Z" fill="var(--router-side-right, #333a32)" stroke="var(--router-edge, #747f6e)" />
+              <path d="m274 130 19-10" stroke="var(--diagram-signal, #d99b6c)" stroke-width="2" />
+            </g>
+            <path d="M192 96 251 66 311 96 252 126Z" fill="url(#mesh)" />
+            <path
+              d="m228 96 23-12 24 12-23 12z"
+              fill="var(--diagram-node, #343b31)"
+              stroke="var(--router-edge, #c8ccb9)"
+            />
+            <path d="m242 96 9-5 10 5-9 5z" fill="var(--diagram-signal, #ffbc82)" />
+            <g fill="var(--diagram-node, #292f28)" stroke="var(--diagram-line, #989f90)">
+              <rect x="18" y="113" width="26" height="24" rx="4" />
+              <path d="m25 120 5 5-5 5m7 0h6" fill="none" />
+            </g>
+            <g fill="var(--diagram-text, #bfc5b5)" font-family="monospace" font-size="13">
+              <text x="16" y="158">API</text>
+            </g>
+            <g class="endpoints" font-family="monospace" font-size="13">
+              <text x="457" y="90">ATS</text>
+              <text x="457" y="145">QUOTE</text>
+              <text x="457" y="192">CRM</text>
+            </g>
+            <circle id="packet" r="4" opacity="0" fill="var(--diagram-signal, #ffd094)" />
+          </svg>
+          <div class="router-controls">
+            <label for="route">Destination</label
+            ><select id="route">
+              <option>ATS platform</option>
+              <option>Insurance partner</option>
+              <option>CRM service</option></select
+            ><button id="send" type="button">
+              Send request <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p id="receipt" role="status">
+            Choose a destination to trace a sample request.
+          </p>
+        </section>
+      </section>
+      <div class="statusbar">
+        <span><b class="dot"></b> Engineering at Aon</span
+        ><span>Noida, India <time id="clock"></time></span
+        ><a href="#work">Scroll to explore ↓</a>
+      </div>
+      <section class="gallery dark" id="work">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><i></i> The doors</p>
+            <h2>Choose a <em>door.</em></h2>
+          </div>
+          <p>Four ways into my work. <br />Open a door to explore.</p>
+        </div>
+        <div class="doors">
+          <a class="door" href="#aon"
+            ><span class="room walnut"
+              ><span class="doorframe"
+                ><img
+                  loading="lazy"
+                  src="/engineering/walnut.webp"
+                  width="438"
+                  height="810"
+                  alt="" /></span></span
+            ><strong>Enterprise integration</strong
+            ><span class="subtitle">ATS & insurance systems</span></a
+          ><a class="door" href="#crm"
+            ><span class="room alloy"
+              ><span class="doorframe"
+                ><img
+                  loading="lazy"
+                  src="/engineering/alloy.webp"
+                  width="438"
+                  height="810"
+                  alt="" /></span></span
+            ><strong>Full stack engineering</strong
+            ><span class="subtitle">Applications & interfaces</span></a
+          ><a class="door" href="#ai"
+            ><span class="room oxidized"
+              ><span class="doorframe"
+                ><img
+                  loading="lazy"
+                  src="/engineering/oxidized.webp"
+                  width="438"
+                  height="810"
+                  alt="" /></span></span
+            ><strong>AI & automation</strong
+            ><span class="subtitle">Tools & emerging practice</span></a
+          ><a class="door" href="#timeline"
+            ><span class="room bronze"
+              ><span class="doorframe"
+                ><img
+                  loading="lazy"
+                  src="/engineering/bronze.webp"
+                  width="438"
+                  height="810"
+                  alt="" /></span></span
+            ><strong>Engineering journey</strong
+            ><span class="subtitle">Education & experience</span></a
+          >
+        </div>
+      </section>
+      <section id="timeline" class="journey">
+        <div class="journey-title">
+          <p class="kicker"><i></i> Career archive</p>
+          <h2>Through <em>time.</em></h2>
+          <span id="big-year" aria-hidden="true">2019</span>
+          <nav aria-label="Career years">
+            <a href="#year-2019">2019</a><a href="#year-2022">2022</a
+            ><a href="#year-2023">2023</a><a href="#year-2024">2024</a
+            ><a href="#year-2026">2026</a>
+          </nav>
+        </div>
+        <div>
+          <article class="chapter" id="year-2019" data-year="2019">
+            <small>2019 — 2023</small>
+            <h3>Curiosity into craft.</h3>
+            <p>
+              Studied Computer Science & Engineering at ITS Engineering College,
+              building the foundations for a career in software.
+            </p>
+            <b>b.tech · computer science</b>
+          </article>
+          <article class="chapter" id="year-2022" data-year="2022">
+            <small>SEP 2022 — FEB 2023</small>
+            <h3>Where the code began.</h3>
+            <p>
+              My first engineering role at Ebix: integrating insurer APIs for
+              real-world quotes, premiums, and proposal workflows.
+            </p>
+            <b>first production integrations</b>
+          </article>
+          <article class="chapter" id="year-2023" data-year="2023">
+            <small>MAR 2023 — NOV 2024</small>
+            <h3>Modernizing what matters.</h3>
+            <p>
+              Built POS and operations CRM modules from March to August, then
+              helped migrate the legacy PHP CRM to .NET 8 and React from
+              September 2023.
+            </p>
+            <b>200+ daily users</b>
+          </article>
+          <article class="chapter" id="year-2024" data-year="2024">
+            <small>DEC 2024 — JUL 2026</small>
+            <h3>One platform. Many partners.</h3>
+            <p>
+              A reusable ASP.NET Core and React integration layer for more than
+              25 insurance partners, replacing 40+ point-to-point links.
+            </p>
+            <b>25+ insurance partners</b>
+          </article>
+          <article class="chapter" id="year-2026" data-year="2026">
+            <small>JUL 2026 — NOW</small>
+            <h3>Building at enterprise scale.</h3>
+            <p>
+              Engineering an ATS integration platform at Aon, connecting
+              enterprise clients through reliable routing, authentication, and
+              observability.
+            </p>
+            <b>2m+ monthly requests</b>
+          </article>
+        </div>
+      </section>
+      <section id="showcase" class="cases dark">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><i></i> Engineering case studies</p>
+            <h2>Selected <em>work.</em></h2>
+          </div>
+        </div>
+        <article class="case" id="aon">
+          <div class="case-body">
+            <small>AON · JUL 2026 — PRESENT</small>
+            <h3>ATS Integration Platform</h3>
+            <p>
+              A platform connecting 1,000+ applicant-tracking systems and
+              enterprise clients requires flexible routing, consistent
+              authentication, reliable operations, and the observability to
+              diagnose complex integration issues.
+            </p>
+            <details>
+              <summary>Engineering details</summary>
+              <p>
+                Improved proxy routing and payload mapping, built CI/CD
+                automation for MapAuth, developed React onboarding features,
+                introduced correlation-ID tracing, and applied Claude-based
+                automation to engineering workflows.
+              </p>
+              <p class="stack">
+                C# · ASP.NET Core · React · Azure DevOps · REST APIs · Claude
+              </p>
+            </details>
+          </div>
+          <figure class="flow">
+            <figcaption>Illustrative system view</figcaption>
+            <strong class="diagram-title">Request trace</strong
+            ><svg
+              viewBox="0 0 360 150"
+              role="img"
+              aria-label="Request trace. Conceptual workflow diagram."
+              fill="var(--diagram-text, #eeeede)"
+              font-family="IBM Plex Mono, monospace"
+              font-size="11"
+            >
+              <rect
+                x="14"
+                y="9"
+                width="79"
+                height="28"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="53.5" y="27.0" text-anchor="middle">CLIENT</text>
+              <path
+                d="M54 37v103"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+                stroke-dasharray="4 4"
+              />
+              <rect
+                x="137"
+                y="9"
+                width="79"
+                height="28"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="176.5" y="27.0" text-anchor="middle">PROXY</text>
+              <path
+                d="M177 37v103"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+                stroke-dasharray="4 4"
+              />
+              <rect
+                x="264"
+                y="9"
+                width="79"
+                height="28"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="303.5" y="27.0" text-anchor="middle">ATS</text>
+              <path
+                d="M304 37v103"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+                stroke-dasharray="4 4"
+              />
+              <path
+                d="M54 63H177"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <circle cx="177" cy="63" r="4" fill="var(--diagram-signal, #e4a47b)" />
+              <text x="60" y="57" fill="var(--diagram-signal, #dfb493)">Request</text>
+              <path
+                d="M177 88H304"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <circle cx="304" cy="88" r="4" fill="var(--diagram-signal, #e4a47b)" />
+              <text x="183" y="82" fill="var(--diagram-signal, #dfb493)">Mapped payload</text>
+              <path
+                d="M54 122H304"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <circle cx="54" cy="122" r="4" fill="var(--diagram-signal, #e4a47b)" />
+              <text x="60" y="116" fill="var(--diagram-signal, #dfb493)">Response</text>
+            </svg>
+            <p>2M+ requests/month · 99.9% uptime · ~45% faster diagnosis</p>
+          </figure>
+        </article>
+        <article class="case" id="ebix">
+          <div class="case-body">
+            <small>EBIX · DEC 2024 — JUL 2026</small>
+            <h3>Insurance Integration Portal</h3>
+            <p>
+              Disconnected insurer integrations created slow onboarding,
+              duplicated logic, and a difficult-to-maintain web of
+              point-to-point connections.
+            </p>
+            <details>
+              <summary>Engineering details</summary>
+              <p>
+                Built a unified integration layer with ASP.NET Core and React,
+                developed shared API components and reusable insurer frameworks,
+                and optimized high-volume quote endpoints with Redis caching and
+                database tuning.
+              </p>
+              <p class="stack">
+                ASP.NET Core · React · Redis · MySQL · Docker · Azure DevOps
+              </p>
+            </details>
+          </div>
+          <figure class="flow">
+            <figcaption>Illustrative system view</figcaption>
+            <strong class="diagram-title">Partner adapters</strong
+            ><svg
+              viewBox="0 0 360 150"
+              role="img"
+              aria-label="Partner adapters. Conceptual workflow diagram."
+              fill="var(--diagram-text, #eeeede)"
+              font-family="IBM Plex Mono, monospace"
+              font-size="11"
+            >
+              <rect
+                x="3"
+                y="50"
+                width="70"
+                height="37"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="38.0" y="72.5" text-anchor="middle">Quote</text>
+              <path
+                d="M73 69h29"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <rect
+                x="102"
+                y="50"
+                width="99"
+                height="37"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="151.5" y="72.5" text-anchor="middle">Shared API</text>
+              <path
+                d="M201 69h23V27h23 M224 69h23 M224 69v42h23"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <rect
+                x="247"
+                y="12"
+                width="105"
+                height="29"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="299.5" y="30.5" text-anchor="middle">Adapter A</text>
+              <rect
+                x="247"
+                y="54"
+                width="105"
+                height="29"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="299.5" y="72.5" text-anchor="middle">Adapter B</text>
+              <rect
+                x="247"
+                y="96"
+                width="105"
+                height="29"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="299.5" y="114.5" text-anchor="middle">Adapter N</text>
+              <circle cx="224" cy="69" r="4" fill="var(--diagram-signal, #e4a47b)" />
+            </svg>
+            <p>25+ partners · 40+ links replaced · 30% lower API latency</p>
+          </figure>
+        </article>
+        <article class="case" id="crm">
+          <div class="case-body">
+            <small>EBIX · SEP 2023 — NOV 2024</small>
+            <h3>CRM Modernization</h3>
+            <p>
+              The legacy PHP CRM had grown into tightly coupled modules that
+              slowed delivery and made evolution harder.
+            </p>
+            <details>
+              <summary>Engineering details</summary>
+              <p>
+                Migrated the application to .NET 8 and React, refactored 15+
+                modules into clean architecture services, and developed REST
+                APIs, reusable UI components, and operational dashboards.
+              </p>
+              <p class="stack">
+                .NET 8 · React · REST APIs · Clean Architecture · SQL
+              </p>
+            </details>
+          </div>
+          <figure class="flow">
+            <figcaption>Illustrative system view</figcaption>
+            <strong class="diagram-title">Application layers</strong
+            ><svg
+              viewBox="0 0 360 150"
+              role="img"
+              aria-label="Application layers. Conceptual workflow diagram."
+              fill="var(--diagram-text, #eeeede)"
+              font-family="IBM Plex Mono, monospace"
+              font-size="11"
+            >
+              <rect
+                x="15"
+                y="12"
+                width="215"
+                height="31"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="122.5" y="31.5" text-anchor="middle">
+                React workflows
+              </text>
+              <rect
+                x="67"
+                y="56"
+                width="215"
+                height="31"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="174.5" y="75.5" text-anchor="middle">
+                ASP.NET Core APIs
+              </text>
+              <rect
+                x="121"
+                y="100"
+                width="215"
+                height="31"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="228.5" y="119.5" text-anchor="middle">
+                CRM domain services
+              </text>
+              <path
+                d="M42 43v27h25 M94 87v27h27"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <circle cx="67" cy="70" r="4" fill="var(--diagram-signal, #e4a47b)" />
+              <circle cx="121" cy="114" r="4" fill="var(--diagram-signal, #e4a47b)" />
+            </svg>
+            <p>15+ modules modernized · 30+ components · 200+ daily users</p>
+          </figure>
+        </article>
+        <article class="case" id="qa">
+          <div class="case-body">
+            <small>INTERNAL TOOL · QA AUTOMATION</small>
+            <h3>QA Automation Platform</h3>
+            <p>
+              Running browser tests, collecting evidence, and sharing results
+              required separate manual steps.
+            </p>
+            <details>
+              <summary>Engineering details</summary>
+              <p>
+                I designed and built a FastAPI service to orchestrate Selenium
+                browser tests with Pytest, capture screenshots, and deliver
+                reports and notifications.
+              </p>
+              <p class="stack">Python · FastAPI · Selenium · Pytest</p>
+            </details>
+          </div>
+          <figure class="flow">
+            <figcaption>Illustrative system view</figcaption>
+            <strong class="diagram-title">Test orchestration</strong
+            ><svg
+              viewBox="0 0 360 150"
+              role="img"
+              aria-label="Test orchestration. Conceptual workflow diagram."
+              fill="var(--diagram-text, #eeeede)"
+              font-family="IBM Plex Mono, monospace"
+              font-size="11"
+            >
+              <rect
+                x="5"
+                y="15"
+                width="88"
+                height="32"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="49.0" y="35.0" text-anchor="middle">FastAPI</text>
+              <path
+                d="M93 31h37"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <rect
+                x="130"
+                y="15"
+                width="90"
+                height="32"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="175.0" y="35.0" text-anchor="middle">Pytest</text>
+              <path
+                d="M220 31h31"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <rect
+                x="251"
+                y="15"
+                width="96"
+                height="32"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="299.0" y="35.0" text-anchor="middle">Selenium</text>
+              <path
+                d="M299 47v27H57v16 M175 74v16 M299 74v16"
+                fill="none"
+                stroke="var(--diagram-line, #a5b09e)"
+                stroke-width="1.6"
+              />
+              <rect
+                x="9"
+                y="90"
+                width="95"
+                height="32"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="56.5" y="110.0" text-anchor="middle">Report</text>
+              <rect
+                x="127"
+                y="90"
+                width="95"
+                height="32"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="174.5" y="110.0" text-anchor="middle">Capture</text>
+              <rect
+                x="251"
+                y="90"
+                width="95"
+                height="32"
+                rx="3"
+                fill="var(--diagram-node, #30362e)"
+                stroke="var(--diagram-line, #798272)"
+              />
+              <text x="298.5" y="110.0" text-anchor="middle">Notify</text>
+              <circle cx="299" cy="74" r="4" fill="var(--diagram-signal, #e4a47b)" />
+            </svg>
+            <p>
+              Test execution, evidence capture, and reporting in one workflow.
+            </p>
+          </figure>
+        </article>
+      </section>
+      <section id="about" class="about">
+        <div>
+          <p class="kicker"><i></i> About</p>
+          <h2>Behind the <em>systems.</em></h2>
+        </div>
+        <div>
+          <p class="about-lead">
+            I’m a Senior Software Engineer at Aon in Noida, India.
+          </p>
+          <p>
+            My work spans insurer APIs, enterprise hiring platforms, and the
+            React interfaces people use to operate them. I like tracing a
+            request all the way from a screen to the services behind it.
+          </p>
+          <h3 id="ai">AI & intelligent automation</h3>
+          <p>
+            I’m developing a specialization in forward-deployed AI engineering.
+            My starting point is practical automation, from the internal QA
+            platform I built to AI-assisted engineering workflows.
+          </p>
+          <a class="inline" href="#qa">Explore QA automation ↗</a>
+        </div>
+      </section>
+      <section
+        id="certifications"
+        class="credentials"
+        aria-labelledby="credentials-title"
+      >
+        <div>
+          <h2 id="credentials-title">Certifications</h2>
+          <a
+            class="inline"
+            href="https://www.linkedin.com/in/aprajit18/details/certifications/"
+            >View credentials on LinkedIn</a
+          >
+        </div>
+        <ul>
+          <li>
+            <a
+              href="https://www.theforage.com/completion-certificates/Sj7temL583QAYpHXD/E6McHJDKsQYh79moz_Sj7temL583QAYpHXD_69180e29f6e23f7a00b0764b_1769180255482_completion_certificate.pdf?raw=1"
+              ><span>Software Engineering Job Simulation</span
+              ><small>JPMorgan Chase · Forage</small></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.credly.com/badges/f8a36b50-1444-4c17-9485-4676ae53304c/linked_in_profile"
+              ><span>Cloud Foundations</span><small>AWS Academy</small></a
+            >
+          </li>
+          <li>
+            <a href="/certificates/generative-ai-foundations.png"
+              ><span>Generative AI Foundations</span
+              ><small>upGrad × Microsoft</small></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd0997960936"
+              ><span>AI Tools Workshop</span><small>CertX</small></a
+            >
+          </li>
+          <li>
+            <a href="/certificates/claude-101-anthropic.png"
+              ><span>Claude 101</span><small>Anthropic Academy</small></a
+            >
+          </li>
+          <li>
+            <a href="/certificates/ethical-hacking-workshop.png"
+              ><span>Ethical Hacking Workshop</span><small>IIT Kanpur</small></a
+            >
+          </li>
+        </ul>
+      </section>
+      <footer class="dark" id="contact">
+        <p class="kicker"><i></i> Get in touch</p>
+        <h2>Let’s build <em>what’s next.</em></h2>
+        <a class="mail" href="mailto:aprajitraina@gmail.com"
+          >aprajitraina@gmail.com ↗</a
+        >
+        <div class="foot">
+          <span>© 2026 Aprajit Shandilya</span
+          ><a href="https://www.linkedin.com/in/aprajit18">LinkedIn</a
+          ><a href="/archive/">Previous site</a
+          ><a href="#top">Back to top ↑</a
+          >
+        </div>
+      </footer>
+    </main>
   </body>
 </html>
