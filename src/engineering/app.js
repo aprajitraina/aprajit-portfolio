@@ -69,12 +69,36 @@ document.querySelectorAll(".door").forEach((door) => {
 const chapters = [...document.querySelectorAll(".chapter")];
 const yearLinks = [...document.querySelectorAll(".journey-title nav a")];
 const year = select("#big-year");
+// Each digit has its own vertical reel, so unchanged digits stay still.
+let currentYear = year.textContent;
+const reels = Array.from(currentYear, digit => {
+  const window = document.createElement("span");
+  window.className = "digit-window";
+  const reel = document.createElement("span");
+  reel.className = "digit-reel";
+  for (let n = 0; n <= 9; n++) {
+    const value = document.createElement("span");
+    value.textContent = String(n);
+    reel.append(value);
+  }
+  reel.style.transform = `translateY(-${digit}em)`;
+  window.append(reel);
+  return window;
+});
+year.replaceChildren(...reels);
+function setYear(value) {
+  if (value === currentYear) return;
+  currentYear = value;
+  reels.forEach((window, i) => {
+    window.firstChild.style.transform = `translateY(-${value[i]}em)`;
+  });
+}
 function updateChapter() {
   const chapter =
     chapters
       .filter(
         (item) =>
-          item.getBoundingClientRect().top <= Math.max(110, innerHeight * 0.08),
+          item.getBoundingClientRect().top <= Math.max(matchMedia("(max-width:760px)").matches ? 198 : 110, innerHeight * 0.08),
       )
       .at(-1) || chapters[0];
   yearLinks.forEach((link) => {
@@ -82,9 +106,7 @@ function updateChapter() {
       link.setAttribute("aria-current", "date");
     else link.removeAttribute("aria-current");
   });
-  if (year.textContent === chapter.dataset.year) return;
-  year.textContent = chapter.dataset.year;
-  if (!reduced.matches) year.animate([{ opacity: 0.3 }, { opacity: 1 }], 350);
+  setYear(chapter.dataset.year);
 }
 let scheduled = false;
 addEventListener(
@@ -110,9 +132,26 @@ function showTime() {
 }
 showTime();
 setInterval(showTime, 30000);
-select("#theme").addEventListener("click", () =>
-  document.body.classList.toggle("night"),
-);
+const themeButton = select("#theme");
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let explicitTheme = false;
+try { explicitTheme = ["light", "dark"].includes(localStorage.getItem("engineering-theme")); } catch {}
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("night", dark);
+  themeButton.setAttribute("aria-pressed", String(dark));
+  themeButton.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  select('meta[name="theme-color"]').content = dark ? "#282c27" : "#f5f3ed";
+}
+applyTheme(document.documentElement.classList.contains("night"));
+themeButton.addEventListener("click", () => {
+  const dark = !document.documentElement.classList.contains("night");
+  explicitTheme = true;
+  applyTheme(dark);
+  try { localStorage.setItem("engineering-theme", dark ? "dark" : "light"); } catch {}
+});
+systemTheme.addEventListener("change", event => {
+  if (!explicitTheme) applyTheme(event.matches);
+});
 
 const workButton = select(".btn");
 workButton.addEventListener("pointermove", (event) => {

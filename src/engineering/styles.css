@@ -970,3 +970,33 @@ header .pointer-shade {
     gap: 22px;
   }
 }
+
+/* The solid header also serves browsers without backdrop filtering. */
+:root {color-scheme:light;--rim:rgba(255,255,255,.84);--lens:rgba(255,255,255,.36)}
+:root.night{color-scheme:dark;--rim:rgba(255,255,255,.21);--lens:rgba(255,255,255,.07)}
+.header-actions{display:flex;align-items:center;gap:12px}
+header nav .mobile-contact{display:none}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ header {background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 -1px 0 var(--rim),0 3px 20px #10160e09}
+}
+#theme,.contact-link,.journey-title nav{border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);background:linear-gradient(150deg,var(--lens),transparent 63%),var(--lens);box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px #2d31290f,0 3px 8px #1117110a}
+#theme{position:relative;display:flex;align-items:center;justify-content:space-around;width:76px;height:42px;padding:3px;isolation:isolate}
+#theme:before{content:"";position:absolute;z-index:-1;left:3px;top:3px;bottom:3px;width:34px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 1px var(--rim),0 1px 5px #12161230;transition:transform .25s ease}
+.night #theme:before{transform:translateX(34px)}
+#theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#theme .sun,.night #theme .moon{color:var(--accent)}.night #theme .sun{color:var(--ink)}
+.journey-title nav{width:fit-content;padding:4px;gap:1px}
+.journey-title nav a{border:0;border-radius:999px;padding:8px 10px}
+#big-year{display:flex;letter-spacing:normal;line-height:1;font-variant-numeric:tabular-nums}
+.digit-window{position:relative;display:inline-block;height:1em;width:.48em;overflow:hidden}
+.digit-reel,.digit-reel>span{display:block;height:1em;line-height:1;text-align:center}
+.digit-reel{transition:transform .65s cubic-bezier(.22,.76,.18,1)}
+@media(max-width:760px){
+ .header-actions{gap:9px}.header-actions .contact-link{display:none}header nav .mobile-contact{display:block}
+ #theme{width:66px;height:38px}#theme:before{width:30px}.night #theme:before{transform:translateX(28px)}
+ .journey-title{position:sticky;top:60px;z-index:1;background:var(--paper);padding:9px 0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+ .journey-title .kicker{grid-column:1/-1}.journey-title h2{font-size:2.1rem;margin:0}
+ #big-year{display:flex;font-size:2.4rem;justify-self:end;margin:0}
+ .journey-title nav{grid-column:1/-1;margin:5px 0 0}.chapter{scroll-margin-top:122px}
+}
+@media(prefers-reduced-motion:reduce){.digit-reel,#theme:before{transition:none}}
