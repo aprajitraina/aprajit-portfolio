@@ -1126,7 +1126,27 @@
         <div class="journey-title">
           <p class="kicker"><i></i> Career archive</p>
           <h2>Through <em>time.</em></h2>
-          <span id="big-year" aria-hidden="true">2019</span>
+          <div class="year-dial" aria-hidden="true">
+            <svg viewBox="0 0 500 318" fill="none">
+              <defs>
+                <path id="dial-arc" d="M 26 274 A 226.566 226.566 0 1 1 474 274" pathLength="1" />
+              </defs>
+              <use href="#dial-arc" class="dial-track" />
+              <use href="#dial-arc" class="dial-progress" />
+              <g class="dial-ticks"></g>
+              <g class="dial-hand">
+                <circle cx="250" cy="13.434" r="12" fill="currentColor" opacity=".14" />
+                <circle cx="250" cy="13.434" r="6" fill="currentColor" />
+                <path
+                  d="M250 27v36"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </g>
+            </svg>
+            <span id="big-year">2019</span>
+          </div>
           <div class="timeline-scrubber" hidden>
             <div class="scrubber-caption">
               <label for="career-scrubber">Scrub through the years</label>
