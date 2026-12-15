@@ -1154,3 +1154,138 @@ header nav .mobile-contact{display:none}
     text-decoration: none;
   }
 }
+
+/* Career archive: a chapter rail and a native keyboard/touch scrubber. */
+.journey {
+  --archive-accent: var(--accent);
+  --archive-wash: color-mix(in srgb, var(--archive-accent) 8%, var(--paper));
+}
+
+.timeline-scrubber {
+  width: min(100%, 370px);
+  margin-bottom: 10px;
+}
+
+.scrubber-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--mono);
+}
+
+#career-scrubber {
+  --progress: 0%;
+  appearance: none;
+  width: 100%;
+  display: block;
+  height: 38px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+#career-scrubber:focus-visible {
+  outline: 2px solid var(--archive-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+#career-scrubber::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--archive-accent) var(--progress), var(--line) var(--progress));
+}
+
+#career-scrubber::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--archive-accent) var(--progress), var(--line) var(--progress));
+}
+
+#career-scrubber::-webkit-slider-thumb {
+  appearance: none;
+  height: 21px;
+  width: 21px;
+  margin-top: -8px;
+  border: 2px solid var(--archive-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+
+#career-scrubber::-moz-range-thumb {
+  height: 17px;
+  width: 17px;
+  border: 2px solid var(--archive-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+
+.chapters {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: clamp(17px, 3vw, 40px);
+}
+
+.chapter {
+  position: relative;
+  padding: clamp(18px, 3vw, 40px);
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: clamp(18px, 2vw, 30px);
+  background: var(--paper);
+  transition: background-color 250ms, border-color 250ms;
+}
+
+.chapter:last-child {
+  margin-bottom: 0;
+}
+
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * clamp(17px, 3vw, 40px));
+  top: 32px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-60%);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.chapter[data-active] {
+  background: var(--archive-wash);
+  border-color: color-mix(in srgb, var(--archive-accent) 48%, var(--line));
+}
+
+.chapter[data-active]::before {
+  border-color: var(--archive-accent);
+  background: var(--archive-accent);
+  box-shadow: 0 0 0 4px var(--archive-wash);
+}
+
+@media (max-width: 760px) {
+  .journey-title {
+    box-shadow: 0 9px 14px -12px #0005;
+  }
+
+  .timeline-scrubber {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+  }
+
+  #career-scrubber {
+    margin-block: 4px;
+  }
+
+  .journey-title nav {
+    margin-top: 0;
+  }
+
+  .chapter {
+    scroll-margin-top: var(--archive-controls-height, 160px);
+  }
+}

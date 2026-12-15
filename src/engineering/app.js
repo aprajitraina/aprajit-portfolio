@@ -93,21 +93,58 @@ function setYear(value) {
     window.firstChild.style.transform = `translateY(-${value[i]}em)`;
   });
 }
-function updateChapter() {
-  const chapter =
-    chapters
-      .filter(
-        (item) =>
-          item.getBoundingClientRect().top <= Math.max(matchMedia("(max-width:760px)").matches ? 198 : 110, innerHeight * 0.08),
-      )
-      .at(-1) || chapters[0];
-  yearLinks.forEach((link) => {
-    if (link.hash === "#" + chapter.id)
-      link.setAttribute("aria-current", "date");
-    else link.removeAttribute("aria-current");
-  });
-  setYear(chapter.dataset.year);
+const archive = select("#timeline");
+const archiveControls = select(".journey-title");
+const scrubber = select("#career-scrubber");
+const stop = select("#career-stop");
+const compactArchive = matchMedia("(max-width: 760px)");
+let activeIndex = -1;
+
+function showStop(index) {
+  const { year: chapterYear } = chapters[index].dataset;
+  const title = chapters[index].querySelector("h3").textContent;
+  scrubber.value = index;
+  scrubber.setAttribute("aria-valuetext", `${chapterYear}: ${title}`);
+  scrubber.style.setProperty("--progress", `${index / (chapters.length - 1) * 100}%`);
+  stop.textContent = `${index + 1} / ${chapters.length}`;
+  setYear(chapterYear);
 }
+
+function selectChapter(index) {
+  if (index === activeIndex) return;
+  chapters[activeIndex]?.removeAttribute("data-active");
+  yearLinks[activeIndex]?.removeAttribute("aria-current");
+  activeIndex = index;
+  chapters[index].setAttribute("data-active", "");
+  yearLinks[index].setAttribute("aria-current", "date");
+  showStop(index);
+}
+
+function updateChapter() {
+  const readingLine = compactArchive.matches ? 60 + archiveControls.offsetHeight + 20 : 110;
+  const index = chapters.findLastIndex(
+    (chapter) => chapter.getBoundingClientRect().top <= readingLine,
+  );
+  selectChapter(Math.max(0, index));
+}
+
+scrubber.max = chapters.length - 1;
+select(".timeline-scrubber").hidden = false;
+scrubber.addEventListener("input", () => showStop(scrubber.valueAsNumber));
+scrubber.addEventListener("change", () => {
+  const index = scrubber.valueAsNumber;
+  const chapter = chapters[index];
+  const hash = `#${chapter.id}`;
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  selectChapter(index);
+  chapter.scrollIntoView({ behavior: "instant" });
+});
+
+function resizeArchive() {
+  archive.style.setProperty("--archive-controls-height", `${archiveControls.offsetHeight}px`);
+  updateChapter();
+}
+
 let scheduled = false;
 addEventListener(
   "scroll",
@@ -121,7 +158,8 @@ addEventListener(
   },
   { passive: true },
 );
-updateChapter();
+new ResizeObserver(resizeArchive).observe(archiveControls);
+resizeArchive();
 const formatter = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",

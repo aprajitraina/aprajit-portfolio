@@ -293,13 +293,20 @@
           <p class="kicker"><i></i> Career archive</p>
           <h2>Through <em>time.</em></h2>
           <span id="big-year" aria-hidden="true">2019</span>
+          <div class="timeline-scrubber" hidden>
+            <div class="scrubber-caption">
+              <label for="career-scrubber">Scrub through the years</label>
+              <span id="career-stop" aria-hidden="true"></span>
+            </div>
+            <input id="career-scrubber" type="range" min="0" step="1" value="0" />
+          </div>
           <nav aria-label="Career years">
             <a href="#year-2019">2019</a><a href="#year-2022">2022</a
             ><a href="#year-2023">2023</a><a href="#year-2024">2024</a
             ><a href="#year-2026">2026</a>
           </nav>
         </div>
-        <div>
+        <div class="chapters">
           <article class="chapter" id="year-2019" data-year="2019">
             <small>2019 — 2023</small>
             <h3>Curiosity into craft.</h3>
