@@ -2,11 +2,11 @@
 
 /* Dark-only — engineering OS: ~70% Linear/Vercel/Stripe, ~30% liquid glass */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   /* Hero / marketing lockups — recruiter-facing headline stack */
-  --font-hero-display: "Inter", "Satoshi", "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hero-display: "DM Sans", "Satoshi", "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --color-bg: #050810;
   --color-surface: #0c1220;

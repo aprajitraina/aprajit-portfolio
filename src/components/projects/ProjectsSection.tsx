@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, GitBranch, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   OTHER_PROJECTS,
   PROFESSIONAL_PROJECTS,
@@ -8,8 +8,15 @@ import {
   type ProfessionalProject,
 } from "../../data/site";
 import { DashboardSection } from "../layout/DashboardSection";
-import { LifeOSModal } from "./LifeOSModal";
-import { ProfessionalProjectModal } from "./ProfessionalProjectModal";
+
+const LifeOSModal = lazy(() =>
+  import("./LifeOSModal").then(({ LifeOSModal }) => ({ default: LifeOSModal })),
+);
+const ProfessionalProjectModal = lazy(() =>
+  import("./ProfessionalProjectModal").then(({ ProfessionalProjectModal }) => ({
+    default: ProfessionalProjectModal,
+  })),
+);
 
 const cardBase =
   "group/card glass-card relative flex h-full flex-col overflow-hidden p-5 transition-[box-shadow] duration-300";
@@ -205,8 +212,12 @@ export function ProjectsSection() {
 
   return (
     <>
-      <ProfessionalProjectModal project={modalProject} onClose={() => setModalProject(null)} />
-      <LifeOSModal open={lifeOSOpen} onClose={() => setLifeOSOpen(false)} />
+      <Suspense fallback={<span className="sr-only" role="status">Opening project…</span>}>
+        {modalProject && (
+          <ProfessionalProjectModal project={modalProject} onClose={() => setModalProject(null)} />
+        )}
+        {lifeOSOpen && <LifeOSModal open onClose={() => setLifeOSOpen(false)} />}
+      </Suspense>
 
       <DashboardSection id="projects">
         <div className="w-full">

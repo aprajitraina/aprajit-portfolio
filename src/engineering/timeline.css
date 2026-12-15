@@ -1,0 +1,258 @@
+/* Career archive: a chapter rail and a native keyboard/touch scrubber. */
+.journey {
+  --archive-accent: var(--accent);
+}
+
+.timeline-scrubber {
+  width: min(100%, 370px);
+  margin-bottom: 10px;
+}
+
+.scrubber-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--mono);
+}
+
+#career-scrubber {
+  --progress: 0%;
+  appearance: none;
+  width: 100%;
+  display: block;
+  height: 38px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+#career-scrubber:focus-visible {
+  outline: 2px solid var(--archive-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+#career-scrubber::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--archive-accent) var(--progress),
+    var(--line) var(--progress)
+  );
+}
+
+#career-scrubber::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--archive-accent) var(--progress),
+    var(--line) var(--progress)
+  );
+}
+
+#career-scrubber::-webkit-slider-thumb {
+  appearance: none;
+  height: 21px;
+  width: 21px;
+  margin-top: -8px;
+  border: 2px solid var(--archive-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+
+#career-scrubber::-moz-range-thumb {
+  height: 17px;
+  width: 17px;
+  border: 2px solid var(--archive-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+
+.journey {
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 10%;
+  padding: var(--space) var(--gutter);
+}
+.journey-title {
+  position: sticky;
+  top: calc(var(--bar) + 36px);
+  align-self: start;
+}
+#big-year {
+  display: flex;
+  margin: 38px 0 28px;
+  font: 400 clamp(6rem, 13vw, 14.25rem)/1 var(--serif);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.digit-window {
+  display: inline-block;
+  height: 1em;
+  width: 0.48em;
+  overflow: hidden;
+}
+.digit-reel,
+.digit-reel > span {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+.digit-reel {
+  transition: transform 0.58s var(--ease);
+}
+.journey-title nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 370px);
+  gap: 2px;
+}
+.journey-title nav a {
+  border-radius: 999px;
+  font: 0.88rem var(--mono);
+  padding: 10px 13px;
+  transition: background 0.25s;
+}
+.journey-title nav a:hover {
+  background: var(--wash);
+}
+.journey-title nav a[aria-current] {
+  color: var(--paper);
+  background: var(--accent);
+}
+.chapters {
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+.chapter {
+  padding: clamp(32px, 4vw, 64px) 0 clamp(32px, 4vw, 64px) clamp(30px, 4.6vw, 80px);
+  position: relative;
+  scroll-margin-top: 26px;
+}
+.chapter:first-child {
+  padding-top: 4px;
+}
+.chapter:last-child {
+  padding-bottom: 0;
+}
+@media (min-width: 761px) {
+  .chapter:last-child {
+    min-height: calc(var(--archive-controls-height, 450px) + 12px);
+  }
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+.chapter small {
+  display: flex;
+  align-items: center;
+}
+.chapter small::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  background: var(--paper);
+  border: 2px solid var(--grid);
+  border-radius: 50%;
+  transition: box-shadow 0.45s;
+}
+.chapter[data-active] small::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 8px var(--wash);
+}
+.chapter[data-active] small,
+.chapter[data-active] h3 {
+  color: var(--accent);
+}
+.chapter b {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.chapter h3 {
+  margin: 15px 0 17px;
+  transition: color 0.4s;
+}
+@media (max-width: 980px) {
+  .journey {
+    gap: 6%;
+  }
+  .journey-title nav a {
+    font-size: 0.78rem;
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding-top: 36px;
+  }
+  .journey-title {
+    top: var(--bar);
+    z-index: 1;
+    background: var(--surface);
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .journey-title h2 {
+    font-size: 2.15rem;
+    margin-top: 0;
+  }
+  .journey-title .kicker,
+  .timeline-scrubber,
+  .journey-title nav {
+    grid-column: 1/-1;
+  }
+  #big-year {
+    margin: 0;
+    font-size: 2.55rem;
+  }
+  .timeline-scrubber {
+    width: 100%;
+    margin: 12px 0 4px;
+  }
+  .journey-title nav {
+    width: 100%;
+  }
+  .journey-title nav a {
+    padding: 11px 8px;
+  }
+  .chapter {
+    scroll-margin-top: calc(var(--archive-controls-height, 190px) + 14px);
+    padding-left: 24px;
+  }
+  .chapters {
+    margin-left: 6px;
+  }
+  .scrubber-caption {
+    font-size: 0.7rem;
+  }
+}
+@media (max-height: 560px) and (min-width: 761px) {
+  .journey-title {
+    top: var(--bar);
+  }
+  #big-year {
+    margin: 8px 0;
+    font-size: 5rem;
+  }
+  .journey-title h2 {
+    font-size: 3rem;
+  }
+}

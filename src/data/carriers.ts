@@ -1,4 +1,4 @@
-/** Integrated insurance carriers — logo domains for Clearbit; fallback to monogram in UI */
+/** Integrated insurance carriers — local monograms for the integration diagram */
 export type Carrier = {
   readonly id: string;
   readonly name: string;
@@ -35,7 +35,3 @@ export const INTEGRATED_CARRIERS: readonly Carrier[] = [
 ] as const;
 
 export const CARRIER_COUNT_LABEL = `${INTEGRATED_CARRIERS.length}+` as const;
-
-export function carrierLogoUrl(domain: string): string {
-  return `https://logo.clearbit.com/${domain}`;
-}

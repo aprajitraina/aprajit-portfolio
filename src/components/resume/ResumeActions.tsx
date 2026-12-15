@@ -18,7 +18,6 @@ const CLOSE_DELAY_MS = 180;
 export function ResumeActions({ className = "", variant = "default" }: Props) {
   const reduced = useReducedMotion();
   const titleId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [open, setOpen] = useState(false);
@@ -88,18 +87,6 @@ export function ResumeActions({ className = "", variant = "default" }: Props) {
       window.removeEventListener("resize", onScrollOrResize);
     };
   }, [open, positionPanel]);
-
-  useEffect(() => {
-    if (!open || !isCoarsePointer) return;
-    const onPointerDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) {
-        window.clearTimeout(closeTimer.current);
-        setOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [open, isCoarsePointer]);
 
   useEffect(() => {
     if (!open) return;
@@ -183,7 +170,6 @@ export function ResumeActions({ className = "", variant = "default" }: Props) {
 
   return (
     <div
-      ref={rootRef}
       className={`relative inline-flex ${className}`}
       onMouseEnter={isCoarsePointer ? undefined : show}
       onMouseLeave={isCoarsePointer ? undefined : hide}
@@ -203,7 +189,7 @@ export function ResumeActions({ className = "", variant = "default" }: Props) {
       >
         <FileText className={compact ? "h-4 w-4" : "h-4 w-4"} aria-hidden />
         {!compact && <span>Resume</span>}
-        <span className="sr-only"> — hover to preview, download inside panel</span>
+        <span className="sr-only">{compact ? "Resume" : ""} preview and download</span>
       </button>
 
       {typeof document !== "undefined" ? createPortal(panel, document.body) : null}

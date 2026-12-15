@@ -109,7 +109,7 @@ export function IntelligencePanel({
   const body = (
     <>
       <PanelHeader meta={meta} />
-      <div className="relative mt-4 min-h-0 flex-1 overflow-y-auto">
+      <div tabIndex={0} className="relative mt-4 min-h-0 flex-1 overflow-y-auto focus-visible:ring-2 focus-visible:ring-primary">
         <BlockList blocks={effectiveBlocks} />
       </div>
     </>

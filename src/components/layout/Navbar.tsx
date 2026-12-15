@@ -5,62 +5,30 @@ import { BrandMarkNav } from "../brand/BrandMark";
 import { ResumeActions } from "../resume/ResumeActions";
 import { NAV_SECTIONS, SITE } from "../../data/site";
 import type { SectionId } from "../../data/site";
-const IDLE_MS = 2000;
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
-  el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  el?.scrollIntoView({ block: "start" });
 }
 
 export function Navbar({ active }: { active: SectionId }) {
   const [open, setOpen] = useState(false);
-  const [idleHidden, setIdleHidden] = useState(false);
   const reducedMotion = useReducedMotion();
-  const reduced = Boolean(reducedMotion);
 
   useEffect(() => {
-    if (reduced || open) {
-      setIdleHidden(false);
-      return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        document.getElementById("archive-menu")?.focus();
+      }
     }
-
-    let hideTimer: ReturnType<typeof setTimeout>;
-    const bump = () => {
-      setIdleHidden(false);
-      window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(() => setIdleHidden(true), IDLE_MS);
-    };
-
-    bump();
-    window.addEventListener("mousemove", bump);
-    window.addEventListener("touchstart", bump, { passive: true });
-    window.addEventListener("keydown", bump);
-    window.addEventListener("scroll", bump, { passive: true });
-
-    return () => {
-      window.removeEventListener("mousemove", bump);
-      window.removeEventListener("touchstart", bump);
-      window.removeEventListener("keydown", bump);
-      window.removeEventListener("scroll", bump);
-      window.clearTimeout(hideTimer);
-    };
-  }, [reduced, open]);
-
-  const barHidden = idleHidden && !open && !reduced;
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 ${barHidden ? "pointer-events-none" : "pointer-events-auto"}`}
-    >
-      <motion.div
-        className="overflow-hidden"
-        initial={false}
-        animate={{
-          opacity: barHidden ? 0 : 1,
-          y: barHidden ? -12 : 0,
-        }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      >
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div>
         <div className="mx-auto max-w-[min(100%,1680px)] px-4 pt-3 sm:px-6 lg:px-8">
           <nav
             className="glass-nav flex items-center gap-3 rounded-xl px-3 py-2"
@@ -81,11 +49,11 @@ export function Navbar({ active }: { active: SectionId }) {
                 <span className="truncate font-display text-sm font-semibold tracking-tight text-foreground sm:text-[0.95rem]">
                   {SITE.name}
                 </span>
-                <span className="text-[11px] font-medium leading-none text-muted sm:text-xs">{SITE.brandTagline}</span>
+                <span className="text-[11px] font-medium leading-none text-muted sm:text-xs">Portfolio archive</span>
               </span>
             </button>
 
-            <div className="hidden min-w-0 flex-1 justify-center md:flex">
+            <div className="hidden min-w-0 flex-1 justify-center xl:flex">
               <ul className="flex items-center gap-0.5">
                 {NAV_SECTIONS.map((s) => {
                   const isActive = active === s.id;
@@ -117,9 +85,10 @@ export function Navbar({ active }: { active: SectionId }) {
               <ResumeActions variant="compact" className="hidden sm:inline-flex" />
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/90 text-foreground transition-colors hover:border-primary/35 hover:bg-primary/5 md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/90 text-foreground transition-colors hover:border-primary/35 hover:bg-primary/5 xl:hidden"
+                id="archive-menu"
                 aria-expanded={open}
-                aria-controls="mobile-nav"
+                aria-controls={open ? "mobile-nav" : undefined}
                 onClick={() => setOpen((v) => !v)}
               >
                 {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
@@ -128,17 +97,18 @@ export function Navbar({ active }: { active: SectionId }) {
             </div>
           </nav>
         </div>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobile-nav"
+            style={{ maxHeight: "calc(100dvh - 76px)", overflowY: "auto" }}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="pointer-events-auto border-b border-white/[0.06] bg-[rgba(8,12,22,0.88)] px-4 py-3 backdrop-blur-2xl supports-[backdrop-filter]:bg-[rgba(8,12,22,0.75)] md:hidden"
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
+            className="pointer-events-auto border-b border-white/[0.06] bg-[rgba(8,12,22,0.88)] px-4 py-3 backdrop-blur-2xl supports-[backdrop-filter]:bg-[rgba(8,12,22,0.75)] xl:hidden"
           >
             <div className="mb-3 flex items-center gap-3 border-b border-white/[0.06] pb-3">
               <span
@@ -149,7 +119,7 @@ export function Navbar({ active }: { active: SectionId }) {
               </span>
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-semibold text-foreground">{SITE.name}</p>
-                <p className="text-xs text-muted">{SITE.brandTagline}</p>
+                <p className="text-xs text-muted">Portfolio archive</p>
               </div>
             </div>
             <ul className="flex flex-col gap-1">
