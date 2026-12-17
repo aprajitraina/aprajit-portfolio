@@ -168,16 +168,18 @@
   backface-visibility: hidden;
 }
 .journey-title nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   width: var(--dial-width);
   gap: 2px;
 }
 .journey-title nav a {
   border-radius: 999px;
   font: 0.88rem var(--mono);
-  padding: 10px 13px;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
   transition: background 0.25s;
 }
 .journey-title nav a:hover {
@@ -324,7 +326,6 @@
   }
   .journey-title nav a {
     font-size: 0.78rem;
-    padding: 10px;
   }
 }
 @media (max-width: 760px) {
@@ -384,7 +385,7 @@
     width: 100%;
   }
   .journey-title nav a {
-    padding: 11px 8px;
+    min-height: 44px;
   }
   .chapter {
     scroll-margin-top: calc(var(--archive-controls-height, 190px) + 14px);
@@ -420,7 +421,6 @@
   }
   .journey-title nav a {
     font-size: 0.8rem;
-    padding: 10px 9px;
   }
 }
 /* Keep the year visible alongside the chapters on short landscape screens. */

@@ -7,11 +7,13 @@ const center = { x: 250, y: 240 };
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const year = document.querySelector("#big-year");
 const digits = [...year.textContent];
-const divisions = 80;
+const ticksPerMilestone = 20;
+const milestones = dial.closest(".journey-title").querySelectorAll("nav a").length;
+const divisions = (milestones - 1) * ticksPerMilestone;
 
 for (let tick = 0; tick <= divisions; tick++) {
   const point = arc.getPointAtLength((tick * arcLength) / divisions);
-  const inset = tick % 20 === 0 ? 0.19 : tick % 5 === 0 ? 0.14 : 0.096;
+  const inset = tick % ticksPerMilestone === 0 ? 0.19 : tick % 5 === 0 ? 0.14 : 0.096;
   const line = document.createElementNS(arc.namespaceURI, "line");
   for (const axis of ["x", "y"]) {
     const radius = point[axis] - center[axis];
