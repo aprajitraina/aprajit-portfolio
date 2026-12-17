@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Layers, LineChart } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Button } from "../ui/Button";
 import { ResumeActions } from "../resume/ResumeActions";
 import { DashboardSection } from "../layout/DashboardSection";
@@ -8,67 +7,7 @@ import { SITE } from "../../data/site";
 import { InsurTechOrchestration } from "./InsurTechOrchestration";
 
 function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-const TYPING_MS = 48;
-const TYPING_START_DELAY_MS = 280;
-
-function TypingName({ name, reduced }: { name: string; reduced: boolean }) {
-  const [visibleCount, setVisibleCount] = useState(reduced ? name.length : 0);
-
-  useEffect(() => {
-    if (reduced) {
-      setVisibleCount(name.length);
-      return;
-    }
-
-    setVisibleCount(0);
-    let intervalId: ReturnType<typeof setInterval> | undefined;
-    const timeoutId = window.setTimeout(() => {
-      let i = 0;
-      intervalId = window.setInterval(() => {
-        i += 1;
-        setVisibleCount(Math.min(i, name.length));
-        if (i >= name.length && intervalId) {
-          window.clearInterval(intervalId);
-          intervalId = undefined;
-        }
-      }, TYPING_MS);
-    }, TYPING_START_DELAY_MS);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-      if (intervalId) window.clearInterval(intervalId);
-    };
-  }, [name, reduced]);
-
-  const visible = name.slice(0, visibleCount);
-  const typing = !reduced && visibleCount < name.length;
-
-  const lineClass =
-    "relative max-w-full font-hero-display text-[clamp(2.25rem,5vw+1rem,6rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-foreground antialiased break-normal xl:font-black";
-
-  return (
-    <div className="min-w-[12rem] pt-1 xl:min-w-0">
-      <span className="sr-only">{name}</span>
-      <p className={`${lineClass} pb-1`} aria-hidden>
-        <span className="[text-shadow:0_0_48px_rgba(0,200,255,0.12)]">{visible}</span>
-        <motion.span
-          className="ml-1 inline-block h-[0.72em] w-[3px] translate-y-[0.06em] rounded-sm bg-gradient-to-b from-[#00C8FF] to-[#3B82F6] align-baseline shadow-[0_0_14px_rgba(0,200,255,0.35)]"
-          aria-hidden
-          animate={{
-            opacity: typing ? [1, 0.15, 1] : [1, 0.35, 1],
-          }}
-          transition={{
-            duration: typing ? 0.42 : 1.05,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-        />
-      </p>
-    </div>
-  );
+  document.getElementById(id)?.scrollIntoView({ block: "start" });
 }
 
 export function HeroSection() {
@@ -92,7 +31,12 @@ export function HeroSection() {
           transition={{ duration: 0.45 }}
         >
           <div className="space-y-5 sm:space-y-6">
-            <TypingName name={SITE.name} reduced={reduced} />
+            <a href="/" className="inline-flex min-h-10 items-center gap-2 font-mono text-sm text-primary hover:underline">
+              ← Current portfolio
+            </a>
+            <p className="font-hero-display text-[clamp(2.25rem,5vw+1rem,6rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-foreground">
+              {SITE.name}
+            </p>
             <p className="font-hero-display text-2xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-3xl lg:text-[2rem] xl:text-[2.125rem]">
               <span className="bg-gradient-to-r from-[#00C8FF] to-[#3B82F6] bg-clip-text font-bold text-transparent">
                 {SITE.brandTagline}
