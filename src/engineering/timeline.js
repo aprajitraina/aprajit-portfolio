@@ -115,3 +115,8 @@ archiveObserver.observe(controls);
 archiveObserver.observe(rail);
 reduced.addEventListener("change", updateChapter);
 resizeArchive();
+
+const educationTrigger = archive.querySelector(".education-trigger");
+const educationDialog = document.querySelector("#education-dialog");
+educationTrigger.hidden = false;
+educationTrigger.addEventListener("click", () => educationDialog.showModal());

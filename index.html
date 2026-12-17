@@ -1167,7 +1167,15 @@
               Studied Computer Science & Engineering at ITS Engineering College, building the
               foundations for a career in software.
             </p>
-            <b>b.tech · computer science</b>
+            <button
+              class="education-trigger btn"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="education-dialog"
+              hidden
+            >
+              Explore education <span aria-hidden="true">↗</span>
+            </button>
           </article>
           <article class="chapter" id="year-2022" data-year="2022">
             <small>SEP 2022 — FEB 2023</small>
@@ -1207,6 +1215,58 @@
           </article>
         </div>
       </section>
+      <dialog id="education-dialog" class="education-dialog" aria-labelledby="education-title">
+        <form method="dialog">
+          <button class="close" type="submit" aria-label="Close education details" autofocus>
+            <span aria-hidden="true">×</span>
+          </button>
+        </form>
+        <div class="education-heading">
+          <a
+            href="https://www.linkedin.com/school/69456783/"
+            aria-label="Dr. A.P.J. Abdul Kalam Technical University on LinkedIn"
+          >
+            <img src="/engineering/aktu-logo.webp" width="64" height="64" alt="" loading="lazy" />
+          </a>
+          <div>
+            <p class="education-dates">2019–2023 · ITS Engineering College</p>
+            <h2 id="education-title">BTech in Computer Science</h2>
+            <p>Dr. A.P.J. Abdul Kalam Technical University</p>
+          </div>
+        </div>
+        <h3>College activities &amp; achievements</h3>
+        <ul class="education-activities">
+          <li>
+            <h4>Robotics Club · Techtrix 2019 Robo War winner</h4>
+            <p>
+              Co-designed and built a competition robot with my team and operated it at Techtrix. We
+              won against teams from multiple colleges.
+            </p>
+          </li>
+          <li>
+            <h4>Inter-college Kho-Kho · Player and coach</h4>
+            <p>
+              Represented my college at inter-college tournaments, mentored junior players, and
+              planned match strategies as team coach.
+            </p>
+          </li>
+          <li>
+            <h4>Social media and website management</h4>
+            <p>
+              Created digital content, managed the college’s social media channels, and contributed
+              to website updates.
+            </p>
+          </li>
+          <li>
+            <h4>NPTEL certifications</h4>
+            <p>Completed NPTEL certification programs to broaden my technical knowledge.</p>
+          </li>
+        </ul>
+        <p class="education-skills">
+          <strong>Skills developed</strong> · Robotics, content management, teamwork, communication,
+          leadership, problem-solving, and organization.
+        </p>
+      </dialog>
       <section id="about" class="about">
         <div>
           <p class="kicker"><i></i> About</p>

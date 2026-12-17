@@ -222,7 +222,7 @@
     opacity: 0.2;
   }
 }
-body:has(.router[open]) {
+body:has(:is(.router, .education-dialog)[open]) {
   overflow: hidden;
 }
 .router {
@@ -232,6 +232,8 @@ body:has(.router[open]) {
   --router-metal-bottom: var(--grid);
   --router-side-left: var(--grid);
   --router-side-right: var(--accent);
+}
+:is(.router, .education-dialog) {
   color: var(--ink);
   width: min(640px, 92vw);
   max-height: 90svh;
@@ -241,10 +243,10 @@ body:has(.router[open]) {
   box-shadow: 0 32px 100px #0e204640;
   border: 1px solid var(--line);
 }
-.router[open] {
+:is(.router, .education-dialog)[open] {
   animation: appear 0.35s var(--ease);
 }
-.router::backdrop {
+:is(.router, .education-dialog)::backdrop {
   background: #0d173963;
   backdrop-filter: blur(10px);
 }
