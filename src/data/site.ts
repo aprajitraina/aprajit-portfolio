@@ -240,8 +240,9 @@ export type PersonalProject = {
   readonly name: string;
   readonly description: string;
   readonly techStack: readonly string[];
-  readonly githubUrl: string;
+  readonly githubUrl?: string;
   readonly liveDemoUrl?: string;
+  readonly liveDemoLabel?: string;
   /** Product-style flagship — “Know More” opens LifeOS modal, no outbound GitHub CTA */
   readonly flagship?: boolean;
   readonly flagshipTag?: string;
@@ -269,6 +270,15 @@ export const OTHER_PROJECTS: readonly PersonalProject[] = [
     flagship: true,
     flagshipTag: "Side project",
     cardMetrics: ["10+ Planned modules", "AI Powered", "Full stack", "Platform architecture"],
+  },
+  {
+    id: "switchback-city",
+    name: "Switchback City",
+    description:
+      "A one-button driving puzzle. Reroute city junctions, collect crates, and reach the depot across three short maps.",
+    techStack: ["JavaScript", "HTML Canvas"],
+    liveDemoUrl: "https://switchback-city.nutmegchaff64.chatgpt.site",
+    liveDemoLabel: "Play game",
   },
   {
     id: "buildsaathi",
