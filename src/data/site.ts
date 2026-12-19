@@ -240,8 +240,9 @@ export type PersonalProject = {
   readonly name: string;
   readonly description: string;
   readonly techStack: readonly string[];
-  readonly githubUrl: string;
+  readonly githubUrl?: string;
   readonly liveDemoUrl?: string;
+  readonly liveDemoLabel?: string;
   /** Product-style flagship — “Know More” opens LifeOS modal, no outbound GitHub CTA */
   readonly flagship?: boolean;
   readonly flagshipTag?: string;
@@ -269,6 +270,15 @@ export const OTHER_PROJECTS: readonly PersonalProject[] = [
     flagship: true,
     flagshipTag: "Side project",
     cardMetrics: ["10+ Planned modules", "AI Powered", "Full stack", "Platform architecture"],
+  },
+  {
+    id: "one-second",
+    name: "ONE SECOND",
+    description:
+      "A browser timing game. Stop a hidden timer at exactly one second, beat your personal best, and share a challenge with a friend.",
+    techStack: ["React", "TypeScript", "Canvas", "Web Audio"],
+    liveDemoUrl: "https://one-second-arcade.nutmegchaff64.chatgpt.site",
+    liveDemoLabel: "Play game",
   },
   {
     id: "buildsaathi",

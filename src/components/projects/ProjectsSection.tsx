@@ -168,15 +168,17 @@ function PersonalCard({
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2 border-t border-border/60 pt-4">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="btn-liquid-secondary inline-flex flex-1 items-center justify-center gap-2 py-2.5 font-mono text-xs font-semibold sm:flex-none sm:px-4"
-          >
-            <GitBranch className="h-3.5 w-3.5" aria-hidden />
-            GitHub
-          </a>
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn-liquid-secondary inline-flex flex-1 items-center justify-center gap-2 py-2.5 font-mono text-xs font-semibold sm:flex-none sm:px-4"
+            >
+              <GitBranch className="h-3.5 w-3.5" aria-hidden />
+              GitHub
+            </a>
+          ) : null}
           {project.liveDemoUrl ? (
             <a
               href={project.liveDemoUrl}
@@ -184,7 +186,7 @@ function PersonalCard({
               rel="noreferrer noopener"
               className="btn-liquid-primary inline-flex flex-1 items-center justify-center gap-1.5 py-2.5 font-mono text-xs font-semibold sm:flex-none sm:px-4"
             >
-              Live demo
+              {project.liveDemoLabel ?? "Live demo"}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </a>
           ) : (
