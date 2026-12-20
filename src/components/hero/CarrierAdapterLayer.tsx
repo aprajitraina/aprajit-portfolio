@@ -3,7 +3,6 @@ import { Layers } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import {
   CARRIER_COUNT_LABEL,
-  carrierLogoUrl,
   INTEGRATED_CARRIERS,
   type Carrier,
 } from "../../data/carriers";
@@ -33,13 +32,11 @@ function CarrierLogo({
   onHover: () => void;
   onLeave: () => void;
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
   return (
     <button
       type="button"
       title={`${carrier.name} Integration`}
-      aria-label={`${carrier.name} integration`}
+      aria-label={`${carrier.short} · ${carrier.name} integration`}
       data-active={isActive ? "true" : undefined}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
@@ -51,20 +48,9 @@ function CarrierLogo({
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.12),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover/logo:opacity-100"
         aria-hidden
       />
-      {!imgFailed ? (
-        <img
-          src={carrierLogoUrl(carrier.domain)}
-          alt=""
-          className="relative z-[1] max-h-6 max-w-[4rem] object-contain brightness-110 contrast-[1.02] transition-transform duration-300 group-hover/logo:scale-105"
-          loading="lazy"
-          decoding="async"
-          onError={() => setImgFailed(true)}
-        />
-      ) : (
-        <span className="relative z-[1] font-mono text-[10px] font-semibold tracking-tight text-foreground/90">
-          {carrier.short}
-        </span>
-      )}
+      <span className="relative z-[1] font-mono text-xs font-semibold tracking-tight text-foreground/90">
+        {carrier.short}
+      </span>
     </button>
   );
 }
@@ -184,9 +170,9 @@ export function CarrierAdapterLayer({
             <Layers className="h-3.5 w-3.5" aria-hidden />
           </div>
           <div className="min-w-0">
-            <h3 className="font-mono text-[11px] font-semibold leading-tight text-foreground sm:text-[12px]">
+            <h2 className="font-mono text-[11px] font-semibold leading-tight text-foreground sm:text-[12px]">
               Carrier Adapter Layer
-            </h3>
+            </h2>
             <p className="mt-0.5 font-mono text-[9px] text-muted sm:text-[10px]">
               {CARRIER_COUNT_LABEL} Insurance Carrier Integrations
             </p>

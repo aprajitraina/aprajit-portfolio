@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { PlatformArchitectureSection } from "./components/architecture/PlatformArchitectureSection";
 import { CertificationsSection } from "./components/certifications/CertificationsSection";
 import { EducationSection } from "./components/education/EducationSection";
@@ -8,7 +8,6 @@ import { ExperienceSection } from "./components/experience/ExperienceSection";
 import { HeroSection } from "./components/hero/HeroSection";
 import { Footer } from "./components/layout/Footer";
 import { GlowBackground } from "./components/layout/GlowBackground";
-import { BootScreenOverlay } from "./components/layout/BootScreen";
 import { Navbar } from "./components/layout/Navbar";
 import { ProjectsSection } from "./components/projects/ProjectsSection";
 import { SkillsSection } from "./components/skills/SkillsSection";
@@ -53,7 +52,7 @@ const jsonLdBase = {
   ],
   worksFor: {
     "@type": "Organization",
-    name: "Ebix Technologies Ltd.",
+    name: "Aon",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -62,7 +61,6 @@ const jsonLdBase = {
 } as const;
 
 export default function App() {
-  const [bootVisible, setBootVisible] = useState(true);
   const active = useActiveSection();
 
   const siteUrl =
@@ -76,20 +74,6 @@ export default function App() {
     document.title = `${SITE.name} | Software Engineer · .NET Full Stack`;
   }, []);
 
-  useEffect(() => {
-    const t = window.setTimeout(() => setBootVisible(false), 1500);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    if (!bootVisible) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [bootVisible]);
-
   return (
     <>
       <script
@@ -102,7 +86,6 @@ export default function App() {
       >
         Skip to content
       </a>
-      <BootScreenOverlay open={bootVisible} />
       <GlowBackground />
       <Navbar active={active} />
       <main>

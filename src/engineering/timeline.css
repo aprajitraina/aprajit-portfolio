@@ -1,0 +1,539 @@
+/* Career archive: a chapter rail and a native keyboard/touch scrubber. */
+.journey {
+  --archive-accent: var(--accent);
+  --dial-width: min(100%, 52svh, 490px);
+}
+
+.timeline-scrubber {
+  width: var(--dial-width);
+  margin-bottom: 0;
+}
+
+.scrubber-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--mono);
+}
+
+#career-scrubber {
+  --progress: 0%;
+  appearance: none;
+  width: 100%;
+  display: block;
+  height: 38px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+#career-scrubber:focus-visible {
+  outline: 2px solid var(--archive-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+#career-scrubber::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--archive-accent) var(--progress),
+    var(--line) var(--progress)
+  );
+}
+
+#career-scrubber::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--archive-accent) var(--progress),
+    var(--line) var(--progress)
+  );
+}
+
+#career-scrubber::-webkit-slider-thumb {
+  appearance: none;
+  height: 21px;
+  width: 21px;
+  margin-top: -9px;
+  border: 2px solid var(--archive-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+
+#career-scrubber::-moz-range-thumb {
+  height: 17px;
+  width: 17px;
+  border: 2px solid var(--archive-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+
+.journey {
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 10%;
+  padding: clamp(48px, 7svh, 100px) var(--gutter) var(--space);
+}
+.journey-title {
+  position: sticky;
+  top: calc(var(--bar) + 24px);
+  align-self: start;
+}
+
+.year-dial {
+  --angle: -98.63deg;
+  --remaining: 1;
+  position: relative;
+  container-type: inline-size;
+  width: var(--dial-width);
+  aspect-ratio: 500 / 318;
+  margin-block: clamp(15px, 3svh, 32px) 10px;
+  color: var(--accent);
+  background: radial-gradient(
+    ellipse at 50% 54%,
+    color-mix(in srgb, var(--accent) 6%, transparent),
+    transparent 67%
+  );
+}
+.year-dial svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+.dial-track,
+.dial-progress {
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dial-progress {
+  stroke: currentColor;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--remaining);
+  transition: stroke-dashoffset 180ms ease-out;
+}
+.dial-hand {
+  transform-origin: 250px 240px;
+  transform: rotate(var(--angle));
+  transition: transform 180ms ease-out;
+}
+.dial-ticks {
+  stroke: var(--grid);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.dial-ticks line:nth-child(5n + 1) {
+  stroke-width: 2;
+  stroke: var(--muted);
+}
+.dial-ticks line:nth-child(20n + 1) {
+  stroke: currentColor;
+  stroke-width: 3;
+}
+#big-year {
+  position: absolute;
+  top: 41%;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  font: 400 32cqw/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.digit-window {
+  height: 1em;
+  width: 0.49em;
+  overflow: hidden;
+}
+.digit-window.rolling {
+  mask-image: linear-gradient(transparent, #000 23% 77%, transparent);
+}
+.digit-reel,
+.digit-reel > span {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+.digit-reel > span {
+  backface-visibility: hidden;
+}
+.journey-title nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: var(--dial-width);
+  gap: 2px;
+}
+.journey-title nav a {
+  border-radius: 999px;
+  font: 0.88rem var(--mono);
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  transition: background 0.25s;
+}
+.journey-title nav a:hover {
+  background: var(--wash);
+}
+.journey-title nav a[aria-current] {
+  color: var(--paper);
+  background: var(--accent);
+}
+.chapters {
+  position: relative;
+  border-left: 1px solid var(--line);
+  isolation: isolate;
+}
+.chapters::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: var(--rail-height, 0);
+  background: linear-gradient(transparent, var(--accent) 72px);
+}
+.chapters::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(var(--rail-height, 0));
+}
+.chapter {
+  padding: clamp(32px, 4vw, 64px) 0 clamp(32px, 4vw, 64px) clamp(30px, 4.6vw, 80px);
+  position: relative;
+  scroll-margin-top: 26px;
+}
+.chapter:first-child {
+  padding-top: 4px;
+}
+.chapter:last-child {
+  padding-bottom: 0;
+}
+@media (min-width: 761px) {
+  .chapter:last-child {
+    min-height: calc(var(--archive-controls-height, 450px) + 12px);
+  }
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+.chapter small {
+  display: flex;
+  align-items: center;
+}
+.chapter small::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  background: var(--paper);
+  border: 2px solid var(--grid);
+  border-radius: 50%;
+  transition:
+    box-shadow 0.45s,
+    background 0.4s,
+    border-color 0.4s;
+}
+.chapter[data-active] small::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 8px var(--wash);
+}
+.chapter[data-active] small,
+.chapter[data-active] h3 {
+  color: var(--accent);
+}
+.chapter b {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.chapter h3 {
+  margin: 15px 0 17px;
+  transition:
+    color 0.35s,
+    transform 0.52s var(--ease);
+}
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotateX(-55deg);
+  }
+}
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .year-dial.waiting .dial-ticks,
+  #big-year.waiting {
+    opacity: 0;
+  }
+  #big-year.entered .digit-window {
+    animation-name: roll-in;
+    animation-duration: 640ms;
+    animation-timing-function: var(--ease);
+    animation-fill-mode: backwards;
+  }
+  .year-dial.entered .dial-ticks line {
+    transform-origin: 250px 240px;
+    animation-name: tick-in;
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease);
+    animation-fill-mode: backwards;
+  }
+  .chapter:not([data-active]) h3 {
+    transform: translateY(5px);
+  }
+  .chapter[data-active] b {
+    animation: appear 0.5s var(--ease);
+  }
+  .chapter[data-active] small::before {
+    animation: mark-stop 0.65s var(--ease);
+  }
+}
+@keyframes mark-stop {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+@media (max-width: 980px) {
+  .journey {
+    gap: 6%;
+  }
+  .journey-title nav a {
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 760px) {
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding-top: 36px;
+  }
+  .journey-title {
+    top: var(--bar);
+    z-index: 1;
+    background: var(--surface);
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 7px 16px -18px var(--ink);
+  }
+  .journey-title .kicker {
+    align-self: end;
+  }
+  .journey-title h2 {
+    grid-column: 1;
+    align-self: start;
+    font-size: clamp(1.75rem, 8.7vw, 2.35rem);
+    margin-top: 0;
+  }
+  .timeline-scrubber,
+  .journey-title nav {
+    grid-column: 1/-1;
+  }
+  .year-dial {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+    width: min(39vw, 154px);
+  }
+  .year-dial .dial-track,
+  .year-dial .dial-progress {
+    stroke-width: 4;
+  }
+  .dial-ticks line:nth-child(even) {
+    display: none;
+  }
+  .dial-ticks line {
+    stroke-width: 3;
+  }
+  .dial-hand circle:last-of-type {
+    r: 10px;
+  }
+
+  .timeline-scrubber {
+    width: 100%;
+    margin: 12px 0 4px;
+  }
+  .journey-title nav {
+    width: 100%;
+  }
+  .journey-title nav a {
+    min-height: 44px;
+  }
+  .chapter {
+    scroll-margin-top: calc(var(--archive-controls-height, 190px) + 14px);
+    padding-left: 24px;
+  }
+  .chapters {
+    margin-left: 6px;
+  }
+  .scrubber-caption {
+    font-size: 0.7rem;
+  }
+}
+@media (max-height: 560px) and (min-width: 761px) {
+  .journey-title {
+    top: var(--bar);
+  }
+  .year-dial {
+    margin-block: 8px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 720px) {
+  .journey-title h2 {
+    font-size: clamp(3rem, 9svh, 4.25rem);
+    margin-top: 6px;
+  }
+  .journey {
+    --dial-width: min(100%, 50svh);
+  }
+  .journey-title nav,
+  .timeline-scrubber {
+    width: min(100%, 365px);
+  }
+  .journey-title nav a {
+    font-size: 0.8rem;
+  }
+}
+/* Keep the year visible alongside the chapters on short landscape screens. */
+@media (min-width: 761px) and (max-height: 490px) {
+  .journey-title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    width: min(100%, 390px);
+  }
+  .journey-title .kicker {
+    align-self: end;
+    font-size: 0.65rem;
+  }
+  .journey-title h2 {
+    align-self: start;
+    font-size: clamp(1.95rem, 4.25vw, 2.7rem);
+  }
+  .year-dial {
+    grid-area: 1/2/3/3;
+    width: min(16vw, 150px);
+  }
+  .timeline-scrubber,
+  .journey-title nav {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+}
+@media (max-height: 490px) and (max-width: 760px), (max-height: 315px) {
+  .journey-title {
+    position: relative;
+    top: 0;
+  }
+  .chapter {
+    scroll-margin-top: 14px;
+  }
+}
+
+.education-trigger[hidden] {
+  display: none;
+}
+.chapter .education-trigger {
+  margin-top: 20px;
+  min-height: 44px;
+  background: var(--accent);
+  color: var(--paper);
+}
+.chapter .education-trigger:hover {
+  background: var(--ink);
+}
+
+.education-dialog {
+  width: min(710px, calc(100% - 24px));
+  overscroll-behavior: contain;
+}
+.education-dialog .close {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.education-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 20px);
+  padding: 26px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.education-heading a {
+  display: block;
+  line-height: 0;
+  border-radius: 12px;
+}
+.education-heading img {
+  width: clamp(40px, 9vw, 64px);
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.education-heading h2 {
+  margin: 8px 0;
+  font-size: clamp(1.85rem, 5.3vw, 3.4rem);
+}
+.education-dates {
+  font: 0.75rem/1.5 var(--mono);
+  color: var(--accent);
+}
+.education-heading p:last-child,
+.education-activities p,
+.education-skills {
+  color: var(--muted);
+}
+.education-dialog h3 {
+  margin-block: 24px 14px;
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
+}
+.education-activities {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+.education-activities li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.education-activities h4 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+}
+.education-skills {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--wash);
+  font-size: 0.9rem;
+}
