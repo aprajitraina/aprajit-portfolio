@@ -188,20 +188,21 @@ header nav a:is(:hover, [aria-current])::after {
   gap: 7px;
   min-height: 44px;
   padding-inline: 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--accent);
-  background: linear-gradient(145deg, var(--panel), var(--wash));
-  box-shadow: inset 0 1px var(--glint), 0 0 14px color-mix(in srgb, var(--accent) 22%, transparent);
+  background:
+    linear-gradient(145deg, var(--panel), var(--wash)) padding-box,
+    linear-gradient(125deg, #657bff, #8ee5ff 50%, #6c64ff) border-box;
+  box-shadow: inset 0 1px var(--glint), 0 0 6px #5b87ff65, 0 0 16px #657bff46;
   font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
-  transition: box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease);
 }
 .main-site-link:is(:hover, :focus-visible) {
-  color: var(--paper);
-  background: var(--accent);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 46%, transparent);
+  color: var(--ink);
+  box-shadow: inset 0 1px var(--glint), 0 0 9px #5b87ffad, 0 0 24px #657bff78;
 }
 @media (max-width: 420px) {
   .main-site-link {

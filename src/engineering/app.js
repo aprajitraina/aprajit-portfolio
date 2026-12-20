@@ -138,15 +138,26 @@ systemTheme.addEventListener("change", (event) => {
   if (!explicitTheme) applyTheme(event.matches);
 });
 
-const workButton = select(".btn");
-workButton.addEventListener("pointermove", (event) => {
-  if (!fine.matches || reduced.matches) return;
-  const bounds = workButton.getBoundingClientRect();
-  const x = (event.clientX - bounds.left - bounds.width / 2) * 0.075;
-  const y = (event.clientY - bounds.top - bounds.height / 2) * 0.075;
-  workButton.style.transform = `translate(${x}px, ${y}px)`;
-});
-workButton.addEventListener("pointerleave", () => workButton.style.removeProperty("transform"));
+function addMagneticHover(button, strength) {
+  function reset() {
+    button.style.removeProperty("transform");
+  }
+
+  button.addEventListener("pointermove", (event) => {
+    if (!fine.matches || reduced.matches || event.pointerType !== "mouse") return;
+    const bounds = button.getBoundingClientRect();
+    const x = (event.clientX - bounds.left - bounds.width / 2) * strength;
+    const y = (event.clientY - bounds.top - bounds.height / 2) * strength;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+  }, { passive: true });
+  button.addEventListener("pointerleave", reset);
+  button.addEventListener("pointercancel", reset);
+  fine.addEventListener("change", reset);
+  reduced.addEventListener("change", reset);
+}
+
+addMagneticHover(select(".btn"), 0.075);
+addMagneticHover(select(".main-site-link"), 0.15);
 const assembly = select(".assembly");
 const pointerLight = document.createElement("span");
 pointerLight.className = "pointer-light";
