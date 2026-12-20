@@ -178,7 +178,40 @@ header nav a:is(:hover, [aria-current])::after {
 }
 .header-actions {
   justify-self: end;
-  gap: 16px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.main-site-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  border-radius: 999px;
+  color: var(--accent);
+  background: linear-gradient(145deg, var(--panel), var(--wash));
+  box-shadow: inset 0 1px var(--glint), 0 0 14px color-mix(in srgb, var(--accent) 22%, transparent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.main-site-link:is(:hover, :focus-visible) {
+  color: var(--paper);
+  background: var(--accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 46%, transparent);
+}
+@media (max-width: 420px) {
+  .main-site-link {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+  }
+  .main-site-link span {
+    display: none;
+  }
 }
 #theme,
 .menu,
@@ -445,7 +478,7 @@ h1 em {
     padding-inline: 14px;
   }
 }
-@media (max-width: 880px) {
+@media (max-width: 1050px) {
   .contact-link {
     display: none;
   }
@@ -459,6 +492,8 @@ h1 em {
       column-gap: 22px;
     }
   }
+}
+@media (max-width: 880px) {
   .actions {
     gap: 8px;
   }
